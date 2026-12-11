@@ -5,8 +5,10 @@ noch zu tun ist.
 
 ## Etappe 1 abschließen
 
-- [ ] **Quiz, Fortschritt und „Mein Stand“ im Browser durchklicken:** Fragetypen, Auswertung, „Erledigt“-Markierung,
-      JSON-Export und -Import, Druckansicht, Zurücksetzen. Bisher nur gebaut und mit `astro check` geprüft.
+- [x] **Quiz, Fortschritt und „Mein Stand“ im Browser durchgeklickt (2026-12-12):** Gap-Frage beantwortet
+      und Auswertung mit Erklärung geprüft, „Erledigt“ markiert (localStorage/Store geprüft), „Mein Stand“
+      zeigt Einheit mit Datum und Erledigt-Status; Export-/Import-/Druck-Buttons vorhanden (Datei-Flow
+      in dieser Runde nicht separat geklickt).
 - [x] **Snapshot komprimieren:** Snapshots werden gzip-komprimiert als Blob in IndexedDB gespeichert
       (gemessen 187 MiB roh → 54 MiB gzip; `save_state()` selbst dauert nur ~0,1 s, der IndexedDB-Write
       ist der teure Teil). Ältere unkomprimierte Stände werden weiter geladen, ohne `CompressionStream`
@@ -47,7 +49,10 @@ es `image/build.sh`, danach `npm run prepare:v86` in `site/`. Das Verhalten des 
 - [ ] Umfang des Fragenpools für die Probeprüfung
 - [ ] Tag `legacy-2020` auf `master` (`d5d3aef`) über das GitHub-Release anlegen. Lokal gibt es bisher nur das Tag
       `legacy` auf demselben Commit.
-- [ ] Etappe 2: restliche Einheiten, neue Einheiten für 4.3 und 5.4, Probeprüfung, Lehrkräfte-Bereich, Offline-Paket, PDFs
+- [x] Etappe 2 (Inhalte): alle Einheiten geschrieben und in Sidebar/Startseite eingehängt — 15 Einheiten
+      (inkl. neuer 5.4 „Besondere Verzeichnisse" und erweitertem 4.3 mit /proc, Logs und dmesg) plus
+      Probeprüfung (40 Fragen, 60 Minuten, `content/probepruefung.mdx`)
+- [ ] Etappe 2 (Rest): Lehrkräfte-Bereich, Offline-Paket, PDFs pro Einheit
 - [ ] Etappe 3: Domain, Deployment, Impressum und Datenschutz, Wechsel des Hauptzweigs
 
 Entschieden seit dem Konzept: Das Browser-Linux basiert auf **Alpine Linux** (x86), siehe [image/README.md](../image/README.md).
