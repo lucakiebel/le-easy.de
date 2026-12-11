@@ -1,0 +1,59 @@
+- type: gap
+  question: Mit welchem Befehl erstellst du das Archiv `projekt.tar` aus dem Ordner `projekt`? (ohne Kompression)
+  accept: ["tar -cf projekt.tar projekt"]
+  explanation: "`tar -cf projekt.tar projekt` — `c` erstellt das Archiv, `f` sagt: Der Archivname folgt direkt danach, dann die Dateien. Die Reihenfolge `cf` ist Konvention und wird von tar erzwungen."
+
+- type: single
+  question: Was macht `tar` allein — ohne `z`, `j` oder `J`?
+  options:
+    - Es fasst Dateien zu einem Archiv zusammen, komprimiert aber nicht
+    - Es komprimiert Dateien mit gzip
+    - Es verschlüsselt die Dateien
+    - Es kopiert Dateien auf einen Server
+  correct: [0]
+  explanation: "Tar ist ein Archivformat, kein Kompressor. Kompression kommt von außen dazu: `-z` ruft gzip, `-j` bzip2, `-J` xz auf. Deshalb spricht man von `.tar.gz`-Archiven."
+
+- type: single
+  question: Wie listest du den Inhalt von `projekt.tar.gz` auf, ohne etwas zu entpacken?
+  options:
+    - "`tar -tf projekt.tar.gz`"
+    - "`tar -xf projekt.tar.gz`"
+    - "`gzip -l projekt.tar.gz`"
+    - "`cat projekt.tar.gz`"
+  correct: [0]
+  explanation: "Das `t` in `tar -tf` steht für *list* und zeigt die Dateinamen im Archiv. Das Archiv muss dafür gar nicht erst ausgepackt werden — die Kompression merkt tar an der Endung bzw. am `z` in der Option."
+
+- type: single
+  question: Du führst `gzip notizen.txt` aus. Was passiert?
+  options:
+    - Aus `notizen.txt` wird `notizen.txt.gz`, die Originaldatei wird ersetzt
+    - Es entsteht zusätzlich `notizen.txt.gz`, das Original bleibt unverändert
+    - Es entsteht ein Ordner `notizen.txt` mit der komprimierten Datei darin
+    - Es passiert nichts, gzip braucht ein Archiv
+  correct: [0]
+  explanation: "`gzip datei` komprimiert die Datei und löscht danach das Original — es bleibt nur `datei.gz`. Wer das Original behalten will, nimmt `gzip -k` oder packt gleich mit `tar -czf`."
+
+- type: multiple
+  question: Welche Aussagen zum Komprimieren stimmen? (Mehrfachantwort)
+  options:
+    - Zufallsdaten wie `daten.bin` lassen sich kaum verkleinern
+    - Text mit vielen Wiederholungen komprimiert stark
+    - xz erzeugt meist die kleinsten, gzip die schnellsten Archive
+    - Komprimieren verändert den Inhalt der Dateien beim Entpacken
+  correct: [0, 1, 2]
+  explanation: "Kompressoren ersetzen Muster durch Verweise — Wiederholungstext schrumpft stark, Zufallsdaten haben keine Muster und bleiben gleich groß. Das Entpacken stellt die Dateien bitgenau wieder her, deshalb ist `diff -r` die Prüfung der Wahl."
+
+- type: single
+  question: Mit welcher Option entpackst du in einen anderen Ordner, ohne dein Arbeitsverzeichnis zu verändern?
+  options:
+    - "`tar -xf projekt.tar -C probe`"
+    - "`tar -cf projekt.tar -C probe`"
+    - "`tar -xf projekt.tar --ziel probe`"
+    - "`cd probe && tar -xf ../projekt.tar` funktioniert nicht"
+  correct: [0]
+  explanation: "`-C ziel` wechselt beim Entpacken in den Zielordner. Etwas umständlicher geht es auch wie in der falschen Antwort vierten: erst `cd` in den Zielordner, dann entpacken. `-c` würde ein neues Archiv erstellen statt zu entpacken."
+
+- type: gap
+  question: Welcher einzige Buchstabe in der Option macht aus `tar -cf` ein gzip-komprimiertes Archiv `tar -czf`? Schreibe nur den Buchstaben.
+  accept: [z]
+  explanation: "Das `z` steht für gzip. Analog: `j` für bzip2 und `J` für xz. Die Endung dahinter (`.tar.gz`, `.tar.bz2`, `.tar.xz`) sollte zum Verfahren passen."

@@ -57,6 +57,7 @@ export default defineConfig({
             { label: 'Linux-Desktop und Privatsphäre', slug: 'lernen/iuk-kenntnisse' },
             { label: 'Erste Kommandos', slug: 'lernen/erste-kommandos' },
             { label: 'Dateien und Verzeichnisse', slug: 'lernen/dateien-verzeichnisse' },
+            { label: 'Archivierung', slug: 'lernen/archivierung' },
             { label: 'Netzwerk-Schnittstellen', slug: 'lernen/netzwerk' },
           ],
         },

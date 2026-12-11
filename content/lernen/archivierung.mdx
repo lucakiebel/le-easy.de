@@ -1,0 +1,175 @@
+---
+title: Archivierung
+description: Dateien mit tar zu Archiven zusammenfassen, mit gzip, bzip2 und xz komprimieren und wieder auspacken.
+unit: archivierung
+objectives: ['3.1']
+environments: [browser, pi, own]
+duration: ca. 60 Minuten
+prerequisites: ['lernen/dateien-verzeichnisse']
+---
+
+import Classroom from '@components/Classroom.astro';
+import EnvTabs from '@components/EnvTabs.astro';
+import Hint from '@components/Hint.astro';
+import MarkDone from '@components/MarkDone.astro';
+import PrepScript from '@components/PrepScript.astro';
+import Quiz from '@components/Quiz.astro';
+import Solution from '@components/Solution.astro';
+import Task from '@components/Task.astro';
+
+Eine E-Mail mit zwanzig Anhängen ist unhandlich, ein USB-Stick mit einem losen Dateienhaufen ebenso. Die Lösung ist zweistufig: **`tar` fasst viele Dateien zu einem Archiv zusammen**, ein Komprimierer wie `gzip` macht daraus eine kleine Datei. In dieser Einheit packst du beides — und packst es wieder aus, ohne etwas zu verlieren.
+
+<Classroom
+  duration="1 bis 2 Unterrichtsstunden"
+  groupFormat="Partnerarbeit"
+  presentation="Jedes Paar zeigt seine drei Archive (tar, tar.gz, tar.xz) mit Größenvergleich und berichtet, ob das entpackte Projekt identisch ist."
+  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+/>
+
+## Szenario
+
+Deine Gruppe ist mit einem Projekt fertig. Die Dateien sollen an eine erkrankte Mitschülerin per E-Mail gehen — und zur Sicherheit auch als Paket auf dem Schulserver liegen. Ein Archiv mit allem in einer Datei ist dafür der richtige Weg: ein Anhang statt vieler, und die Ordnerstruktur bleibt erhalten.
+
+## Vorbereitung
+
+<EnvTabs>
+  <Fragment slot="browser">
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. Das Browser-Linux bringt `tar`, `gzip`, `bzip2` und `xz` schon mit.
+  </Fragment>
+  <Fragment slot="pi">
+    Öffne auf dem Raspberry Pi das Terminal über das Symbol in der oberen Leiste.
+  </Fragment>
+  <Fragment slot="own">
+    Öffne das Terminal deiner Distribution (oft mit Strg+Alt+T), bei WSL die Ubuntu-Konsole, in einer VM das Terminal im Gastsystem.
+  </Fragment>
+</EnvTabs>
+
+<PrepScript unit="archivierung" />
+
+Das Skript legt den Ordner `~/archiv/projekt` mit drei Dateien an: `notizen.txt` (viele gleiche Zeilen — lässt sich gut komprimieren), `daten.bin` (Zufallsdaten — lässt sich kaum komprimieren) und `readme.txt`.
+
+## Die wichtigsten Befehle
+
+`tar` denkt in Buchstabenkombinationen — die Reihenfolge ist fest: erst die Aktion, dann Optionen, dann `-f` mit dem Archivnamen, zuletzt die Dateien.
+
+| Befehl | Wofür |
+|---|---|
+| `tar -cf archiv.tar Dateien` | Archiv **er**stellen (`c` = create) |
+| `tar -tf archiv.tar` | Archiv**inhalt auflisten**, ohne zu entpacken (`t` = list) |
+| `tar -xf archiv.tar` | Archiv **entpacken** (`x` = extract) |
+| `tar -czf archiv.tar.gz Dateien` | erstellen und gleich mit gzip komprimieren (`z`) |
+| `tar -cjf archiv.tar.bz2 Dateien` | mit bzip2 komprimieren (`j`) |
+| `tar -Jf archiv.tar.xz Dateien` | mit xz komprimieren (`J`) |
+| `tar -xvf archiv.tar.gz -C Zielordner` | entpacken mit Anzeige (`v`), Zielordner per `-C` |
+| `gzip datei` | eine einzelne Datei komprimieren — Original wird ersetzt! |
+
+:::caution
+`tar` selbst komprimiert nicht — es fasst nur zusammen. Komprimieren erledigt das Programm, das du über `z`, `j` oder `J` dazu holst. Und Vorsicht bei `gzip datei` pur: Die Originaldatei wird dabei gelöscht und durch `datei.gz` ersetzt.
+:::
+
+## Aufgaben
+
+<Task title="Aufgabe 1: Ein Archiv erstellen und ansehen">
+
+1. Wechsle in `~/archiv` und erstelle das Archiv `projekt.tar` aus dem Ordner `projekt`.
+2. Liste den Inhalt des Archivs auf, ohne es zu entpacken.
+3. Wie groß ist das Archiv im Vergleich zu den Einzeldateien (`ls -lh`)?
+
+<Hint level={1}>
+Das Archiv heißt wie eine Datei mit der Endung `.tar`. Die Dateien zum Einpacken stehen *hinter* dem Archivnamen in der Befehlszeile.
+</Hint>
+
+<Solution>
+
+```bash
+cd ~/archiv
+tar -cf projekt.tar projekt
+tar -tf projekt.tar        # projekt/, projekt/notizen.txt, projekt/daten.bin, projekt/readme.txt
+ls -lh                     # projekt.tar und die Einzeldateien im Ordner projekt/
+```
+
+Ein `.tar`-Archiv ist im Kern eine Aneinanderreihung der Dateien mit ihren Namen und Metadaten (Rechte, Zeitstempel). Es wird durchs Zusammenfassen nicht kleiner — die Kompression kommt im nächsten Schritt. Beim Entpacken stellt `tar` auch Zeitstempel und Rechte wieder her.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 2: Dreimal komprimiert — der Größenvergleich">
+
+Erstelle aus demselben Ordner `projekt` drei komprimierte Archive: eines mit gzip, eines mit bzip2 und eines mit xz. Vergleiche die Dateigrößen.
+
+<Hint level={1}>
+Die Archivendung verrät das Verfahren: `.tar.gz`, `.tar.bz2`, `.tar.xz`. Der Buchstabe hinter dem Bindestrich macht den Unterschied.
+</Hint>
+<Hint level={2}>
+`tar -czf projekt.tar.gz projekt` erledigt Packen und Komprimieren in einem Schritt. Für die anderen beiden ersetzt du den Buchstaben und die Endung.
+</Hint>
+
+<Solution>
+
+```bash
+tar -czf projekt.tar.gz projekt
+tar -cjf projekt.tar.bz2 projekt
+tar -Jf projekt.tar.xz projekt
+ls -lh *.tar*
+```
+
+Die Reihenfolge ist fast immer gleich: **xz am kleinsten, gzip am schnellsten, bzip2 dazwischen.** Der Gewinn hängt stark vom Inhalt ab: `notizen.txt` mit seinen vielen gleichen Zeilen schrumpft auf einen Bruchteil, `daten.bin` mit Zufallsdaten bleibt praktisch gleich groß — Zufall lässt sich nicht komprimieren. Darum lohnt sich der Vergleich immer: Kompression spart nur, wo Muster sind.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 3: Auspacken und Prüfen">
+
+1. Lege einen leeren Ordner `probe` in `~/archiv` an und entpacke darin das Archiv `projekt.tar.xz`. Die Dateien sollen im Ordner `probe` landen, nicht in deinem Arbeitsverzeichnis.
+2. Entpacke zusätzlich `projekt.tar` in einen zweiten Ordner `probe2`.
+3. Vergleiche die entpackten Inhalte mit dem Original: Sind alle Dateien identisch wiederhergestellt?
+
+<Hint level={1}>
+Mit `-C` gibst du den Zielordner an, `-v` zeigt jede Datei beim Entpacken an. Zum Vergleichen zweier Ordner hilft `diff -r` — ohne Ausgabe sind sie gleich.
+</Hint>
+
+<Solution>
+
+```bash
+mkdir probe probe2
+tar -xf projekt.tar.xz -C probe
+tar -xf projekt.tar -C probe2
+diff -r projekt probe
+diff -r projekt probe2
+```
+
+`diff -r` meldet keine Unterschiede — die Archive enthalten die Dateien bitgenau, inklusive Ordnerstruktur. Wichtig ist der Zielordner in `-C`: Ohne ihn würde `tar` die Dateien direkt ins aktuelle Verzeichnis schreiben. Möchtest du nur *eine* Datei aus dem Archiv holen, nennst du sie in der Befehlszeile dazu, etwa `tar -xf projekt.tar.xz -C probe projekt/notizen.txt`.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 4: Das richtige Format für den Versand">
+
+Deine Mitschülerin nutzt zu Hause Windows, die Schulserver laufen mit Linux. Beantworte:
+
+1. Welches der drei Archive würdest du per E-Mail schicken, wenn es auf *kleinstmögliche* Größe ankommt — und wenn es auf *schnelles* Packen ankommt?
+2. Warum nimmst du zum Packen relative Pfade (`projekt/...`) statt absoluter (`/home/deinname/archiv/projekt`)? Was würde `tar` mit führendem `/` beim Erstellen tun?
+3. Das Archiv soll auch unter Windows zu öffnen sein. Was spricht für `zip` als Austauschformat — und was ist im Browser-Linux das Problem damit?
+
+<Hint level={1}>
+`tar` warnt bei absoluten Pfaden mit „Removing leading `/'" — es schneidet das führende `/` ab, damit beim Entpacken nichts außerhalb des Zielordners landet.
+</Hint>
+
+<Solution>
+
+1. Kleinste Dateigröße: **xz** (`.tar.xz`) — kostet beim Packen die meiste Zeit. Schnell und überall lesbar: **gzip** (`.tar.gz`), der De-facto-Standard unter Linux. bzip2 liegt dazwischen und wird kaum noch neu verwendet.
+2. Relative Pfade erhalten die Struktur *innerhalb* des Archivs: Beim Entpacken entsteht ein Ordner `projekt/` am Zielort. Absolute Pfade würde `tar` beim Erstellen auf relative umschreiben (mit Warnung) — ein Archiv mit `/home/...` als Wurzel würde sonst beim Entpacken versuchen, auf dem fremden Rechner dieselben absoluten Pfade zu überschreiben.
+3. `zip` ist das übliche Austauschformat für Windows und ohne Zusatzprogramme zu öffnen. Im Browser-Linux ist das Programm `zip` nicht installiert (und es gibt kein Netz, um es nachzuinstallieren) — für die Praxis-Einheit bleibt `tar.gz` der Weg; auf Pi und eigenem Linux geht `zip -r projekt.zip projekt`, falls das Paket installiert ist.
+
+</Solution>
+
+</Task>
+
+## Quiz
+
+<Quiz unit="archivierung" />
+
+<MarkDone />
