@@ -1,0 +1,10 @@
+# Generated artefacts are rebuilt inside the image; keeping them out of the
+# build context avoids stale host files (their platform may even differ).
+.git
+.github
+**/node_modules
+site/dist
+site/.astro
+site/public/v86
+image/work
+.DS_Store

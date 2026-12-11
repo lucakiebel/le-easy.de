@@ -46,6 +46,7 @@
     /** Bumped when the image changes, so stale snapshots are dropped. */
     version: string;
     memoryMb: number;
+    /** File name under /v86/, or a full http(s) URL if the asset is served elsewhere (e.g. S3/RustFS). */
     bios: string;
     vgaBios: string;
     bzimage?: string;
@@ -68,6 +69,8 @@
   }
 
   const BASE = '/v86/';
+  /** Asset names from config.json are relative to /v86/, unless they are full URLs (assets hosted on S3/RustFS). */
+  const assetUrl = (name: string): string => (/^https?:\/\//.test(name) ? name : BASE + name);
   const DOCK_KEY = 'le-easy:dock';
   const DB_NAME = 'le-easy';
   const DB_STORE = 'snapshots';
@@ -374,17 +377,17 @@
         wasm_path: `${BASE}v86.wasm`,
         memory_size: config.memoryMb * 1024 * 1024,
         vga_memory_size: 2 * 1024 * 1024,
-        bios: { url: BASE + config.bios },
-        vga_bios: { url: BASE + config.vgaBios },
+        bios: { url: assetUrl(config.bios) },
+        vga_bios: { url: assetUrl(config.vgaBios) },
         cmdline: config.cmdline,
         autostart: true,
         disable_keyboard: true, // keyboard goes through xterm and the serial line
         disable_mouse: true,
       };
-      if (config.bzimage) options.bzimage = { url: BASE + config.bzimage };
-      if (config.initrd) options.initrd = { url: BASE + config.initrd };
-      if (config.hda) options.hda = { url: BASE + config.hda };
-      if (config.cdrom) options.cdrom = { url: BASE + config.cdrom };
+      if (config.bzimage) options.bzimage = { url: assetUrl(config.bzimage) };
+      if (config.initrd) options.initrd = { url: assetUrl(config.initrd) };
+      if (config.hda) options.hda = { url: assetUrl(config.hda) };
+      if (config.cdrom) options.cdrom = { url: assetUrl(config.cdrom) };
       if (config.network) options.net_device = { type: config.network.type, relay_url: config.network.relayUrl };
       if (snapshot) options.initial_state = { buffer: snapshot };
 

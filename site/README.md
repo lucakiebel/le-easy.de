@@ -17,6 +17,29 @@ npm run build    # statische Seite nach dist/
 
 Die Astro-Telemetrie lässt sich mit `ASTRO_TELEMETRY_DISABLED=1` abschalten.
 
+### Mit Docker bauen (ohne natives Node/Python)
+
+Auf Rechnern ohne passende lokale Toolchain — etwa auf einem Mac mit Apple Silicon —
+läuft der Bau komplett in Containern. Einzige Voraussetzung ist Docker (mit Buildx).
+Die Befehle stehen im `Makefile` im Repo-Root:
+
+```bash
+make build     # Browser-Linux + statische Seite -> site/public/v86/ und site/dist/
+make image     # nur das Browser-Linux -> site/public/v86/
+make dev       # Astro-Devserver auf http://localhost:4321 (mit Live-Reload)
+make preview   # fertige Seite mit nginx auf http://localhost:8000
+make test      # Boot-Test des Browser-Linux (image/test-boot.mjs) im Container
+make check     # astro check im Container
+make clean     # gebaute Artefakte und Docker-Volumes entfernen
+```
+
+Die Ausgaben landen an denselben Orten wie beim nativen Bau.
+Der Image-Bau läuft als `linux/amd64`, weil `apk.static` und das x86-Rootfs x86_64-Binaries sind;
+auf Apple Silicon wird er emuliert (erster Lauf einige Minuten, danach greift der Layer-Cache).
+Der Vorschau-Port lässt sich mit `PREVIEW_PORT=…` ändern, falls 8000 belegt ist.
+Details stehen in [`../Dockerfile`](../Dockerfile), [`../docker-compose.yml`](../docker-compose.yml)
+und [`../Makefile`](../Makefile).
+
 ## Aufbau
 
 | Ort | Inhalt |
@@ -42,7 +65,9 @@ Das Terminal-Panel startet erst auf Klick und braucht in `public/v86/`:
 
 Das Image ist ein Alpine-Linux (x86) mit GNU-Werkzeugen, `sudo`, `shadow`, `iproute2`, `mandoc` und `vim`. Es entsteht
 mit `../image/build.sh` ohne root (siehe `../image/README.md`) und lässt sich mit `node ../image/test-boot.mjs` headless
-testen. Fehlt `config.json`, zeigt das Panel einen Hinweis.
+testen. Fehlt `config.json`, zeigt das Panel einen Hinweis. Rootfs und Kernel lassen sich optional aus S3-kompatiblem
+Speicher (RustFS) laden, statt same-origin — Ablauf und Bucketeinstellungen stehen in `../image/README.md`
+(`make upload-assets`).
 
 Das Format der `config.json` steht als Typ `TermConfig` in `src/components/TerminalPanel.astro`. Die Konsole läuft über
 die serielle Schnittstelle (`console=ttyS0`). Ändert sich das Image, erhöht der Bau `version`, damit alte gespeicherte

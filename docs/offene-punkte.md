@@ -37,7 +37,9 @@ es `image/build.sh`, danach `npm run prepare:v86` in `site/`. Das Verhalten des 
 ## Aus dem Konzept
 
 - [ ] Projektname (Arbeitstitel „Linux Easy“), davon abhängig Domain und Projekt-Mailadresse
-- [ ] Weg des Deployments ins Homelab (Push per SSH/rsync oder Pull durch den Server)
+- [x] Weg des Deployments ins Homelab: Pull-Modell per Docker Compose — GitHub Actions baut und
+      lädt nach S3/RustFS, ein Puller-Sidecar im Homelab zieht Releases in ein Volume, nginx
+      serviert es (siehe [deploy/README.md](../deploy/README.md))
 - [ ] Umfang des Fragenpools für die Probeprüfung
 - [ ] Tag `legacy-2020` auf `master` (`d5d3aef`) über das GitHub-Release anlegen. Lokal gibt es bisher nur das Tag
       `legacy` auf demselben Commit.

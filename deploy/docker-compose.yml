@@ -1,0 +1,39 @@
+# Homelab-Stack fuer le-easy.de — wie die anderen Services per Docker Compose.
+#
+#   puller  holt alle POLL_INTERVAL Sekunden das neueste Release aus dem
+#           S3-Bucket (RustFS) und schaltet per Symlink um (Volume "site").
+#   web     nginx, serviert das Volume unter /srv/le-easy/current.
+#
+# Kein neuer Host-User, keine Credentials im Stack (die Release-Dateien sind
+# anonym lesbar), keine eingehenden Ports ausser dem Web-Port fuer den
+# bestehenden Cloudflare-Tunnel/die interne Netzstruktur.
+#
+# Start (in diesem Verzeichnis):  docker compose up -d --build
+# Port der Website:               LE_EASY_PORT (Standard 8081)
+services:
+  puller:
+    build:
+      context: .
+      dockerfile: Dockerfile.pull
+    environment:
+      LE_EASY_BASE_URL: "${LE_EASY_BASE_URL:-https://s3.kiebel.net/le-easy/releases}"
+      LE_EASY_ROOT: /srv/le-easy
+      POLL_INTERVAL: "${POLL_INTERVAL:-300}"
+    volumes:
+      - site:/srv/le-easy
+    restart: unless-stopped
+
+  web:
+    image: nginx:alpine
+    ports:
+      - "${LE_EASY_PORT:-8081}:80"
+    volumes:
+      - site:/srv/le-easy:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+    depends_on:
+      - puller
+
+volumes:
+  site:
+    name: le-easy-site

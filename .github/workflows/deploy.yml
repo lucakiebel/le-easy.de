@@ -1,0 +1,82 @@
+name: Deploy ins Homelab
+
+# Baut die Seite und das Browser-Linux, lädt Rootfs+Kernel in den
+# S3-Bucket (RustFS) und stellt den dist/-Tarball als Release daneben.
+# Ein Puller-Container im Homelab (deploy/docker-compose.yml) zieht neue
+# Releases selbst — die Pipeline braucht keinen SSH-Zugriff aufs Homelab,
+# das Homelab keine eingehenden Ports und keinen neuen User.
+# Setup: deploy/README.md.
+#
+# Benoetigte Secrets (gleiche Namen wie in site/.env):
+#   S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY, S3_BUCKET_NAME, S3_REGION, S3_ENDPOINT
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [relaunch]
+    paths:
+      - 'site/**'
+      - 'content/**'
+      - 'image/**'
+      - 'docker/**'
+      - 'Dockerfile'
+      - 'docker-compose.yml'
+      - 'Makefile'
+      - '.github/workflows/deploy.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: le-easy-deploy
+  cancel-in-progress: false
+
+env:
+  AWS_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+  AWS_REGION: ${{ secrets.S3_REGION }}
+  AWS_DEFAULT_REGION: ${{ secrets.S3_REGION }}
+  S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
+  S3_BUCKET_NAME: ${{ secrets.S3_BUCKET_NAME }}
+  ASSET_PUBLIC_BASE: ${{ secrets.S3_ENDPOINT }}/${{ secrets.S3_BUCKET_NAME }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Seite und Browser-Linux bauen
+        run: make build
+
+      - name: Rootfs und Kernel ins S3 laden, dist-Config umschreiben
+        env:
+          RUSTFS_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
+          RUSTFS_BUCKET: ${{ secrets.S3_BUCKET_NAME }}
+        run: ./image/upload-assets.sh
+
+      - name: Release-Tarball und Zeiger (current.txt) ins S3 laden
+        shell: bash
+        run: |
+          set -euo pipefail
+          ENDPOINT="${S3_ENDPOINT%/}"
+          tar -czf "le-easy-${GITHUB_SHA}.tar.gz" -C site dist
+          aws --endpoint-url "$ENDPOINT" s3 cp "le-easy-${GITHUB_SHA}.tar.gz" \
+            "s3://${S3_BUCKET_NAME}/releases/le-easy-${GITHUB_SHA}.tar.gz" \
+            --cache-control "public, max-age=300" --content-type application/gzip --only-show-errors
+          printf '%s' "${GITHUB_SHA}" > current.txt
+          aws --endpoint-url "$ENDPOINT" s3 cp current.txt \
+            "s3://${S3_BUCKET_NAME}/releases/current.txt" \
+            --cache-control "public, max-age=30" --content-type text/plain --only-show-errors
+          echo "Release ${GITHUB_SHA} veroeffentlicht"
+
+      - name: Smoke-Test (Assets + Release anonym erreichbar?)
+        shell: bash
+        run: |
+          set -euo pipefail
+          ENDPOINT="${S3_ENDPOINT%/}"
+          VERSION="$(python3 -c "import json; print(json.load(open('site/dist/v86/config.json'))['version'])")"
+          curl -sfI "${ENDPOINT}/${S3_BUCKET_NAME}/le-easy/${VERSION}/rootfs.cpio.gz" | head -1
+          curl -sfI "${ENDPOINT}/${S3_BUCKET_NAME}/releases/le-easy-${GITHUB_SHA}.tar.gz" | head -1

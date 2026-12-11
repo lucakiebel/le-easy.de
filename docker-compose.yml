@@ -1,0 +1,38 @@
+# Local development and preview with Docker (see Makefile and site/README.md).
+#
+#   docker compose up    -> serves the built site on http://localhost:8000 (service "serve")
+#   docker compose up dev -> Astro dev server on http://localhost:4321
+#
+# The dev service bind-mounts site/ and content/ so edits on the host are
+# picked up immediately. node_modules lives in a named volume, so the
+# container's platform (linux/arm64 on Apple Silicon) never mixes with
+# modules installed natively on the Mac.
+services:
+  dev:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "4321:4321"
+    environment:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    volumes:
+      - ./site:/repo/site
+      - ./content:/repo/content:ro
+      - site-node-modules:/repo/site/node_modules
+
+  serve:
+    build:
+      context: .
+      target: site
+      args:
+        # Empty = assets same-origin under /v86/. Set ASSET_PUBLIC_BASE to the
+        # public S3/RustFS prefix to load rootfs+kernel from there instead
+        # (objects uploaded by image/upload-assets.sh, see image/README.md).
+        ASSET_PUBLIC_BASE: "${ASSET_PUBLIC_BASE:-}"
+        ASSET_PREFIX: "${ASSET_PREFIX:-le-easy}"
+    ports:
+      - "${PREVIEW_PORT:-8000}:80"
+
+volumes:
+  site-node-modules:

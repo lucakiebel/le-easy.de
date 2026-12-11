@@ -10,3 +10,4 @@ public/v86/*.iso
 public/v86/*.cpio.gz
 public/v86/config.json
 *.bundle
+.env

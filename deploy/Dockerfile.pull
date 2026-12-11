@@ -1,0 +1,12 @@
+FROM debian:bookworm-slim
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      ca-certificates curl gzip python3 tar \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY pull-release.sh /usr/local/bin/le-easy-pull-release.sh
+COPY pull-entrypoint.sh /usr/local/bin/le-easy-pull-entrypoint.sh
+RUN chmod +x /usr/local/bin/le-easy-pull-release.sh /usr/local/bin/le-easy-pull-entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/le-easy-pull-entrypoint.sh"]
