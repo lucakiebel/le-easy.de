@@ -1,0 +1,85 @@
+- type: single
+  question: Welcher Befehl zeigt die Netzwerk-Schnittstellen mit ihren IP-Adressen an?
+  options:
+    - "`ip addr`"
+    - "`ip route`"
+    - "`ping`"
+    - "`host`"
+  correct: [0]
+  explanation: "`ip addr` listet Schnittstellen und Adressen auf. `ip route` zeigt die Routing-Tabelle, `ping` testet die Erreichbarkeit und `host` fragt den DNS-Server."
+
+- type: gap
+  question: Mit welchem Befehl prüfst du, ob ein anderer Rechner im Netz auf Echo-Anfragen antwortet?
+  accept: [ping]
+  explanation: "`ping` schickt ICMP-Echo-Anfragen. Unter Linux läuft es endlos, bis du es mit Strg+C beendest. Mit `-c 3` sendest du nur drei."
+
+- type: single
+  question: Wo stehen klassisch die Adressen der DNS-Server?
+  options:
+    - "`/etc/resolv.conf`"
+    - "`/etc/hosts`"
+    - "`/etc/passwd`"
+    - "`/var/log/syslog`"
+  correct: [0]
+  explanation: "In `/etc/resolv.conf` stehen die Zeilen `nameserver`. Heute verwaltet oft ein Dienst die Datei. `/etc/hosts` enthält feste Zuordnungen von Namen zu Adressen."
+
+- type: single
+  question: Was ist die Aufgabe des Standard-Gateways?
+  options:
+    - Es leitet Pakete für Ziele außerhalb des eigenen Netzes weiter.
+    - Es übersetzt Rechnernamen in IP-Adressen.
+    - Es vergibt automatisch IP-Adressen an Clients.
+    - Es verschlüsselt den Datenverkehr im Netz.
+  correct: [0]
+  explanation: Der Router, der als Gateway eingetragen ist, nimmt alle Pakete für fremde Netze entgegen und leitet sie weiter. Namen übersetzt DNS, Adressen vergibt DHCP.
+
+- type: multiple
+  question: Welche beiden Adressen liegen in privaten IPv4-Bereichen?
+  options:
+    - "`192.168.10.21`"
+    - "`8.8.8.8`"
+    - "`10.0.0.5`"
+    - "`172.32.0.1`"
+    - "`93.184.216.34`"
+  correct: [0, 2]
+  explanation: "Private Bereiche sind `10.0.0.0/8`, `172.16.0.0/12` (also 172.16 bis 172.31) und `192.168.0.0/16`. `172.32.0.1` liegt knapp außerhalb, die anderen sind öffentliche Adressen."
+
+- type: single
+  question: Welche Schreibweise entspricht der Netzmaske 255.255.255.0?
+  options:
+    - "`/24`"
+    - "`/8`"
+    - "`/16`"
+    - "`/32`"
+  correct: [0]
+  explanation: Die Maske hat 24 gesetzte Bits (3 mal 8), also `/24`. Bei `/16` wären es `255.255.0.0`, bei `/8` `255.0.0.0`.
+
+- type: single
+  question: Du setzt mit `sudo ip addr add 192.168.10.21/24 dev eth0` eine Adresse. Was passiert nach einem Neustart?
+  options:
+    - Die Adresse ist weg, weil sie nur im laufenden System gesetzt wurde.
+    - Die Adresse bleibt dauerhaft erhalten.
+    - Die Adresse wird automatisch in `/etc/resolv.conf` eingetragen.
+    - Das System startet nicht mehr.
+  correct: [0]
+  explanation: "`ip` ändert nur den laufenden Zustand. Für eine dauerhafte Einstellung brauchst du eine Konfigurationsdatei oder ein Werkzeug wie den NetworkManager."
+
+- type: single
+  question: Was gilt für `ifconfig` im Vergleich zu `ip`?
+  options:
+    - "`ifconfig` gilt als veraltet, `ip` aus dem Paket iproute2 ersetzt es."
+    - "`ifconfig` ist neuer und kann mehr als `ip`."
+    - "`ifconfig` und `ip` sind unterschiedliche Namen für dasselbe Paket."
+    - "`ifconfig` ist nur für WLAN gedacht, `ip` nur für Ethernet."
+  correct: [0]
+  explanation: "`ifconfig` und `route` stammen aus net-tools und fehlen auf neuen Systemen oft. `ip` deckt beides und mehr ab."
+
+- type: single
+  question: Welcher Befehl fragt einen DNS-Server nach der IP-Adresse zu einem Namen?
+  options:
+    - "`host example.org`"
+    - "`ip route`"
+    - "`ss -tuln`"
+    - "`ifdown eth0`"
+  correct: [0]
+  explanation: "`host` (und das ausführlichere `dig`) stellen eine DNS-Anfrage. `ss` zeigt offene Ports, `ifdown` schaltet eine Schnittstelle ab."

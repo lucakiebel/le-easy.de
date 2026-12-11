@@ -1,0 +1,7 @@
+---
+import Default from '@astrojs/starlight/components/ThemeSelect.astro';
+import EnvSwitch from '../EnvSwitch.astro';
+---
+
+<EnvSwitch />
+<Default {...Astro.props}><slot /></Default>

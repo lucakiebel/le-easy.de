@@ -1,0 +1,62 @@
+---
+/** Meta box below the title of a learning unit: objectives, duration, environments, prerequisites. */
+import { getEntry } from 'astro:content';
+import { ENV_LABELS, type Env } from '../lib/store';
+
+const data = Astro.locals.starlightRoute.entry.data;
+const unit = data.unit;
+
+const prerequisites = await Promise.all(
+  (data.prerequisites ?? []).map(async (id) => {
+    const entry = await getEntry('docs', id);
+    return entry ? { href: `/${id}/`, title: entry.data.title } : null;
+  }),
+);
+---
+
+{
+  unit && (
+    <div class="le-meta" data-unit={unit}>
+      {data.objectives?.length ? (
+        <span>
+          LPI-Lernziel:{' '}
+          {data.objectives.map((objective) => (
+            <span class="le-chip">{objective}</span>
+          ))}
+        </span>
+      ) : null}
+      {data.duration ? <span>{data.duration}</span> : null}
+      {data.environments?.length ? (
+        <span>
+          Umgebungen:{' '}
+          {data.environments.map((env: Env) => (
+            <span class={env === data.bestEnv ? 'le-chip le-chip--best' : 'le-chip'}>
+              {ENV_LABELS[env]}
+              {env === data.bestEnv ? ' (am besten)' : ''}
+            </span>
+          ))}
+        </span>
+      ) : null}
+      {prerequisites.some(Boolean) ? (
+        <span>
+          Vorher hilfreich:{' '}
+          {prerequisites.filter(Boolean).map((p, i) => (
+            <>
+              {i > 0 ? ', ' : ''}
+              <a href={p!.href}>{p!.title}</a>
+            </>
+          ))}
+        </span>
+      ) : null}
+    </div>
+  )
+}
+
+<script>
+  import { markVisited } from '../lib/store';
+
+  document.addEventListener('astro:page-load', () => {
+    const unit = document.querySelector<HTMLElement>('.le-meta')?.dataset.unit;
+    if (unit) markVisited(unit);
+  });
+</script>

@@ -1,0 +1,204 @@
+---
+/**
+ * Quiz in the style of the LPI exam. Questions are data: content/questions/<unit>.yaml
+ *
+ *   - type: single | multiple | gap
+ *     question: "Text with `inline code`"
+ *     options: ["A", "B", "C"]      # single / multiple
+ *     correct: [1]                  # indices into options
+ *     accept: ["ls -l", "ls -la"]   # gap: accepted answers
+ *     explanation: "Why this is right."
+ */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { parse } from 'yaml';
+import { formatInline } from '../lib/text';
+
+interface Props {
+  unit: string;
+}
+const { unit } = Astro.props;
+
+interface RawQuestion {
+  type: 'single' | 'multiple' | 'gap';
+  question: string;
+  options?: string[];
+  correct?: number[];
+  accept?: string[];
+  explanation: string;
+}
+
+const file = resolve(process.cwd(), '..', 'content', 'questions', `${unit}.yaml`);
+const raw = parse(readFileSync(file, 'utf8')) as RawQuestion[];
+
+raw.forEach((q, i) => {
+  const where = `${unit}.yaml, question ${i + 1}`;
+  if (q.type === 'gap') {
+    if (!q.accept?.length) throw new Error(`${where}: gap question needs "accept"`);
+  } else {
+    if (!q.options?.length || !q.correct?.length) throw new Error(`${where}: needs "options" and "correct"`);
+    if (q.correct.some((c) => c < 0 || c >= q.options!.length)) throw new Error(`${where}: "correct" out of range`);
+    if (q.type === 'single' && q.correct.length !== 1) throw new Error(`${where}: single needs exactly one correct`);
+  }
+});
+
+// Only formatted HTML strings go to the browser, escaped at build time.
+const questions = raw.map((q) => ({
+  type: q.type,
+  question: formatInline(q.question),
+  options: q.options?.map(formatInline),
+  correct: q.correct,
+  accept: q.accept,
+  explanation: formatInline(q.explanation),
+}));
+---
+
+<le-quiz data-unit={unit}>
+  <script type="application/json" class="le-quiz__data" set:html={JSON.stringify(questions)} />
+  <noscript>Das Quiz braucht JavaScript.</noscript>
+</le-quiz>
+
+<script>
+  import { saveQuiz } from '../lib/store';
+
+  interface Question {
+    type: 'single' | 'multiple' | 'gap';
+    question: string;
+    options?: string[];
+    correct?: number[];
+    accept?: string[];
+    explanation: string;
+  }
+
+  const normalizeAnswer = (value: string) => value.trim().replace(/\s+/g, ' ');
+
+  function shuffle<T>(items: T[]): T[] {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, html?: string) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (html !== undefined) node.innerHTML = html;
+    return node;
+  }
+
+  class LeQuiz extends HTMLElement {
+    private questions: Question[] = [];
+    private results: (boolean | undefined)[] = [];
+
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready = 'true';
+      const data = this.querySelector('.le-quiz__data');
+      if (!data?.textContent) return;
+      this.questions = JSON.parse(data.textContent);
+      this.render();
+    }
+
+    private render() {
+      this.results = new Array(this.questions.length).fill(undefined);
+      this.replaceChildren();
+      this.classList.add('le-quiz');
+      this.questions.forEach((question, index) => this.appendChild(this.renderQuestion(question, index)));
+      const summary = el('p', 'le-quiz__summary');
+      summary.setAttribute('role', 'status');
+      summary.hidden = true;
+      this.appendChild(summary);
+    }
+
+    private renderQuestion(question: Question, index: number): HTMLElement {
+      const box = el('section', 'le-q');
+      box.appendChild(el('p', 'le-q__question', `${index + 1}. ${question.question}`));
+
+      const inputs: HTMLInputElement[] = [];
+      if (question.type === 'gap') {
+        box.appendChild(el('p', 'le-q__kind', 'Tippe die Antwort ein.'));
+        const input = el('input');
+        input.type = 'text';
+        input.autocomplete = 'off';
+        input.spellcheck = false;
+        input.setAttribute('aria-label', 'Antwort');
+        inputs.push(input);
+        box.appendChild(input);
+      } else {
+        const need = question.correct!.length;
+        box.appendChild(
+          el('p', 'le-q__kind', question.type === 'single' ? 'Wähle eine Antwort.' : `Wähle ${need} Antworten.`),
+        );
+        const list = el('ul', 'le-q__options');
+        shuffle(question.options!.map((text, optionIndex) => ({ text, optionIndex }))).forEach(({ text, optionIndex }) => {
+          const item = el('li');
+          item.dataset.index = String(optionIndex);
+          const label = el('label');
+          const input = el('input');
+          input.type = question.type === 'single' ? 'radio' : 'checkbox';
+          input.name = `q${index}`;
+          input.value = String(optionIndex);
+          inputs.push(input);
+          label.append(input, el('span', undefined, text));
+          item.appendChild(label);
+          list.appendChild(item);
+        });
+        box.appendChild(list);
+      }
+
+      const check = el('button', 'le-btn', 'Antwort prüfen');
+      check.type = 'button';
+      const result = el('div', 'le-q__result');
+      result.setAttribute('aria-live', 'polite');
+      box.append(check, result);
+
+      check.addEventListener('click', () => {
+        const isCorrect = this.grade(question, inputs, box);
+        this.results[index] = isCorrect;
+        box.dataset.result = isCorrect ? 'correct' : 'wrong';
+        result.replaceChildren(
+          el('strong', undefined, isCorrect ? 'Richtig. ' : 'Leider falsch. '),
+          el('span', undefined, question.explanation),
+        );
+        (result.firstElementChild as HTMLElement).dataset.r = isCorrect ? 'correct' : 'wrong';
+        inputs.forEach((input) => (input.disabled = true));
+        check.disabled = true;
+        this.updateSummary();
+      });
+      return box;
+    }
+
+    private grade(question: Question, inputs: HTMLInputElement[], box: HTMLElement): boolean {
+      if (question.type === 'gap') {
+        const given = normalizeAnswer(inputs[0].value);
+        return question.accept!.some((accepted) => normalizeAnswer(accepted) === given);
+      }
+      const chosen = inputs.filter((input) => input.checked).map((input) => Number(input.value));
+      const correct = new Set(question.correct);
+      box.querySelectorAll<HTMLElement>('li[data-index]').forEach((item) => {
+        const optionIndex = Number(item.dataset.index);
+        if (correct.has(optionIndex)) item.dataset.mark = 'correct';
+        else if (chosen.includes(optionIndex)) item.dataset.mark = 'wrong';
+      });
+      return chosen.length === correct.size && chosen.every((c) => correct.has(c));
+    }
+
+    private updateSummary() {
+      if (this.results.some((r) => r === undefined)) return;
+      const correct = this.results.filter(Boolean).length;
+      const total = this.results.length;
+      if (this.dataset.unit) saveQuiz(this.dataset.unit, correct, total);
+      const summary = this.querySelector<HTMLElement>('.le-quiz__summary')!;
+      summary.hidden = false;
+      summary.textContent = `Ergebnis: ${correct} von ${total} richtig.`;
+      const again = el('button', 'le-btn', 'Quiz neu starten');
+      again.type = 'button';
+      again.addEventListener('click', () => this.render());
+      summary.append(' ', again);
+    }
+  }
+
+  if (!customElements.get('le-quiz')) customElements.define('le-quiz', LeQuiz);
+</script>

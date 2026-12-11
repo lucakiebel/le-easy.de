@@ -1,0 +1,145 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+
+const entries = (await getCollection('docs')).filter((entry) => entry.data.unit);
+const units = entries.map((entry) => ({
+  id: entry.data.unit as string,
+  title: entry.data.title,
+  href: `/${entry.id}/`,
+  objectives: entry.data.objectives ?? [],
+}));
+---
+
+<StarlightPage frontmatter={{ title: 'Mein Stand', description: 'Dein Lernfortschritt in diesem Browser, zum Ansehen, Ausdrucken und Mitnehmen.' }}>
+  <div class="le-progress" data-units={JSON.stringify(units)}>
+    <p class="le-progress__note">
+      Dein Fortschritt wird nur in diesem Browser gespeichert. Es gibt keine Konten und keinen Server. Die Druckansicht ist
+      ein Lern-Nachweis für dich, aber nicht fälschungssicher und nicht für Noten gedacht.
+    </p>
+
+    <p class="le-print-only" id="le-progress-date"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Einheit</th>
+          <th>LPI-Lernziele</th>
+          <th>Besucht</th>
+          <th>Erledigt</th>
+          <th>Quiz</th>
+        </tr>
+      </thead>
+      <tbody id="le-progress-rows"></tbody>
+    </table>
+
+    <p id="le-progress-summary" role="status"></p>
+
+    <div class="le-progress__actions">
+      <button type="button" class="le-btn le-btn--primary" id="le-progress-print">Drucken / als PDF speichern</button>
+      <button type="button" class="le-btn" id="le-progress-export">Sicherung herunterladen</button>
+      <label class="le-btn">
+        Sicherung einspielen
+        <input type="file" accept="application/json,.json" id="le-progress-import" hidden />
+      </label>
+      <button type="button" class="le-btn" id="le-progress-reset">Fortschritt löschen</button>
+    </div>
+    <p id="le-progress-message" role="status"></p>
+  </div>
+</StarlightPage>
+
+<script>
+  import { getState, normalize, replaceState, resetProgress } from '../lib/store';
+
+  interface UnitInfo {
+    id: string;
+    title: string;
+    href: string;
+    objectives: string[];
+  }
+
+  const formatDate = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('de-DE') : '–');
+
+  function render() {
+    const root = document.querySelector<HTMLElement>('.le-progress');
+    const body = document.getElementById('le-progress-rows');
+    if (!root?.dataset.units || !body) return;
+    const units: UnitInfo[] = JSON.parse(root.dataset.units);
+    const state = getState();
+
+    body.replaceChildren();
+    let doneCount = 0;
+    for (const unit of units) {
+      const progress = state.units[unit.id] ?? {};
+      if (progress.done) doneCount++;
+      const row = document.createElement('tr');
+      const titleCell = document.createElement('td');
+      const link = document.createElement('a');
+      link.href = unit.href;
+      link.textContent = unit.title;
+      titleCell.appendChild(link);
+      const cells = [
+        unit.objectives.join(', ') || '–',
+        formatDate(progress.visited),
+        progress.done ? 'ja' : 'nein',
+        progress.quiz ? `${progress.quiz.correct} von ${progress.quiz.total} (${formatDate(progress.quiz.date)})` : '–',
+      ];
+      row.appendChild(titleCell);
+      for (const text of cells) {
+        const cell = document.createElement('td');
+        cell.textContent = text;
+        row.appendChild(cell);
+      }
+      body.appendChild(row);
+    }
+
+    const summary = document.getElementById('le-progress-summary');
+    if (summary) summary.textContent = `${doneCount} von ${units.length} Einheiten erledigt.`;
+    const date = document.getElementById('le-progress-date');
+    if (date) date.textContent = `Stand vom ${new Date().toLocaleDateString('de-DE')}`;
+  }
+
+  function say(text: string) {
+    const message = document.getElementById('le-progress-message');
+    if (message) message.textContent = text;
+  }
+
+  document.addEventListener('click', (event) => {
+    const id = (event.target as HTMLElement).closest('button')?.id;
+    if (id === 'le-progress-print') window.print();
+    else if (id === 'le-progress-export') {
+      const blob = new Blob([JSON.stringify(getState(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = `lern-stand-${new Date().toISOString().slice(0, 10)}.json`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+      say('Sicherung heruntergeladen.');
+    } else if (id === 'le-progress-reset') {
+      if (window.confirm('Willst du deinen gesamten Fortschritt in diesem Browser löschen?')) {
+        resetProgress();
+        say('Fortschritt gelöscht.');
+      }
+    }
+  });
+
+  document.addEventListener('change', async (event) => {
+    const input = event.target as HTMLInputElement;
+    if (input.id !== 'le-progress-import' || !input.files?.[0]) return;
+    try {
+      const imported = normalize(JSON.parse(await input.files[0].text()));
+      if (!imported) throw new Error('invalid');
+      if (!window.confirm('Die Sicherung ersetzt deinen aktuellen Fortschritt in diesem Browser. Fortfahren?')) return;
+      replaceState(imported);
+      say('Sicherung eingespielt.');
+    } catch {
+      say('Diese Datei ist keine gültige Sicherung.');
+    } finally {
+      input.value = '';
+    }
+  });
+
+  window.addEventListener('le:state', render);
+  document.addEventListener('astro:page-load', render);
+</script>

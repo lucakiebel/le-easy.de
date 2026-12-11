@@ -1,0 +1,194 @@
+---
+title: Distributionen und Open Source
+description: Was eine Linux-Distribution ist, wie man eine auswählt und was freie Software und Lizenzen bedeuten.
+unit: distributionen
+objectives: ['1.1', '1.2', '1.3', '4.1']
+environments: [browser, pi, own]
+duration: ca. 90 Minuten
+---
+
+import Classroom from '@components/Classroom.astro';
+import EnvTabs from '@components/EnvTabs.astro';
+import Hint from '@components/Hint.astro';
+import MarkDone from '@components/MarkDone.astro';
+import PrepScript from '@components/PrepScript.astro';
+import Quiz from '@components/Quiz.astro';
+import Solution from '@components/Solution.astro';
+import Task from '@components/Task.astro';
+
+Wer sich im Internet nach Linux umsieht, stößt auf ein Dutzend Namen: Ubuntu, Debian, Fedora, Mint und viele mehr. Das sind **Distributionen**. In dieser Einheit lernst du, was das ist, wie sich die wichtigsten unterscheiden, was „freie Software“ bedeutet und welche Open-Source-Programme du für typische Aufgaben einsetzt.
+
+Dazu brauchst du kein Terminal. Es genügt, wenn du recherchierst und nachdenkst. Ein kurzer Blick auf dein eigenes System hilft aber beim Einstieg.
+
+<Classroom
+  duration="2 bis 3 Unterrichtsstunden"
+  groupFormat="Partnerarbeit für Aufgabe 1 bis 4. Aufgabe 5 in vier Gruppen, jede Gruppe übernimmt einen der vier Bereiche."
+  presentation="Die Gruppen stellen ihre Empfehlungen aus Aufgabe 5 mit Kurzbeschreibung, Vor- und Nachteilen und einem Screenshot vor. Am Ende hat jede Person eine Übersicht aus allen vier Bereichen."
+  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+/>
+
+## Szenario
+
+Du möchtest dir auf deinem Heimrechner Linux installieren und suchst dazu im Internet. Immer wieder ist von „Distributionen“ die Rede. Bevor du dich entscheidest, willst du verstehen, was das ist und worin sich die Angebote unterscheiden.
+
+## Vorbereitung
+
+Wenn du magst, schau zuerst nach, was für ein System du vor dir hast. Das Terminal findest du so:
+
+<EnvTabs>
+  <Fragment slot="browser">
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**.
+  </Fragment>
+  <Fragment slot="pi">
+    Dein Raspberry Pi läuft meist mit Raspberry Pi OS, einer Distribution auf Basis von Debian. Das Terminal öffnest du über das Symbol in der oberen Leiste.
+  </Fragment>
+  <Fragment slot="own">
+    Öffne das Terminal deiner Distribution, bei WSL die Ubuntu-Konsole.
+  </Fragment>
+</EnvTabs>
+
+<PrepScript unit="distributionen" />
+
+## Aufgaben
+
+<Task title="Aufgabe 1: Was ist eine Distribution?">
+
+1. Was gehört alles zu einer Linux-Distribution, außer dem Linux-Kernel?
+2. Sieh auf deinem System nach: Mit `cat /etc/os-release` siehst du Name und Version, mit `uname -r` die Version des Kernels. Was fällt dir auf?
+
+<Hint level={1}>
+Der Kernel allein ist noch kein Betriebssystem, das du bedienen kannst. Überlege, was zusätzlich nötig ist, um Programme zu installieren, Dateien zu verwalten und etwas zu sehen.
+</Hint>
+
+<Solution>
+
+Linux ist streng genommen nur der **Kernel**. Eine Distribution packt um den Kernel herum alles, was man zum Arbeiten braucht:
+
+- die grundlegenden Systemwerkzeuge (meist aus dem GNU-Projekt)
+- eine **Paketverwaltung**, mit der Software installiert, aktualisiert und entfernt wird
+- einen Installer und eine Standardauswahl an Anwendungen, oft mit grafischer **Desktop-Umgebung**
+- Updates und Sicherheitskorrekturen für eine bestimmte Zeit
+
+Verschiedene Distributionen nutzen denselben Kernel, treffen aber unterschiedliche Entscheidungen bei den übrigen Teilen. Die Ausgabe von `/etc/os-release` nennt dir Namen und Version deiner Distribution, `uname -r` die Kernel-Version. Beide Zahlen sind voneinander unabhängig.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 2: Distributionen vergleichen">
+
+Schau dir die großen Distributionen an, zum Beispiel auf [distrowatch.com](https://distrowatch.com). Du entscheidest dich für Ubuntu. Wodurch unterscheidet es sich von Fedora, openSUSE und Arch Linux? Vergleiche:
+
+- die **Paketverwaltung** (Paketformat und Werkzeug)
+- die **Basis**, also aus welcher Distribution sie hervorgegangen ist
+- die **Standard-Desktop-Umgebung**
+
+<Hint level={1}>
+Viele Distributionen gehören zu einer von wenigen großen Familien. Zwei Beispiele für Familien sind „Debian“ und „Red Hat“.
+</Hint>
+
+<Solution>
+
+| Distribution | Familie / Basis | Pakete | Paketwerkzeuge | Standard-Desktop |
+|---|---|---|---|---|
+| Debian | eigenständig | `.deb` | `apt`, `dpkg` | GNOME (wählbar bei der Installation) |
+| Ubuntu | Debian | `.deb` | `apt`, `dpkg` | GNOME |
+| Fedora | Red Hat | `.rpm` | `dnf`, `rpm` | GNOME |
+| openSUSE | eigenständig (SUSE) | `.rpm` | `zypper`, `rpm` | KDE Plasma oder GNOME (wählbar) |
+| Arch Linux | eigenständig | `.pkg.tar.zst` | `pacman` | keiner vorgegeben, du wählst selbst |
+
+Die Tabelle ist eine Momentaufnahme. Standards ändern sich, prüfe sie auf den Seiten der Distributionen. Die Familie bestimmt, welche Befehle du zum Installieren brauchst: `apt install` auf Debian und Ubuntu, `dnf install` auf Fedora, `zypper install` auf openSUSE, `pacman -S` auf Arch.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 3: Ubuntu im Detail">
+
+1. In welchem Rhythmus erscheinen neue Ubuntu-Versionen? Was bedeutet **LTS**, und für wen lohnt sich eine LTS-Version?
+2. Womit verdient die Firma Canonical Geld, obwohl Ubuntu kostenlos ist?
+
+<Solution>
+
+Ubuntu erscheint alle sechs Monate (im April und im Oktober). Alle zwei Jahre, jeweils im April, erscheint eine **LTS**-Version (*Long Term Support*), die über mehrere Jahre mit Sicherheitsupdates versorgt wird. LTS lohnt sich, wenn ein System lange stabil laufen soll, etwa auf Servern oder Rechnern, die man nicht dauernd anfasst. Wer immer die neuesten Programmversionen will, nimmt die Zwischenversionen, die nur kurz unterstützt werden.
+
+Canonical verdient vor allem mit **Dienstleistungen**: kostenpflichtiger Support, Beratung, Wartungsverträge und Angebote für Unternehmen. Die Software selbst ist frei.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 4: Freie Software und Lizenzen">
+
+1. Was versteht man unter „freier Software“ und „Open Source“? Wie lauten die **vier Freiheiten** der freien Software?
+2. Wie funktioniert die **GPL**? Was ist der Unterschied zu einer Lizenz wie der **BSD**- oder **MIT**-Lizenz?
+3. Was ist ein **eingebettetes System** (embedded system)? Nenne drei Geräte, auf denen oft Linux läuft.
+
+<Hint level={1}>
+Die vier Freiheiten werden ab null gezählt. Sie betreffen: Ausführen, Untersuchen und Ändern, Weitergeben, Verbessert weitergeben.
+</Hint>
+
+<Solution>
+
+**Freie Software** ist Software, bei der Nutzerinnen und Nutzer vier Freiheiten haben:
+
+0. das Programm für jeden Zweck auszuführen
+1. zu untersuchen, wie es arbeitet, und es zu ändern (dafür braucht man den Quelltext)
+2. Kopien weiterzugeben
+3. veränderte Versionen weiterzugeben
+
+**Open Source** betont die offene Verfügbarkeit des Quelltextes. In der Praxis überschneiden sich beide Begriffe stark, und Software unter diesen Lizenzen nennt man oft **FOSS** oder **FLOSS**.
+
+Die **GPL** ist eine *Copyleft*-Lizenz. Du darfst die Software ändern und weitergeben, aber wer das tut, muss sie wieder unter derselben Lizenz weitergeben. Die Freiheiten bleiben so erhalten. Die **BSD**- und die **MIT**-Lizenz sind *permissiv*: Sie erlauben fast alles, auch den Einbau in nicht freie Produkte, solange der Lizenzhinweis bleibt.
+
+Ein **eingebettetes System** ist ein Computer, der fest in ein Gerät eingebaut ist und eine bestimmte Aufgabe erfüllt. Beispiele mit Linux: Heimrouter, Smart-TVs, Smartphones (Android nutzt den Linux-Kernel), Auto-Infotainment, Industriesteuerungen.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 5: Anwendungen empfehlen">
+
+Bekannte fragen dich um Rat. Empfiehl pro Punkt mindestens eine freie Anwendung. Notiere jeweils eine Kurzbeschreibung sowie Vor- und Nachteile.
+
+**A. Desktop**: Büro und Produktivität, Multimedia-Wiedergabe, Bildbearbeitung, E-Mail und Browser
+
+**B. Webserver für einen Verein**: HTTP-Server, Content-Management-System, Datenbank
+
+**C. Server im Heimnetz oder Büro**: Dateiserver, Mailserver, DHCP und DNS
+
+**D. Entwicklung**: Entwicklungsumgebungen und Werkzeuge für C, Java, Perl, Python und PHP
+
+<Hint level={1}>
+Auch Programme, die du von anderen Betriebssystemen kennst, gibt es oft für Linux. Und für viele Aufgaben gibt es mehrere Möglichkeiten. Wichtig ist, dass du Vor- und Nachteile nennen kannst.
+</Hint>
+
+<Solution summary="Beispielempfehlungen anzeigen">
+
+Das ist eine Auswahl. Es gibt keine einzig richtige Antwort.
+
+| Bereich | Beispiele |
+|---|---|
+| Büro | LibreOffice |
+| Multimedia | VLC |
+| Bildbearbeitung | GIMP (Pixelgrafik), Inkscape (Vektorgrafik) |
+| E-Mail und Web | Thunderbird, Firefox |
+| HTTP-Server | Apache HTTP Server, nginx |
+| CMS | WordPress, Drupal, Joomla |
+| Datenbank | MariaDB, MySQL, PostgreSQL |
+| Dateiserver | Samba (auch für Windows-Rechner), NFS |
+| Mailserver | Postfix, Exim, Dovecot (Abruf per IMAP) |
+| DHCP und DNS | dnsmasq (beides in einem), Kea (DHCP), BIND (DNS) |
+| C | GCC, Clang, Make |
+| Java | OpenJDK, Eclipse, IntelliJ IDEA Community |
+| Perl, Python, PHP | der Interpreter der Distribution, dazu ein Editor oder eine IDE wie VS Code (freie Builds: VSCodium) oder Geany |
+
+</Solution>
+
+</Task>
+
+## Quiz
+
+<Quiz unit="distributionen" />
+
+<MarkDone />

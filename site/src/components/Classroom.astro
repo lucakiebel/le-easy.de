@@ -1,0 +1,31 @@
+---
+/** "Im Unterricht" box: duration, group format, presentation and evaluation for teachers. */
+interface Props {
+  duration?: string;
+  groupFormat?: string;
+  presentation?: string;
+  evaluation?: string;
+}
+const { duration, groupFormat, presentation, evaluation } = Astro.props;
+const rows = [
+  ['Dauer', duration],
+  ['Sozialform', groupFormat],
+  ['Präsentation', presentation],
+  ['Evaluation', evaluation],
+].filter(([, value]) => value);
+---
+
+<details class="le-classroom">
+  <summary>Im Unterricht</summary>
+  <dl>
+    {
+      rows.map(([label, value]) => (
+        <>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </>
+      ))
+    }
+  </dl>
+  <slot />
+</details>

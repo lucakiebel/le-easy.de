@@ -1,0 +1,19 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+import { ClientRouter } from 'astro:transitions';
+---
+
+<Default {...Astro.props}><slot /></Default>
+
+{/* Set the environment before first paint so the right tab content shows without a flash. */}
+<script is:inline>
+  try {
+    var stored = JSON.parse(localStorage.getItem('le-easy:v1'));
+    document.documentElement.dataset.env = (stored && stored.env) || 'browser';
+  } catch (error) {
+    document.documentElement.dataset.env = 'browser';
+  }
+</script>
+
+{/* Client-side navigation keeps the terminal (and the running Linux) alive between pages. */}
+<ClientRouter />

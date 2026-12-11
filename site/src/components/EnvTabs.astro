@@ -1,0 +1,54 @@
+---
+/**
+ * Tabs that follow the global environment choice. Usage in MDX:
+ *
+ *   <EnvTabs>
+ *     <Fragment slot="browser">...</Fragment>
+ *     <Fragment slot="pi">...</Fragment>
+ *     <Fragment slot="own">...</Fragment>
+ *   </EnvTabs>
+ *
+ * A pane without content falls back to a short note. All panes are in the HTML,
+ * CSS shows the active one, so no hydration is needed.
+ */
+import { ENV_LABELS, type Env } from '../lib/store';
+
+const envs = Object.keys(ENV_LABELS) as Env[];
+---
+
+<div class="le-env">
+  <div class="le-env__tabs" role="tablist" aria-label="Umgebung">
+    {
+      envs.map((env) => (
+        <button type="button" role="tab" class="le-env__tab" data-env={env} aria-selected="false">
+          {ENV_LABELS[env]}
+        </button>
+      ))
+    }
+  </div>
+  {
+    envs.map((env) => (
+      <div class="le-env__pane" role="tabpanel" data-pane={env}>
+        {Astro.slots.has(env) ? <slot name={env} /> : <p>Hier gibt es in dieser Umgebung nichts Besonderes zu beachten.</p>}
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  import { getEnv, setEnv, type Env } from '../lib/store';
+
+  function refreshTabs() {
+    const current = getEnv();
+    document.querySelectorAll<HTMLElement>('.le-env__tab').forEach((tab) => {
+      tab.setAttribute('aria-selected', String(tab.dataset.env === current));
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    const tab = (event.target as HTMLElement).closest<HTMLElement>('.le-env__tab');
+    if (tab?.dataset.env) setEnv(tab.dataset.env as Env);
+  });
+  window.addEventListener('le:state', refreshTabs);
+  document.addEventListener('astro:page-load', refreshTabs);
+</script>

@@ -1,0 +1,101 @@
+- type: single
+  question: Was ist der Linux-Kern (Kernel)?
+  options:
+    - Der Teil des Betriebssystems, der Hardware verwaltet und Programme ausführt.
+    - Eine grafische Oberfläche, mit der man Programme startet.
+    - Eine Sammlung fertiger Büroprogramme.
+    - Ein Paketformat für Software.
+  correct: [0]
+  explanation: Der Kernel ist das Herz des Betriebssystems. Oberfläche, Programme und Paketverwaltung kommen von der Distribution.
+
+- type: single
+  question: Was macht eine Linux-Distribution aus?
+  options:
+    - Kernel, Systemwerkzeuge, Paketverwaltung und eine Auswahl an Anwendungen als Gesamtpaket.
+    - Nur der Linux-Kernel in einer bestimmten Version.
+    - Ein Programm, das Windows-Software unter Linux ausführt.
+    - Eine Lizenz für freie Software.
+  correct: [0]
+  explanation: Distributionen bündeln den Kernel mit Werkzeugen, Paketverwaltung, Installer und Anwendungen und sorgen für Updates.
+
+- type: multiple
+  question: Welche beiden Distributionen basieren auf Debian?
+  options:
+    - Ubuntu
+    - Fedora
+    - Linux Mint
+    - openSUSE
+    - Arch Linux
+  correct: [0, 2]
+  explanation: Ubuntu und Linux Mint sind Ableger von Debian. Fedora gehört zur Red-Hat-Familie, openSUSE und Arch sind eigenständig.
+
+- type: single
+  question: Welches Paketformat und -werkzeug gehört zu Debian und Ubuntu?
+  options:
+    - ".deb mit `apt`"
+    - ".rpm mit `dnf`"
+    - ".rpm mit `zypper`"
+    - ".exe mit `setup`"
+  correct: [0]
+  explanation: Debian und Ableger nutzen `.deb`-Pakete, die man meist mit `apt` verwaltet. `dnf` gehört zu Fedora und `zypper` zu openSUSE.
+
+- type: single
+  question: Wofür steht die Abkürzung LTS bei Ubuntu?
+  options:
+    - Long Term Support
+    - Linux Terminal System
+    - Local Test Server
+    - Lightweight Tiny Setup
+  correct: [0]
+  explanation: LTS-Versionen erhalten über mehrere Jahre Sicherheitsupdates und eignen sich für Systeme, die lange stabil laufen sollen.
+
+- type: multiple
+  question: Welche beiden Aussagen über die vier Freiheiten freier Software stimmen?
+  options:
+    - Man darf die Software für jeden Zweck ausführen.
+    - Man darf die Software nur privat, nicht geschäftlich nutzen.
+    - Man darf den Quelltext untersuchen und ändern.
+    - Man darf Änderungen nur an den ursprünglichen Autor schicken.
+    - Weitergabe ist nur gegen Gebühr erlaubt.
+  correct: [0, 2]
+  explanation: Freie Software erlaubt Nutzung für jeden Zweck, Untersuchung und Änderung des Quelltextes sowie die Weitergabe von Kopien und veränderten Versionen.
+
+- type: single
+  question: Was unterscheidet die GPL von der BSD-Lizenz?
+  options:
+    - Bei der GPL müssen veränderte Versionen wieder unter der GPL weitergegeben werden (Copyleft).
+    - Die BSD-Lizenz verbietet die kommerzielle Nutzung.
+    - Die GPL erlaubt keine Änderungen am Quelltext.
+    - Es gibt keinen Unterschied, beide sind Copyleft-Lizenzen.
+  correct: [0]
+  explanation: Die GPL ist eine Copyleft-Lizenz. Die BSD-Lizenz ist permissiv und erlaubt auch die Verwendung in nicht freier Software.
+
+- type: single
+  question: Welches Programm ist ein freies Office-Paket?
+  options:
+    - LibreOffice
+    - Microsoft Office
+    - Adobe Photoshop
+    - Apple Pages
+  correct: [0]
+  explanation: LibreOffice ist freie Software. Die anderen Programme sind proprietär.
+
+- type: single
+  question: Welches Programm wird als freier Webserver eingesetzt?
+  options:
+    - Apache HTTP Server
+    - GIMP
+    - Thunderbird
+    - Inkscape
+  correct: [0]
+  explanation: Apache (und nginx) sind verbreitete freie Webserver. GIMP und Inkscape sind Grafikprogramme, Thunderbird ist ein Mailprogramm.
+
+- type: single
+  question: Welches der folgenden Geräte ist ein typisches eingebettetes System mit Linux?
+  options:
+    - Ein Heimrouter
+    - Ein Taschenrechner ohne Betriebssystem
+    - Ein gedrucktes Handbuch
+    - Eine Armbanduhr mit Zifferblatt
+  correct: [0]
+  explanation: Router, Smart-TVs und Smartphones sind Beispiele für eingebettete Geräte, in denen Linux läuft.

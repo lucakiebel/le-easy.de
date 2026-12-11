@@ -1,0 +1,55 @@
+---
+/**
+ * Shows how to load the starting state of a unit in every environment and
+ * displays the full script, so nobody has to run code they cannot read.
+ * The script lives in public/prep/<unit>.sh and only creates files in $HOME.
+ */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import EnvTabs from './EnvTabs.astro';
+
+interface Props {
+  unit: string;
+}
+const { unit } = Astro.props;
+const script = readFileSync(resolve(process.cwd(), 'public', 'prep', `${unit}.sh`), 'utf8');
+---
+
+<div class="le-prep" data-unit={unit}>
+  <p><strong>Startzustand</strong>: Diese Einheit setzt ein paar Dateien in deinem Home-Verzeichnis voraus. Das Skript legt sie an. Es braucht kein root.</p>
+  <EnvTabs>
+    <Fragment slot="browser">
+      <p>
+        <button type="button" class="le-btn le-btn--primary le-prep__btn" data-prep-unit={unit}>Im Browser-Linux laden</button>
+      </p>
+    </Fragment>
+    <Fragment slot="pi">
+      <p>Gib im Terminal deines Raspberry Pi diesen Befehl ein:</p>
+      <pre><code class="le-prep__oneliner" data-prep-unit={unit}>curl -fsSL &lt;diese-seite&gt;/prep/{unit}.sh | sh</code></pre>
+    </Fragment>
+    <Fragment slot="own">
+      <p>Gib im Terminal deines Linux (VM, WSL oder Live-USB) diesen Befehl ein:</p>
+      <pre><code class="le-prep__oneliner" data-prep-unit={unit}>curl -fsSL &lt;diese-seite&gt;/prep/{unit}.sh | sh</code></pre>
+    </Fragment>
+  </EnvTabs>
+  <details>
+    <summary>Skript ansehen</summary>
+    <pre><code>{script}</code></pre>
+  </details>
+</div>
+
+<script>
+  function fillOneLiners() {
+    document.querySelectorAll<HTMLElement>('.le-prep__oneliner').forEach((code) => {
+      code.textContent = `curl -fsSL ${location.origin}/prep/${code.dataset.prepUnit}.sh | sh`;
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('.le-prep__btn');
+    if (button?.dataset.prepUnit) {
+      window.dispatchEvent(new CustomEvent('le:prep', { detail: { unit: button.dataset.prepUnit } }));
+    }
+  });
+  document.addEventListener('astro:page-load', fillOneLiners);
+</script>

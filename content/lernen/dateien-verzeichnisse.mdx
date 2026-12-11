@@ -1,0 +1,226 @@
+---
+title: Dateien und Verzeichnisse
+description: Im Dateisystem zurechtfinden, Dateien und Verzeichnisse anlegen, verschieben, kopieren und löschen.
+unit: dateien-verzeichnisse
+objectives: ['2.3', '2.4']
+environments: [browser, pi, own]
+duration: ca. 60 Minuten
+---
+
+import Classroom from '@components/Classroom.astro';
+import EnvTabs from '@components/EnvTabs.astro';
+import Hint from '@components/Hint.astro';
+import MarkDone from '@components/MarkDone.astro';
+import PrepScript from '@components/PrepScript.astro';
+import Quiz from '@components/Quiz.astro';
+import Solution from '@components/Solution.astro';
+import Task from '@components/Task.astro';
+
+Eine der Hauptaufgaben eines Betriebssystems ist es, Daten als Dateien auf Datenträgern zu speichern. Wer auf der Kommandozeile arbeitet, muss deshalb verstehen, wie der Verzeichnisbaum aufgebaut ist und wie man sich darin bewegt.
+
+In dieser Einheit lernst du, dich im Dateisystem zurechtzufinden und Dateien und Verzeichnisse zu erstellen, zu kopieren, zu verschieben und zu löschen.
+
+<Classroom
+  duration="2 Unterrichtsstunden"
+  groupFormat="Partnerarbeit"
+  presentation="Jedes Paar zeigt seine Befehlsfolge und einen Screenshot der fertigen Struktur."
+  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+/>
+
+## Szenario
+
+Du möchtest dir einen Ordner für deine Schuldokumente anlegen. Pro Fach gibt es je einen Unterordner für Dokumente und für Hausaufgaben. Dazu kommen ein Stundenplan und eine versteckte Datei für Privates. So soll es am Ende aussehen:
+
+```text
+Schule/
+├── Fach1/
+│   ├── Dokumente/
+│   └── Hausaufgaben/
+├── Fach2/
+│   ├── Dokumente/
+│   └── Hausaufgaben/
+├── Fach3/
+│   ├── Dokumente/
+│   └── Hausaufgaben/
+├── .privat
+└── Stundenplan.txt
+```
+
+Damit dein richtiges Home-Verzeichnis sauber bleibt, übst du in einem eigenen Ordner `~/uebung`. Das Startskript legt ihn an.
+
+## Vorbereitung
+
+### Terminal öffnen
+
+<EnvTabs>
+  <Fragment slot="browser">
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. Das Terminal bleibt offen, wenn du die Seite wechselst.
+  </Fragment>
+  <Fragment slot="pi">
+    Öffne auf dem Raspberry Pi das Terminal über das Symbol in der oberen Leiste.
+  </Fragment>
+  <Fragment slot="own">
+    Öffne das Terminal deiner Distribution (oft mit Strg+Alt+T), bei WSL die Ubuntu-Konsole, in einer VM das Terminal im Gastsystem.
+  </Fragment>
+</EnvTabs>
+
+### Startzustand laden
+
+<PrepScript unit="dateien-verzeichnisse" />
+
+## Die wichtigsten Befehle
+
+| Befehl | Was er tut | Beispiel |
+|---|---|---|
+| `pwd` | zeigt das aktuelle Verzeichnis (Working Directory) | `pwd` |
+| `ls` | listet den Inhalt auf. `-l` zeigt Details, `-a` auch versteckte Dateien | `ls -la` |
+| `cd` | wechselt das Verzeichnis | `cd Bilder` |
+| `mkdir` | legt ein Verzeichnis an. `-p` legt auch fehlende Elternverzeichnisse an | `mkdir -p a/b/c` |
+| `touch` | legt eine leere Datei an oder aktualisiert ihren Zeitstempel | `touch notiz.txt` |
+| `cp` | kopiert. Verzeichnisse brauchen `-r` | `cp -r Bilder Backup` |
+| `mv` | verschiebt oder benennt um | `mv alt.txt neu.txt` |
+| `rm` | löscht Dateien. Verzeichnisse brauchen `-r` | `rm -r Ordner` |
+| `rmdir` | löscht ein leeres Verzeichnis | `rmdir Leer` |
+| `ln -s` | legt eine symbolische Verknüpfung an | `ln -s Ziel Linkname` |
+
+Dazu gehören ein paar Abkürzungen für Pfade:
+
+- `/` ist das Wurzelverzeichnis, der Anfang des Baums. Ein **absoluter Pfad** beginnt damit, etwa `/etc/passwd`.
+- Ein **relativer Pfad** beginnt nicht mit `/` und gilt ab dem aktuellen Verzeichnis, etwa `Schule/Fach1`.
+- `.` ist das aktuelle Verzeichnis, `..` das übergeordnete.
+- `~` steht für dein Home-Verzeichnis.
+
+:::caution
+`rm` fragt nicht nach und kennt keinen Papierkorb. Was du löschst, ist weg. Prüfe vor `rm -r` mit `pwd` und `ls`, wo du bist.
+:::
+
+## Aufgaben
+
+<Task title="Aufgabe 1: Umschauen">
+
+Wechsle in deinen Übungsordner und sieh dir an, was darin liegt.
+
+1. In welchem Verzeichnis bist du gerade, bevor du etwas tust? Wie lässt du dir das anzeigen?
+2. Wechsle nach `~/uebung`. Was zeigt `ls`, was zeigt `ls -a`? Was ist an `.versteckt` besonders?
+3. Führe `cd` ohne weitere Angaben aus. Wohin führt dich das? Und wie kommst du zurück?
+
+<Hint level={1}>
+Mit `pwd` fragst du nach dem aktuellen Verzeichnis. Dateien, deren Name mit einem Punkt beginnt, sind versteckt. Dafür gibt es eine Option bei `ls`.
+</Hint>
+
+<Solution>
+
+```bash
+pwd              # zeigt z. B. /home/pi
+cd ~/uebung
+ls               # Bilder  Musik  notizen.txt
+ls -a            # zusätzlich: .  ..  .versteckt
+cd               # ohne Angabe: immer zurück ins Home-Verzeichnis
+cd ~/uebung      # und wieder hin
+```
+
+Dateinamen mit einem Punkt am Anfang werden von `ls` ohne `-a` nicht angezeigt. Das ist eine Konvention, kein Schutz: Wer mit `ls -a` nachschaut, sieht die Datei.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 2: Struktur anlegen">
+
+Lege im Ordner `~/uebung` die Struktur aus dem Szenario an: `Schule` mit drei Fächern und deren Unterordnern, dazu `Stundenplan.txt` und `.privat`.
+
+Überprüfe das Ergebnis danach mit einem einzigen Befehl, der die gesamte Struktur samt Dateiinformationen zeigt.
+
+<Hint level={1}>
+Du brauchst `mkdir` für Ordner und `touch` für leere Dateien. Mit `mkdir -p` legst du einen Ordner samt seinen Elternordnern in einem Schritt an.
+</Hint>
+<Hint level={2}>
+`mkdir -p Schule/Fach1/Dokumente` erzeugt `Schule`, `Fach1` und `Dokumente` auf einmal. Mit der Klammer-Schreibweise der Shell (`Fach{1,2,3}`) sparst du Tipparbeit.
+</Hint>
+<Hint level={3}>
+Für die Prüfung: `ls -laR` listet rekursiv (`-R`) alle Unterordner mit Details (`-l`) und versteckten Dateien (`-a`).
+</Hint>
+
+<Solution>
+
+```bash
+cd ~/uebung
+mkdir -p Schule/Fach{1,2,3}/{Dokumente,Hausaufgaben}
+touch Schule/Stundenplan.txt Schule/.privat
+ls -laR Schule
+```
+
+Die Klammern `{1,2,3}` und `{Dokumente,Hausaufgaben}` expandiert die Shell, bevor `mkdir` läuft. Der Befehl bekommt also neun Pfade. Ohne diese Abkürzung geht es genauso, nur mit neun einzelnen `mkdir`-Aufrufen oder neun Pfaden hintereinander.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 3: Pfade verstehen">
+
+1. Wechsle mit `cd Schule/` in den Ordner und zurück. Mach dasselbe mit `cd ~/uebung/Schule/`. Was ist der Unterschied zwischen den beiden Befehlen, und wann funktioniert welcher?
+2. Was ist ein absoluter, was ein relativer Pfad? Gib für `Fach1` einen absoluten und einen relativen Pfad an, ausgehend von `~/uebung`.
+
+<Solution>
+
+`cd Schule/` ist ein **relativer** Pfad. Er funktioniert nur, wenn du gerade in `~/uebung` bist, denn Linux sucht `Schule` ab dem aktuellen Verzeichnis. `cd ~/uebung/Schule/` ist ab dem Home-Verzeichnis angegeben und funktioniert von überall, weil `~` immer auf dein Home-Verzeichnis zeigt.
+
+Für `Fach1` ausgehend von `~/uebung`: relativ `Schule/Fach1`, absolut zum Beispiel `/home/pi/uebung/Schule/Fach1`. Dein Benutzername kann anders lauten. `echo ~` zeigt dir den Anfang.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 4: Verschieben und verknüpfen">
+
+1. Lege in `~/uebung` einen Ordner `Dokumente` an und verschiebe `Schule` dorthin.
+2. Lege in `~/uebung` eine symbolische Verknüpfung `Schule` an, die auf den neuen Ort zeigt, damit du weiterhin schnell dorthin kommst.
+3. Prüfe mit `ls -l`, wie die Verknüpfung dargestellt wird.
+
+<Hint level={1}>
+`mv Quelle Ziel` verschiebt. Ist das Ziel ein vorhandener Ordner, landet die Quelle darin.
+</Hint>
+<Hint level={2}>
+`ln -s Ziel Linkname`: Zuerst steht, worauf die Verknüpfung zeigt, danach, wie sie heißt.
+</Hint>
+
+<Solution>
+
+```bash
+cd ~/uebung
+mkdir Dokumente
+mv Schule Dokumente/
+ln -s Dokumente/Schule Schule
+ls -l            # Schule -> Dokumente/Schule
+```
+
+In der Ausgabe von `ls -l` beginnt die Zeile der Verknüpfung mit `l`, und ein Pfeil zeigt auf das Ziel. Wird das Ziel später verschoben oder gelöscht, zeigt die Verknüpfung ins Leere.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 5: Aufräumen">
+
+1. Lösche die Datei `Stundenplan.txt`.
+2. Lösche das Verzeichnis `Fach3` samt Inhalt. Warum klappt `rmdir Fach3` hier nicht? Was benutzt du stattdessen?
+
+<Solution>
+
+```bash
+cd ~/uebung/Dokumente/Schule
+rm Stundenplan.txt
+rm -r Fach3
+```
+
+`rmdir` löscht nur **leere** Verzeichnisse. `Fach3` enthält noch `Dokumente` und `Hausaufgaben`, deshalb meldet `rmdir` einen Fehler. `rm -r` löscht rekursiv das Verzeichnis und alles darunter. Genau deshalb ist es gefährlich.
+
+</Solution>
+
+</Task>
+
+## Quiz
+
+<Quiz unit="dateien-verzeichnisse" />
+
+<MarkDone />

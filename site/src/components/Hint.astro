@@ -1,0 +1,12 @@
+---
+interface Props {
+  /** Hints are staged: level 1 is the gentlest nudge. */
+  level?: number;
+}
+const { level = 1 } = Astro.props;
+---
+
+<details class="le-hint">
+  <summary>Hinweis {level}</summary>
+  <slot />
+</details>

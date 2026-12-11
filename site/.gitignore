@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+# generated or large v86 assets (see README.md)
+public/v86/libv86.mjs
+public/v86/v86.wasm
+public/v86/*.bin
+public/v86/*.img
+public/v86/*.iso
+public/v86/*.cpio.gz

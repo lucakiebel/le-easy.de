@@ -1,0 +1,380 @@
+---
+/**
+ * Dockable terminal panel running a Linux in the browser (v86).
+ * - Mounted from the PageFrame override and persisted across client-side navigation,
+ *   so the running Linux survives a page change.
+ * - Nothing heavy is loaded before the first click on "Linux starten".
+ * - Needs the assets from `npm run prepare:v86` and a config at public/v86/config.json.
+ */
+---
+
+<button type="button" class="le-btn le-btn--primary le-termtoggle" id="le-term-toggle" aria-controls="le-term">
+  Terminal öffnen
+</button>
+
+<aside class="le-term" id="le-term" aria-label="Terminal" transition:persist="le-terminal">
+  <div class="le-term__bar">
+    <span class="le-term__title">Terminal</span>
+    <span class="le-term__status" id="le-term-status" role="status"></span>
+    <button type="button" class="le-btn" id="le-term-prep" disabled title="Legt die Dateien für diese Einheit an">
+      Startzustand laden
+    </button>
+    <button type="button" class="le-btn" id="le-term-reset" disabled>Zurücksetzen</button>
+    <button type="button" class="le-btn" id="le-term-dock" title="Panel rechts oder unten andocken">Andocken</button>
+    <button type="button" class="le-btn" id="le-term-close" aria-label="Terminal schließen">Schließen</button>
+  </div>
+  <div class="le-term__body">
+    <div class="le-term__screen" id="le-term-screen"></div>
+    <div class="le-term__msg" id="le-term-msg">
+      <p>
+        Hier läuft ein kleines Linux direkt in deinem Browser. Es startet erst, wenn du auf den Knopf klickst, und
+        läuft weiter, wenn du die Seite wechselst. Dein Stand wird automatisch in diesem Browser gespeichert.
+      </p>
+      <p class="le-term__hint le-term__keyboard" style="display: none">Am Handy ist das Terminal mühsam. Besser mit Tastatur.</p>
+      <p class="le-term__hint" id="le-term-envnote"></p>
+      <button type="button" class="le-btn le-btn--primary" id="le-term-start">Linux starten</button>
+      <p class="le-term__hint" id="le-term-error" role="alert"></p>
+    </div>
+  </div>
+</aside>
+
+<script>
+  import '@xterm/xterm/css/xterm.css';
+  import { getEnv, ENV_LABELS } from '../lib/store';
+
+  interface TermConfig {
+    /** Bumped when the image changes, so stale snapshots are dropped. */
+    version: string;
+    memoryMb: number;
+    bios: string;
+    vgaBios: string;
+    bzimage?: string;
+    initrd?: string;
+    hda?: string;
+    cdrom?: string;
+    cmdline?: string;
+    /** Regex (as string) that matches the end of the boot output once a shell prompt is ready. */
+    readyPattern?: string;
+  }
+
+  // Minimal shape of the v86 emulator that this panel uses.
+  interface Emulator {
+    add_listener(event: string, listener: (arg: never) => void): void;
+    serial0_send(data: string): void;
+    save_state(): Promise<ArrayBuffer>;
+    destroy(): Promise<void>;
+  }
+
+  const BASE = '/v86/';
+  const DOCK_KEY = 'le-easy:dock';
+  const DB_NAME = 'le-easy';
+  const DB_STORE = 'snapshots';
+
+  let isOpen = false;
+  let emulator: Emulator | null = null;
+  let terminal: import('@xterm/xterm').Terminal | null = null;
+  let fit: import('@xterm/addon-fit').FitAddon | null = null;
+  let config: TermConfig | null = null;
+  let starting = false;
+  let saveTimer: number | undefined;
+  let tail = '';
+  let readyWaiters: (() => void)[] = [];
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
+
+  // ---------- panel state ----------
+
+  function readDock(): string {
+    try {
+      return localStorage.getItem(DOCK_KEY) ?? '';
+    } catch {
+      return '';
+    }
+  }
+
+  function applyPanelState() {
+    document.body.dataset.term = isOpen ? 'open' : 'closed';
+    const dock = readDock();
+    if (dock) document.body.dataset.dock = dock;
+    else delete document.body.dataset.dock;
+    if (isOpen) requestAnimationFrame(() => fit?.fit());
+  }
+
+  function setOpen(open: boolean) {
+    isOpen = open;
+    applyPanelState();
+    if (open) refreshEnvNote();
+  }
+
+  function refreshEnvNote() {
+    const note = $('le-term-envnote');
+    if (!note) return;
+    const env = getEnv();
+    note.textContent =
+      env === 'browser'
+        ? ''
+        : `Du hast oben „${ENV_LABELS[env]}“ gewählt. Dieses Terminal ist trotzdem ein Browser-Linux und kann von deinem System abweichen.`;
+  }
+
+  function setStatus(text: string) {
+    const status = $('le-term-status');
+    if (status) status.textContent = text;
+  }
+
+  function showMessage(show: boolean, error = '') {
+    const msg = $('le-term-msg');
+    if (msg) msg.hidden = !show;
+    const err = $('le-term-error');
+    if (err) err.textContent = error;
+  }
+
+  // ---------- snapshot storage (IndexedDB) ----------
+
+  function openDb(): Promise<IDBDatabase> {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(DB_NAME, 1);
+      request.onupgradeneeded = () => request.result.createObjectStore(DB_STORE);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async function dbOp<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>): Promise<T | undefined> {
+    try {
+      const db = await openDb();
+      return await new Promise<T>((resolve, reject) => {
+        const request = run(db.transaction(DB_STORE, mode).objectStore(DB_STORE));
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    } catch {
+      return undefined; // no IndexedDB (private mode): the Linux still works, just without a saved state
+    }
+  }
+
+  const snapshotKey = () => `snapshot:${config?.version ?? 'none'}`;
+  const loadSnapshot = () => dbOp<ArrayBuffer>('readonly', (s) => s.get(snapshotKey()));
+  const storeSnapshot = (buffer: ArrayBuffer) => dbOp('readwrite', (s) => s.put(buffer, snapshotKey()));
+  const deleteSnapshot = () => dbOp('readwrite', (s) => s.delete(snapshotKey()));
+
+  async function saveNow() {
+    if (!emulator) return;
+    setStatus('speichere …');
+    try {
+      await storeSnapshot(await emulator.save_state());
+      setStatus('gespeichert');
+    } catch {
+      setStatus('');
+    }
+  }
+
+  function scheduleSave() {
+    window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(saveNow, 20_000);
+  }
+
+  // ---------- emulator ----------
+
+  async function loadConfig(): Promise<TermConfig | null> {
+    try {
+      const response = await fetch(`${BASE}config.json`, { cache: 'no-cache' });
+      if (!response.ok) return null;
+      return (await response.json()) as TermConfig;
+    } catch {
+      return null;
+    }
+  }
+
+  async function ensureTerminal() {
+    if (terminal) return;
+    const [{ Terminal }, { FitAddon }] = await Promise.all([import('@xterm/xterm'), import('@xterm/addon-fit')]);
+    terminal = new Terminal({
+      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+      fontSize: 14,
+      cursorBlink: true,
+      theme: { background: '#0b0f12', foreground: '#d6e2da' },
+    });
+    fit = new FitAddon();
+    terminal.loadAddon(fit);
+    const screen = $('le-term-screen');
+    if (screen) {
+      terminal.open(screen);
+      new ResizeObserver(() => fit?.fit()).observe(screen);
+    }
+    fit.fit();
+    terminal.onData((data) => {
+      emulator?.serial0_send(data);
+      scheduleSave();
+    });
+  }
+
+  function watchOutput(chunk: string) {
+    tail = (tail + chunk).slice(-200);
+    if (readyWaiters.length && new RegExp(config?.readyPattern ?? '[#$] $').test(tail)) {
+      readyWaiters.forEach((resolve) => resolve());
+      readyWaiters = [];
+    }
+  }
+
+  function waitUntilReady(): Promise<void> {
+    return new Promise((resolve) => {
+      readyWaiters.push(resolve);
+      window.setTimeout(resolve, 60_000); // never block forever
+    });
+  }
+
+  async function startLinux() {
+    if (emulator || starting) return;
+    starting = true;
+    const startButton = $<HTMLButtonElement>('le-term-start');
+    if (startButton) startButton.disabled = true;
+    showMessage(true);
+    setStatus('startet …');
+
+    try {
+      config = await loadConfig();
+      if (!config) {
+        showMessage(
+          true,
+          'Das Browser-Linux ist in dieser Version noch nicht eingerichtet: public/v86/config.json fehlt. ' +
+            'Siehe README im Ordner site/ (npm run prepare:v86 und Image-Bau).',
+        );
+        setStatus('');
+        return;
+      }
+      await ensureTerminal();
+      const { V86 } = await import(/* @vite-ignore */ `${BASE}libv86.mjs`);
+      const snapshot = await loadSnapshot();
+
+      const options: Record<string, unknown> = {
+        wasm_path: `${BASE}v86.wasm`,
+        memory_size: config.memoryMb * 1024 * 1024,
+        vga_memory_size: 2 * 1024 * 1024,
+        bios: { url: BASE + config.bios },
+        vga_bios: { url: BASE + config.vgaBios },
+        cmdline: config.cmdline,
+        autostart: true,
+        disable_keyboard: true, // keyboard goes through xterm and the serial line
+        disable_mouse: true,
+      };
+      if (config.bzimage) options.bzimage = { url: BASE + config.bzimage };
+      if (config.initrd) options.initrd = { url: BASE + config.initrd };
+      if (config.hda) options.hda = { url: BASE + config.hda };
+      if (config.cdrom) options.cdrom = { url: BASE + config.cdrom };
+      if (snapshot) options.initial_state = { buffer: snapshot };
+
+      let pending: number[] = [];
+      let flushScheduled = false;
+      const decoder = new TextDecoder();
+      const instance: Emulator = new V86(options);
+      instance.add_listener('serial0-output-byte', ((byte: number) => {
+        pending.push(byte);
+        if (flushScheduled) return;
+        flushScheduled = true;
+        requestAnimationFrame(() => {
+          flushScheduled = false;
+          const bytes = Uint8Array.from(pending);
+          pending = [];
+          terminal?.write(bytes);
+          watchOutput(decoder.decode(bytes, { stream: true }));
+        });
+      }) as (arg: never) => void);
+      emulator = instance;
+
+      showMessage(false);
+      setStatus(snapshot ? 'gespeicherter Stand geladen' : 'läuft');
+      ($('le-term-prep') as HTMLButtonElement).disabled = false;
+      ($('le-term-reset') as HTMLButtonElement).disabled = false;
+      terminal?.focus();
+    } catch (error) {
+      showMessage(true, `Start fehlgeschlagen: ${(error as Error).message}`);
+      setStatus('');
+    } finally {
+      starting = false;
+      if (startButton) startButton.disabled = false;
+    }
+  }
+
+  async function resetLinux() {
+    if (!window.confirm('Das Browser-Linux wird auf einen frischen Zustand zurückgesetzt. Alle Änderungen darin gehen verloren. Fortfahren?')) return;
+    window.clearTimeout(saveTimer);
+    await deleteSnapshot();
+    try {
+      await emulator?.destroy();
+    } catch {
+      /* already gone */
+    }
+    emulator = null;
+    terminal?.reset();
+    ($('le-term-prep') as HTMLButtonElement).disabled = true;
+    ($('le-term-reset') as HTMLButtonElement).disabled = true;
+    setStatus('zurückgesetzt');
+    showMessage(true);
+  }
+
+  /** Sends a prep script line by line into the running shell, without echoing its content. */
+  async function runPrepScript(unit: string) {
+    setOpen(true);
+    if (!emulator) {
+      await startLinux();
+      if (!emulator) return;
+      setStatus('warte auf Shell …');
+      await waitUntilReady();
+    }
+    let script: string;
+    try {
+      const response = await fetch(`/prep/${encodeURIComponent(unit)}.sh`);
+      if (!response.ok) throw new Error(String(response.status));
+      script = await response.text();
+    } catch {
+      setStatus('Startskript nicht gefunden');
+      return;
+    }
+    setStatus('lade Startzustand …');
+    const lines = ['stty -echo', `cat > /tmp/le-prep.sh <<'LE_PREP_EOF'`, ...script.split('\n'), 'LE_PREP_EOF', 'stty echo', 'sh /tmp/le-prep.sh && echo "Startzustand geladen."'];
+    for (const line of lines) {
+      emulator?.serial0_send(`${line}\n`);
+      await new Promise((resolve) => setTimeout(resolve, 8));
+    }
+    setStatus('Startzustand geladen');
+    scheduleSave();
+  }
+
+  // ---------- wiring (delegated, survives navigation) ----------
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    const id = target.closest('button')?.id;
+    if (id === 'le-term-toggle') setOpen(true);
+    else if (id === 'le-term-close') setOpen(false);
+    else if (id === 'le-term-start') void startLinux();
+    else if (id === 'le-term-reset') void resetLinux();
+    else if (id === 'le-term-prep') {
+      const unit = document.querySelector<HTMLElement>('.le-meta')?.dataset.unit;
+      if (unit) void runPrepScript(unit);
+      else setStatus('Diese Seite hat keinen Startzustand');
+    } else if (id === 'le-term-dock') {
+      try {
+        localStorage.setItem(DOCK_KEY, readDock() === 'bottom' ? '' : 'bottom');
+      } catch {
+        /* ignore */
+      }
+      applyPanelState();
+    }
+  });
+
+  window.addEventListener('le:prep', ((event: CustomEvent<{ unit: string }>) => {
+    void runPrepScript(event.detail.unit);
+  }) as EventListener);
+
+  window.addEventListener('pagehide', () => {
+    if (emulator) void saveNow();
+  });
+
+  // The body element is replaced on navigation, so its state is re-applied.
+  document.addEventListener('astro:after-swap', applyPanelState);
+  document.addEventListener('astro:page-load', () => {
+    applyPanelState();
+    refreshEnvNote();
+  });
+</script>

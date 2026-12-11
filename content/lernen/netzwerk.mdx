@@ -1,0 +1,233 @@
+---
+title: Netzwerk-Schnittstellen
+description: Netzwerk-Schnittstellen untersuchen, Adressen planen und die Konfiguration eines kleinen Netzes festhalten.
+unit: netzwerk
+objectives: ['4.4']
+environments: [browser, pi, own]
+bestEnv: pi
+duration: ca. 90 Minuten
+prerequisites: ['lernen/dateien-verzeichnisse']
+---
+
+import Classroom from '@components/Classroom.astro';
+import EnvTabs from '@components/EnvTabs.astro';
+import Hint from '@components/Hint.astro';
+import MarkDone from '@components/MarkDone.astro';
+import PrepScript from '@components/PrepScript.astro';
+import Quiz from '@components/Quiz.astro';
+import Solution from '@components/Solution.astro';
+import Task from '@components/Task.astro';
+
+Damit ein Linux-System mit anderen Rechnern sprechen kann, braucht jede Netzwerk-Schnittstelle (*Interface*), zum Beispiel Ethernet oder WLAN, eine passende Konfiguration. In dieser Einheit schaust du dir an, wie dein System vernetzt ist, planst die Adressen für ein kleines Firmennetz und hältst die Konfiguration fest.
+
+:::note[Am besten auf dem Raspberry Pi]
+Netzwerk lässt sich nur eingeschränkt im Browser-Linux üben, denn das hat keine richtige Netzwerkkarte. Du kannst die Planung und die Konfigurationsdateien überall machen. Die Befehle am echten System probierst du am besten auf dem Raspberry Pi oder einem eigenen Linux aus.
+:::
+
+<Classroom
+  duration="2 Unterrichtsstunden"
+  groupFormat="Partnerarbeit"
+  presentation="Jedes Paar zeigt seinen Adressplan, die vier Konfigurationen und die Befehle zum Starten und Stoppen der Schnittstellen, mit Screenshots."
+  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+/>
+
+## Szenario
+
+Du arbeitest bei einem Beratungsbetrieb für Netzwerke. Für die Kundschaft „Muster & Söhne AG“ sollst du ein kleines Netz mit einem Server und drei Clients einrichten. Auf allen Rechnern läuft Linux. Es gelten diese Vorgaben:
+
+- Alle Rechner nutzen Ethernet und IPv4.
+- Das Interface des Servers wird beim Systemstart aktiviert. Die Clients starten es nur von Hand.
+- Alle Adressen werden **statisch** vergeben. Zu jedem Rechner gehören Adresse, Netzmaske, Gateway und DNS-Server.
+
+## Vorbereitung
+
+<EnvTabs>
+  <Fragment slot="browser">
+    Öffne das Terminal unten rechts und starte das Linux. Einige Befehle in dieser Einheit zeigen im Browser-Linux nur eine virtuelle Schnittstelle oder gar nichts an. Das ist kein Fehler. Notiere dir, was du siehst, und probiere es später auf einem Pi aus.
+  </Fragment>
+  <Fragment slot="pi">
+    Öffne das Terminal über das Symbol in der oberen Leiste. Dein Pi ist wahrscheinlich im Schulnetz oder im Heimnetz. Ändere deshalb **keine** Einstellungen der echten Schnittstelle, sonst kappst du dir die Verbindung. Für das Ausprobieren benutzt du in Aufgabe 3 eine eigene virtuelle Schnittstelle.
+  </Fragment>
+  <Fragment slot="own">
+    Öffne das Terminal deiner Distribution. In einer VM hängt die Netzwerkkarte oft an einem virtuellen Netz des Wirts. Ändere auch hier nicht die Einstellungen der echten Schnittstelle, wenn du über sie online bist.
+  </Fragment>
+</EnvTabs>
+
+<PrepScript unit="netzwerk" />
+
+## Die wichtigsten Befehle und Begriffe
+
+| Befehl oder Datei | Wofür |
+|---|---|
+| `ip addr` | zeigt die Schnittstellen und ihre Adressen |
+| `ip route` | zeigt die Routing-Tabelle, darin das **Gateway** (`default via …`) |
+| `ping -c 3 Ziel` | schickt drei Echo-Anfragen und testet, ob ein Rechner antwortet |
+| `/etc/resolv.conf` | enthält die DNS-Server (heute oft von einem Dienst verwaltet) |
+| `host name` oder `dig name` | fragt den DNS-Server nach der Adresse zu einem Namen |
+| `ss -tuln` | zeigt offene Ports, die auf Verbindungen warten |
+
+Die Netzmaske sagt, welcher Teil der Adresse das Netz bezeichnet. `255.255.255.0` und `/24` meinen dasselbe: Die ersten 24 Bit sind der Netzanteil.
+
+:::note
+Vielleicht kennst du `ifconfig` und `route`. Sie stammen aus dem Paket *net-tools*, gelten als veraltet und fehlen auf neuen Systemen oft. `ip` aus dem Paket *iproute2* ersetzt sie.
+:::
+
+## Aufgaben
+
+<Task title="Aufgabe 1: Das eigene System untersuchen">
+
+1. Mit welchem Befehl lässt du dir alle Schnittstellen anzeigen? Wie heißt die Ethernet-Schnittstelle, und welche Adresse hat sie?
+2. Wie lautet das Standard-Gateway?
+3. Wer ist dein DNS-Server? Wo siehst du das?
+4. Teste mit `ping`, ob der Gateway antwortet. Stoppe `ping` bei Bedarf mit Strg+C.
+
+<Hint level={1}>
+Für die Schnittstellen gibt es einen Befehl aus dem Paket *iproute2*. Das Gateway steht in der Routing-Tabelle hinter `default via`.
+</Hint>
+
+<Solution>
+
+```bash
+ip addr                    # alle Schnittstellen, z. B. lo, eth0 oder enp0s3
+ip route                   # Zeile "default via 192.168.x.1 dev eth0" = Gateway
+cat /etc/resolv.conf       # Zeilen "nameserver ..." = DNS-Server
+ping -c 3 192.168.x.1      # Gateway aus der Zeile oben einsetzen
+```
+
+Die Schnittstelle `lo` ist die Loopback-Schnittstelle (`127.0.0.1`), mit der ein Rechner mit sich selbst spricht. Der Name der Ethernet-Schnittstelle unterscheidet sich je nach System, etwa `eth0` oder `enp0s3`. Steht in `resolv.conf` die Adresse `127.0.0.53`, läuft ein lokaler Zwischenspeicher, der die Anfragen an den eigentlichen DNS-Server weiterreicht.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 2: Adressplan">
+
+Plane das Netz der Muster & Söhne AG. Es soll das private Netz `192.168.10.0/24` nutzen. Lege fest und halte schriftlich fest:
+
+- Adresse des Servers und der drei Clients
+- Netzmaske, Gateway und DNS-Server (beides ist der Router mit `192.168.10.1`)
+
+Trage alles in `~/netzwerk/notizen.txt` ein. Öffne die Datei mit einem Editor, etwa `nano`.
+
+<Hint level={1}>
+Adressen im selben Netz unterscheiden sich nur im letzten Teil. `.0` und `.255` sind in einem `/24`-Netz nicht für Rechner nutzbar, `.1` ist hier schon der Router.
+</Hint>
+
+<Solution>
+
+Ein möglicher Plan:
+
+| Rechner | Adresse | Netzmaske | Gateway | DNS |
+|---|---|---|---|---|
+| Server | `192.168.10.10` | `255.255.255.0` | `192.168.10.1` | `192.168.10.1` |
+| Client 1 | `192.168.10.21` | `255.255.255.0` | `192.168.10.1` | `192.168.10.1` |
+| Client 2 | `192.168.10.22` | `255.255.255.0` | `192.168.10.1` | `192.168.10.1` |
+| Client 3 | `192.168.10.23` | `255.255.255.0` | `192.168.10.1` | `192.168.10.1` |
+
+Jede andere Wahl aus `192.168.10.2` bis `192.168.10.254` ist in Ordnung, solange keine Adresse doppelt vorkommt.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 3: Eine Schnittstelle einrichten (nur zum Üben)">
+
+Probiere die Konfiguration an einer virtuellen Schnittstelle aus, damit deine echte Verbindung unberührt bleibt. Du brauchst dafür `sudo`.
+
+1. Lege mit `sudo ip link add dummy0 type dummy` eine Übungs-Schnittstelle an.
+2. Gib ihr die Adresse von Client 1 aus deinem Plan und schalte sie ein.
+3. Teste mit `ping`, ob die Adresse antwortet.
+4. Schalte die Schnittstelle wieder aus und entferne sie.
+
+Fehlt das Modul `dummy` (`Operation not supported`), kannst du diese Aufgabe auslassen. Das kann im Browser-Linux vorkommen.
+
+<Hint level={1}>
+`ip addr add ADRESSE/PRÄFIX dev SCHNITTSTELLE` vergibt eine Adresse. `ip link set SCHNITTSTELLE up` schaltet sie ein.
+</Hint>
+
+<Solution>
+
+```bash
+sudo ip link add dummy0 type dummy
+sudo ip addr add 192.168.10.21/24 dev dummy0
+sudo ip link set dummy0 up
+ip addr show dummy0
+ping -c 3 192.168.10.21
+
+sudo ip link set dummy0 down
+sudo ip link del dummy0
+```
+
+Der Rechner antwortet sich selbst, denn die Adresse liegt auf einer seiner Schnittstellen. Mit `ip` gesetzte Einstellungen gelten nur **bis zum nächsten Neustart** (oder bis du sie entfernst). Für eine dauerhafte Konfiguration braucht es eine Konfigurationsdatei oder ein Werkzeug der Distribution, siehe Aufgabe 4.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 4: Dauerhafte Konfiguration festhalten">
+
+Schreibe die Konfiguration für alle vier Rechner so auf, dass sie nach einem Neustart erhalten bleibt. Speichere für jeden Rechner eine eigene Datei in `~/netzwerk/`. Der Server startet seine Schnittstelle beim Booten, die Clients nicht. Wie startest und stoppst du die Schnittstelle der Clients von Hand?
+
+Wie diese Konfiguration aussieht, hängt von deinem System ab:
+
+<EnvTabs>
+  <Fragment slot="browser">
+    Im Browser-Linux richtest du nichts dauerhaft ein. Lege die Dateien trotzdem an, sie sind die Dokumentation für deine Kundschaft. Nimm dafür das Format der Registerkarte „Eigenes Linux“ (Debian-Stil).
+  </Fragment>
+  <Fragment slot="pi">
+    Aktuelle Versionen von Raspberry Pi OS nutzen den *NetworkManager*. Du konfigurierst ihn mit `nmcli`. Die Verbindung heißt oft `Wired connection 1`. `nmcli con show` zeigt dir den Namen.
+
+    ```bash
+    # Server: statische Adresse, startet automatisch
+    sudo nmcli con mod "Wired connection 1" ipv4.method manual \
+      ipv4.addresses 192.168.10.10/24 ipv4.gateway 192.168.10.1 \
+      ipv4.dns 192.168.10.1 connection.autoconnect yes
+
+    # Client: gleiche Einstellungen, aber ohne Autostart
+    sudo nmcli con mod "Wired connection 1" connection.autoconnect no
+
+    # Von Hand starten und stoppen
+    sudo nmcli con up "Wired connection 1"
+    sudo nmcli con down "Wired connection 1"
+    ```
+
+    Führe diese Befehle nur auf einem Pi aus, der im Übungsnetz hängt. Auf einem Pi im Schulnetz würdest du die Verbindung ändern.
+  </Fragment>
+  <Fragment slot="own">
+    Das hängt von der Distribution ab. Bei Debian und manchen Ableitern ohne NetworkManager steht die Konfiguration in `/etc/network/interfaces` (Paket *ifupdown*):
+
+    ```text
+    # Server: startet beim Booten
+    auto eth0
+    iface eth0 inet static
+        address 192.168.10.10
+        netmask 255.255.255.0
+        gateway 192.168.10.1
+        dns-nameservers 192.168.10.1
+    ```
+
+    Bei einem Client lässt du die Zeile `auto eth0` weg, dann startet die Schnittstelle nicht von selbst. Starten und stoppen geht von Hand mit `sudo ifup eth0` und `sudo ifdown eth0`. Die Zeile `dns-nameservers` wirkt nur, wenn ein Hilfsprogramm wie *resolvconf* installiert ist. Der Schnittstellenname kann bei dir anders sein, etwa `enp0s3`.
+
+    Ubuntu verwaltet das Netz mit *Netplan* (Dateien in `/etc/netplan/`), Fedora und viele Desktops mit *NetworkManager*. Das Prinzip bleibt gleich, nur Format und Befehle unterscheiden sich.
+  </Fragment>
+</EnvTabs>
+
+Beantworte außerdem:
+
+1. Worin unterscheidet sich die manuelle Konfiguration über eine Datei von einem Netzwerkmanager wie dem *NetworkManager*? Wo ist welche sinnvoll?
+2. Was ist der Unterschied zwischen einer dauerhaften Konfiguration und einer Einstellung mit `ip addr add`?
+
+<Solution>
+
+1. Ein Netzwerkmanager passt sich an wechselnde Umgebungen an (WLAN, Docking-Station, Mobilfunk) und bringt eine grafische Oberfläche mit. Das lohnt sich bei Notebooks und Desktop-Rechnern. Eine feste Konfigurationsdatei ist einfach, nachvollziehbar und sparsam. Sie passt zu **Servern** und eingebetteten Geräten, deren Netz sich nie ändert.
+2. `ip addr add` ändert nur den **laufenden** Zustand. Nach einem Neustart ist die Einstellung weg. Die Konfigurationsdatei (oder `nmcli con mod`) wird beim Start gelesen und bleibt erhalten.
+
+</Solution>
+
+</Task>
+
+## Quiz
+
+<Quiz unit="netzwerk" />
+
+<MarkDone />

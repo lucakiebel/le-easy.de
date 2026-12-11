@@ -1,0 +1,30 @@
+---
+import { ENV_LABELS } from '../lib/store';
+---
+
+<label class="le-envswitch">
+  <span class="le-envswitch__label">Umgebung</span>
+  <select id="le-env-select" aria-label="Linux-Umgebung wählen">
+    {Object.entries(ENV_LABELS).map(([value, label]) => <option value={value}>{label}</option>)}
+  </select>
+</label>
+
+<script>
+  import { applyEnv, getEnv, setEnv, type Env } from '../lib/store';
+
+  function syncSelect() {
+    const select = document.getElementById('le-env-select') as HTMLSelectElement | null;
+    if (select) select.value = getEnv();
+  }
+
+  // Delegated, so it survives header swaps during client-side navigation.
+  document.addEventListener('change', (event) => {
+    const target = event.target as HTMLElement;
+    if (target.id === 'le-env-select') setEnv((target as HTMLSelectElement).value as Env);
+  });
+  window.addEventListener('le:state', syncSelect);
+  document.addEventListener('astro:page-load', () => {
+    applyEnv();
+    syncSelect();
+  });
+</script>

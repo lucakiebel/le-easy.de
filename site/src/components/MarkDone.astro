@@ -1,0 +1,34 @@
+---
+/** Button at the end of a unit to mark it as done. The state stays in this browser. */
+const unit = Astro.locals.starlightRoute.entry.data.unit;
+---
+
+{
+  unit && (
+    <p class="le-markdone" data-unit={unit}>
+      <button type="button" class="le-btn le-btn--primary" aria-pressed="false">Einheit als erledigt markieren</button>
+    </p>
+  )
+}
+
+<script>
+  import { getState, setDone } from '../lib/store';
+
+  function refresh() {
+    const wrapper = document.querySelector<HTMLElement>('.le-markdone');
+    const button = wrapper?.querySelector('button');
+    if (!wrapper?.dataset.unit || !button) return;
+    const done = Boolean(getState().units[wrapper.dataset.unit]?.done);
+    button.setAttribute('aria-pressed', String(done));
+    button.textContent = done ? 'Erledigt – wieder öffnen' : 'Einheit als erledigt markieren';
+  }
+
+  document.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest('.le-markdone button');
+    const unit = button?.parentElement?.dataset.unit;
+    if (!unit) return;
+    setDone(unit, !getState().units[unit]?.done);
+  });
+  window.addEventListener('le:state', refresh);
+  document.addEventListener('astro:page-load', refresh);
+</script>

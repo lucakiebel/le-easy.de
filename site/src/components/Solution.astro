@@ -1,0 +1,12 @@
+---
+interface Props {
+  summary?: string;
+}
+const { summary = 'Lösung anzeigen' } = Astro.props;
+---
+
+<details class="le-solution">
+  <summary>{summary}</summary>
+  <p class="le-solution__warn">Hast du erst die Hinweise und eigene Versuche ausprobiert? Wer sofort nachliest, lernt weniger.</p>
+  <slot />
+</details>

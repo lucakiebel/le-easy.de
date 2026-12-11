@@ -1,0 +1,53 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import { fileURLToPath } from 'node:url';
+
+// Working title. The final project name is still open (see docs/konzept.md).
+const TITLE = 'Linux Easy';
+
+export default defineConfig({
+  vite: {
+    resolve: {
+      // lets the MDX content in ../content import components without brittle relative paths
+      alias: { '@components': fileURLToPath(new URL('./src/components', import.meta.url)) },
+    },
+  },
+  integrations: [
+    starlight({
+      title: TITLE,
+      defaultLocale: 'root',
+      locales: { root: { label: 'Deutsch', lang: 'de' } },
+      description:
+        'Linux lernen mit realistischen Szenarien: im Unterricht oder im Selbststudium, mit Terminal im Browser.',
+      customCss: ['./src/styles/custom.css'],
+      components: {
+        // Environment switch next to the theme switch in the header
+        ThemeSelect: './src/components/overrides/ThemeSelect.astro',
+        // ClientRouter (page transitions) and early environment detection
+        Head: './src/components/overrides/Head.astro',
+        // The terminal panel is mounted here so it survives page navigation
+        PageFrame: './src/components/overrides/PageFrame.astro',
+        // Unit meta box (objectives, environments, prerequisites) before the content
+        PageTitle: './src/components/overrides/PageTitle.astro',
+      },
+      sidebar: [
+        { label: 'Start', link: '/' },
+        {
+          label: 'Lernpfad',
+          items: [
+            { label: 'Distributionen und Open Source', slug: 'lernen/distributionen' },
+            { label: 'Dateien und Verzeichnisse', slug: 'lernen/dateien-verzeichnisse' },
+            { label: 'Netzwerk-Schnittstellen', slug: 'lernen/netzwerk' },
+          ],
+        },
+        { label: 'Mein Stand', link: '/mein-stand/' },
+        { label: 'Über das Projekt', slug: 'ueber' },
+      ],
+      editLink: {
+        // TODO: check the repo URL once the project name is decided
+        baseUrl: 'https://github.com/lucakiebel/le-easy.de/edit/relaunch/content/',
+      },
+    }),
+  ],
+});

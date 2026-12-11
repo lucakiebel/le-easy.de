@@ -1,0 +1,70 @@
+- type: gap
+  question: Welcher Befehl zeigt dir das aktuelle Arbeitsverzeichnis an?
+  accept: [pwd]
+  explanation: "`pwd` steht für „print working directory“ und gibt den absoluten Pfad des aktuellen Verzeichnisses aus."
+
+- type: single
+  question: Wie lässt du dir mit `ls` auch versteckte Dateien anzeigen?
+  options:
+    - "`ls -a`"
+    - "`ls -l`"
+    - "`ls -h`"
+    - "`ls -r`"
+  correct: [0]
+  explanation: "`-a` (all) zeigt auch Einträge, deren Name mit einem Punkt beginnt. `-l` zeigt Details, `-h` macht Größen lesbar (zusammen mit `-l`), `-r` kehrt die Reihenfolge um."
+
+- type: single
+  question: Du gibst `cd` ohne weitere Angabe ein. Was passiert?
+  options:
+    - Du landest in deinem Home-Verzeichnis.
+    - Du landest im Wurzelverzeichnis `/`.
+    - Du bleibst im aktuellen Verzeichnis.
+    - Du gehst ein Verzeichnis nach oben.
+  correct: [0]
+  explanation: "Ohne Argument wechselt `cd` immer ins Home-Verzeichnis. Eine Ebene nach oben kommst du mit `cd ..`."
+
+- type: multiple
+  question: Welche beiden Pfade sind absolute Pfade?
+  options:
+    - "`/etc/passwd`"
+    - "`Dokumente/Schule`"
+    - "`../Bilder`"
+    - "`/home/anna/Dokumente`"
+    - "`./skript.sh`"
+  correct: [0, 3]
+  explanation: "Ein absoluter Pfad beginnt mit `/` und gilt von jedem Verzeichnis aus. Die anderen drei sind relativ und werden ab dem aktuellen Verzeichnis aufgelöst."
+
+- type: single
+  question: Das Verzeichnis `Projekt` ist nicht leer. Wie löschst du es samt Inhalt?
+  options:
+    - "`rm -r Projekt`"
+    - "`rmdir Projekt`"
+    - "`rm Projekt`"
+    - "`del Projekt`"
+  correct: [0]
+  explanation: "`rm -r` löscht rekursiv. `rmdir` funktioniert nur bei leeren Verzeichnissen, `rm` ohne `-r` verweigert Verzeichnisse, und `del` gibt es unter Linux nicht."
+
+- type: single
+  question: Was bewirkt `mv notizen.txt archiv.txt`, wenn `archiv.txt` noch nicht existiert?
+  options:
+    - Die Datei wird in `archiv.txt` umbenannt.
+    - Die Datei wird kopiert, das Original bleibt erhalten.
+    - Die Datei wird in den Ordner `archiv.txt` verschoben.
+    - Es gibt einen Fehler.
+  correct: [0]
+  explanation: "Zum Umbenennen einer Datei nutzt man `mv`. Ist das Ziel ein vorhandener Ordner, wird die Datei dorthin verschoben, sonst bekommt sie den neuen Namen."
+
+- type: gap
+  question: Mit welchem Befehl samt Option legst du eine symbolische Verknüpfung an? Schreibe den Befehl mit der Option.
+  accept: [ln -s]
+  explanation: "`ln -s Ziel Linkname` legt eine symbolische Verknüpfung an. Ohne `-s` entsteht ein harter Link."
+
+- type: single
+  question: Welcher Befehl kopiert das Verzeichnis `Bilder` samt Inhalt nach `Backup`, wenn `Backup` noch nicht existiert?
+  options:
+    - "`cp Bilder Backup`"
+    - "`cp -r Bilder Backup`"
+    - "`mv -r Bilder Backup`"
+    - "`cp -d Bilder Backup`"
+  correct: [1]
+  explanation: "Verzeichnisse kopiert `cp` nur mit `-r` (rekursiv). Ohne die Option meldet `cp`, dass das Verzeichnis ausgelassen wird. `mv` hat keine Option `-r`."
