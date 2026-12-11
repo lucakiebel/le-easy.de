@@ -1,0 +1,244 @@
+---
+title: Skripting
+description: Shell-Skripte schreiben mit Variablen, Argumenten, Schleifen, Eingaben und Exit-Codes.
+unit: skripting
+objectives: ['3.3']
+environments: [browser, pi, own]
+duration: ca. 90 Minuten
+prerequisites: ['lernen/erste-kommandos', 'lernen/dateien-verzeichnisse']
+---
+
+import Classroom from '@components/Classroom.astro';
+import EnvTabs from '@components/EnvTabs.astro';
+import Hint from '@components/Hint.astro';
+import MarkDone from '@components/MarkDone.astro';
+import PrepScript from '@components/PrepScript.astro';
+import Quiz from '@components/Quiz.astro';
+import Solution from '@components/Solution.astro';
+import Task from '@components/Task.astro';
+
+Wer denselben Befehl zum dritten Mal tippt, schreibt ein Skript: Befehle in eine Datei, die Shell arbeitet sie der Reihe nach ab. Shell-Skripte sind keine „echten" Programme mit Compiler — sie sind gesammelte, parametrisierbare Befehlsfolgen mit Variablen, Bedingungen und Schleifen. Genau damit automatisiert man die wiederkehrenden Kleinigkeiten der Systemadministration.
+
+<Classroom
+  duration="2 Unterrichtsstunden"
+  groupFormat="Partnerarbeit"
+  presentation="Jedes Paar demonstriert sein Projekt-Skript live: Anlage mehrerer Projekte in der Schleife, Abbruch mit exit, Start mit -v."
+  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+/>
+
+## Szenario
+
+In deiner Gruppe entsteht laufend ein neues Mini-Projekt — und jedes Mal richtest du dieselbe Ordnerstruktur ein: ein Hauptordner, `src` für die Arbeiten, `docs` für Unterlagen, eine `readme.txt` dazu. Das Skript, das du in dieser Einheit baust, fragt den Projektnamen ab und legt alles in einem Rutsch an. Mit dem Schalter `-v` erklärt es dir dabei, was es tut.
+
+## Vorbereitung
+
+<EnvTabs>
+  <Fragment slot="browser">
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. Im Browser-Linux ist Bash installiert — die Skripte dieser Einheit laufen dort wie auf jedem anderen Linux.
+  </Fragment>
+  <Fragment slot="pi">
+    Öffne auf dem Raspberry Pi das Terminal über das Symbol in der oberen Leiste.
+  </Fragment>
+  <Fragment slot="own">
+    Öffne das Terminal deiner Distribution (oft mit Strg+Alt+T), bei WSL die Ubuntu-Konsole, in einer VM das Terminal im Gastsystem.
+  </Fragment>
+</EnvTabs>
+
+<PrepScript unit="skripting" />
+
+Zum Schreiben der Skripte benutzt du einen Editor — `nano` genügt, wer mag, nimmt `vim` (eine spätere Einheit übt ihn). Neu ist der Ablauf: Datei schreiben, ausführbar machen, starten.
+
+## Die wichtigsten Bausteine
+
+| Baustein | Wofür |
+|---|---|
+| `#!/bin/bash` | erste Zeile: welche Shell das Skript ausführt (Shebang) |
+| `NAME="wert"` / `$NAME` | Variable setzen und auslesen |
+| `read -p "Text" var` | Eingabe von der Tastatur in eine Variable lesen |
+| `./skript.sh` | Skript starten (mit `chmod +x` vorher) |
+| `sh skript.sh` | Skript ohne Ausführungsrecht an die Shell geben |
+| `$0`, `$1`, `$#`, `$@` | Skriptname, Argumente, Anzahl der Argumente, alle Argumente |
+| `$?` | Exit-Code des letzten Befehls (`0` = alles ok) |
+| `exit 1` | Skript abbrechen und Fehler melden |
+| `while true; do … done` | Endlosschleife, per `break`/`exit` verlassen |
+| `if [ … ]; then … fi` | Bedingung prüfen (`-z` leer, `=` gleich, …) |
+| `set -e` | bei einem Fehler sofort abbrechen statt weiterzumachen |
+
+:::caution
+Variablen in Befehlen immer **in Anführungszeichen** setzen (`"$name"`). Sonst zerlegt die Shell einen Wert wie `Mein Projekt` in zwei Wörter — und `mkdir` legt zwei Ordner an statt einem. Das Klammern kostet nichts und verhindert die häufigsten Skriptfehler.
+:::
+
+## Aufgaben
+
+<Task title="Aufgabe 1: Das erste Skript">
+
+1. Schreibe in `~/skripte/begruessung.sh` ein Skript, das deinen Benutzernamen und dein Home-Verzeichnis ausgibt.
+2. Mache die Datei ausführbar und starte sie. Was passiert, wenn du den `chmod`-Schritt vergisst?
+3. Starte das Skript einmal ohne Ausführungsrecht mit `sh` — worin unterscheidet sich das?
+
+<Hint level={1}>
+Die erste Zeile mit `#!` sagt dem System, welche Shell benutzt werden soll. `whoami` und eine Variable für `$HOME` erledigen den Rest.
+</Hint>
+
+<Solution>
+
+```bash
+#!/bin/bash
+echo "Hallo, $(whoami)!"
+echo "Dein Home-Verzeichnis ist $HOME."
+```
+
+Ausführbar machen und starten:
+
+```bash
+chmod +x ~/skripte/begruessung.sh
+~/skripte/begruessung.sh
+```
+
+Ohne `chmod +x` meldet die Shell `Permission denied` — die Datei ist nur Text, keine ausführbare Datei. Mit `sh ~/skripte/begruessung.sh` geht es trotzdem: Dann liest du das Skript der Shell quasi per Hand vor, das Ausführungsrecht (und damit die Shebang-Zeile) wird umgangen. Für dauerhafte Skripte ist der direkte Weg sauberer: `chmod +x` einmalig, danach `./skript.sh`.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 2: Argumente und Exit-Codes">
+
+Erweitere das Skript-Verhalten um ein zweites: `~/skripte/neue-notiz.sh` soll eine Notizdatei anlegen.
+
+1. Das Skript bekommt den Dateinamen als **Argument** (`./neue-notiz.sh einkaufen`) und schreibt den Rest der Argumente als Zeilen in `~/skripte/<name>.txt`.
+2. Ohne Argument soll es abbrechen, eine Meldung zeigen und den Exit-Code `1` zurückgeben. Prüfe das mit `echo $?` direkt nach dem Aufruf.
+3. Was zeigen `$0`, `$#` und `$@` in deinem Skript bei zwei Argumenten?
+
+<Hint level={1}>
+`$1` ist das erste Argument, `$@` alle zusammen. Mit `shift` im Skript kannst du Argumente der Reihe nach verbrauchen — hier genügt: erstes Argument ist der Dateiname, der Rest (`shift` danach) wird der Inhalt.
+</Hint>
+<Hint level={2}>
+Prüfe mit `if [ -z "$1" ]`, ob das erste Argument leer oder fehlt — dann `echo` eine Hilfemeldung und `exit 1`.
+</Hint>
+
+<Solution>
+
+```bash
+#!/bin/bash
+if [ -z "$1" ]; then
+  echo "Aufruf: $0 DATEINAME [Text …]"
+  exit 1
+fi
+
+name="$1"
+shift
+printf '%s\n' "$@" > "$HOME/skripte/$name.txt"
+echo "Notiz gespeichert: $HOME/skripte/$name.txt"
+```
+
+Aufruf und Kontrolle:
+
+```bash
+~/skripte/neue-notiz.sh einkaufen Milch Brot Eier
+cat ~/skripte/einkaufen.txt        # Milch / Brot / Eier, je eine Zeile
+~/skripte/neue-notiz.sh; echo "Exit-Code: $?"   # Meldung + Exit-Code: 1
+```
+
+Der Exit-Code ist die Stimme, mit der ein Skript der aufrufenden Shell antwortet: `0` heißt Erfolg, alles andere ein Fehler mit Fehlernummer. Andere Skripte und `cron` verlassen sich darauf — ein Skript, das still scheitert und `0` meldet, ist schlimmer als gar keins.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 3: Die Projektschleife">
+
+Jetzt das eigentliche Werkzeug: `~/skripte/neues-projekt.sh` fragt in einer Schleife nach Projektnamen und legt für jeden die Struktur an.
+
+1. Das Skript liest Namen mit `read -p`, bis du `exit` eingibst.
+2. Pro Name entsteht `~/projekte/<name>` mit den Unterordnern `src` und `docs` sowie einer `readme.txt` („Projekt: `<name>`").
+3. Leere Eingaben und Namen mit Schrägstrich (`/`) werden abgelehnt (der würde sonst Ordner anlegen, wo du nicht willst).
+4. Mit dem Argument `-v` gibt das Skript zu jedem Schritt aus, was es tut („lege an: …"), ohne `-v` bleibt es still.
+
+<Hint level={1}>
+Die Schleife ist eine `while true`-Schleife; mit `exit` als Eingabe brichst du per `break` heraus, mit `[ -z "$name" ]` fängst du Leereingaben ab, mit `case "$name" in */*)` Namen mit Schrägstrich. Die `-v`-Prüfung steht einmal am Anfang: `VERBOSE=0`, bei `$1` = `-v` wird es `1` — und vor jedem Befehl fragst du `if [ "$VERBOSE" = 1 ]`.
+</Hint>
+<Hint level={2}>
+Achte auf die Quotes: `mkdir -p "$HOME/projekte/$name/src"` legt auch bei einem Namen mit Leerzeichen genau einen Ordner an.
+</Hint>
+
+<Solution>
+
+```bash
+#!/bin/bash
+set -e
+
+VERBOSE=0
+if [ "${1:-}" = "-v" ]; then
+  VERBOSE=1
+fi
+
+melde() {
+  if [ "$VERBOSE" = 1 ]; then
+    echo "$*"
+  fi
+}
+
+while true; do
+  read -p "Projektname (exit = Ende): " name
+  if [ "$name" = "exit" ]; then
+    break
+  fi
+  if [ -z "$name" ]; then
+    echo "Name fehlt — bitte erneut."
+    continue
+  fi
+  case "$name" in
+    */*) echo "Kein Schrägstrich im Namen: $name"; continue ;;
+  esac
+
+  melde "lege an: ~/projekte/$name/src und ~/projekte/$name/docs"
+  mkdir -p "$HOME/projekte/$name/src" "$HOME/projekte/$name/docs"
+  printf 'Projekt: %s\n' "$name" > "$HOME/projekte/$name/readme.txt"
+  melde "fertig: ~/projekte/$name"
+done
+
+echo "Fertig."
+```
+
+Starten und testen:
+
+```bash
+chmod +x ~/skripte/neues-projekt.sh
+~/skripte/neues-projekt.sh -v
+# Projektname (exit = Ende): webseite
+# Projektname (exit = Ende): buchhaltung 2026
+# Projektname (exit = Ende): /tmp/boom   → wird abgelehnt
+# Projektname (exit = Ende): exit
+ls ~/projekte
+```
+
+Drei bewusste Entscheidungen stecken in diesem Skript: `set -e` lässt es beim ersten Fehler abbrechen (kein halbes Projekt als Leiche im Dateisystem), die Prüfung auf `/` verhindert, dass ein Name wie `../anderswo` aus dem vorgesehenen Ordner ausbricht, und die `melde`-Funktion hält den Unterschied zwischen „still" und „-v" an *einer* Stelle — statt vor jedem Befehl ein `if` zu wiederholen. Wer ausführliche Fehlersuche braucht, kann anstelle von `-v` auch `bash -x skript.sh` starten: Dann druckt Bash jeden Befehl vor der Ausführung selbst aus.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 4: Exit-Codes lesen">
+
+1. Lasse `neues-projekt.sh` zweimal laufen: einmal erfolgreich bis `exit`, einmal so, dass du die Eingabe mit der Tastatur abbrechen musst (`STRG+C`). Prüfe jeweils direkt danach `echo $?` — was ist der Unterschied?
+2. Baue in `neue-notiz.sh` (Aufgabe 2) absichtlich einen Fehler ein (z. B. schreibe in ein Verzeichnis, das es nicht gibt) und beobachte mit und ohne `set -e`, was passiert.
+
+<Hint level={1}>
+`STRG+C` beendet das Skript hart — der Abbruch wird als Exit-Code `130` gemeldet. Und: Ein einzelner fehlgeschlagener Befehl mittendrin ändert am Ende nichts, wenn danach noch ein `echo` läuft — genau dafür ist `set -e` da.
+</Hint>
+
+<Solution>
+
+Erfolgreich durchgelaufen meldet das Skript `0`. Per `STRG+C` abgebrochen meldet die Shell `130` (128 + Signalnummer 2 für SIGINT) — so können aufrufende Skripte Abbruch von Erfolg unterscheiden. Das ist keine Spielerei: Ein Backup-Skript, das mit `130` endet, darf die alten Sicherungen nicht löschen.
+
+Der eingebaute Fehler zeigt den Wert von `set -e`: Ohne `set -e` läuft das Skript nach dem Fehlschlag einfach weiter und meldet am Ende über das letzte `echo` sogar Erfolg (`0`) — der Fehler ist unsichtbar. Mit `set -e` bricht es an der fehlerhaften Zeile ab und gibt deren Exit-Code weiter. Für kurze Skripte wie unsere genügt das; bei längeren prüft man kritische Schritte einzeln mit `|| exit 1`.
+
+</Solution>
+
+</Task>
+
+## Quiz
+
+<Quiz unit="skripting" />
+
+<MarkDone />

@@ -60,6 +60,7 @@ export default defineConfig({
             { label: 'Archivierung', slug: 'lernen/archivierung' },
             { label: 'Dateien finden', slug: 'lernen/finden' },
             { label: 'Reguläre Ausdrücke', slug: 'lernen/regulaere-ausdruecke' },
+            { label: 'Skripting', slug: 'lernen/skripting' },
             { label: 'Netzwerk-Schnittstellen', slug: 'lernen/netzwerk' },
           ],
         },
