@@ -1,0 +1,59 @@
+- type: single
+  question: Du öffnest vim und tippst sofort Buchstaben los. Was passiert?
+  options:
+    - Die Buchstaben laufen als Befehle im Normalmodus (z. B. löscht dd die Zeile)
+    - Der Text wird wie in einem normalen Editor eingefügt
+    - Vim fragt erst, ob du in den Einfügemodus willst
+    - Nichts, vim wartet auf einen Befehl mit Doppelpunkt
+  correct: [0]
+  explanation: "Vim startet im Normalmodus: Jeder Buchstabe ist ein Befehl. Zum Tippen brauchst du erst `i` (oder a/o/A), zum Aufhören `Esc`. Erst ab dann ist die :wq-Befehlszeile erreichbar."
+
+- type: gap
+  question: Welcher Befehl speichert die Datei und beendet vim in einem Schritt? (mit Doppelpunkt)
+  accept: [":wq"]
+  explanation: "`:w` schreibt die Datei, `:q` beendet vim — zusammen `:wq`. Die Reihenfolge ist fest: erst schreiben (w), dann beenden (q)."
+
+- type: single
+  question: Du hast Änderungen gemacht und gibst nur :q ein. Was passiert?
+  options:
+    - Vim meldet E37 (not written) und bleibt offen
+    - Die Datei wird ungespeichert überschrieben
+    - Vim beendet sich und verwirft automatisch
+    - Die letzte Änderung wird rückgängig gemacht
+  correct: [0]
+  explanation: "Vim schützt dich vor versehentlichem Verwerfen: Ohne `:w` gibt es E37 und kein Beenden. Bewusstes Verwerfen geht mit `:q!`, Speichern und Beenden mit `:wq`."
+
+- type: multiple
+  question: Welche Befehle stimmen im Normalmodus? (Mehrfachantwort)
+  options:
+    - "dd löscht die aktuelle Zeile"
+    - "yy kopiert die Zeile, p fügt sie darunter ein"
+    - "u macht die letzte Änderung rückgängig"
+    - "gg springt in die letzte Zeile"
+  correct: [0, 1, 2]
+  explanation: "dd/yy/p/u arbeiten wie hier beschrieben. Aber gg springt an den Dateianfang — in die letzte Zeile führt ein einzelnes G. Zahl gefolgt von G (z. B. 3G) springt zu einer bestimmten Zeile."
+
+- type: gap
+  question: "Mit welchem vim-Befehl ersetzt du in allen Zeilen der Datei den Text `alt` durch `neu`? (Muster mit Platzhaltern: :%s/alt/neu/g)"
+  accept: [":%s/alt/neu/g"]
+  explanation: "Das `%` dehnt die Ersetzung auf alle Zeilen (statt nur die aktuelle), das `g` am Ende ersetzt jede Stelle pro Zeile, nicht nur die erste. Ohne % und g bleibt es bei einer Ersetzung in der aktuellen Zeile."
+
+- type: single
+  question: Womit durchsuchst du die geöffnete Datei nach einem Text?
+  options:
+    - "Mit /text — n springt zum nächsten Treffer"
+    - "Mit Strg+F wie im Browser"
+    - "Mit grep im Editorfenster"
+    - "Suchbefehle gibt es in vim nicht"
+  correct: [0]
+  explanation: "`/text` startet die Suche im Normalmodus, `n` wiederholt sie vorwärts, `N` rückwärts. Die Fundstelle wird zugleich zur aktuellen Zeile — praktisch, um danach mit `:s` genau dort zu ersetzen."
+
+- type: single
+  question: Was macht `Esc` in vim?
+  options:
+    - Es bringt dich aus dem Einfüge- oder Befehlszeilenmodus zurück in den Normalmodus
+    - Es beendet vim sofort ohne Rückfrage
+    - Es speichert die Datei
+    - Es löscht die aktuelle Zeile
+  correct: [0]
+  explanation: "`Esc` ist der Notausgang in den Normalmodus — von dort erreichst du alle Befehle, inklusive Speichern (:w) und Beenden (:wq). Ohne Esc würde die Befehlszeile mit :wq als Text im Einfügemodus landen."

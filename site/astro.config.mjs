@@ -61,6 +61,7 @@ export default defineConfig({
             { label: 'Dateien finden', slug: 'lernen/finden' },
             { label: 'Reguläre Ausdrücke', slug: 'lernen/regulaere-ausdruecke' },
             { label: 'Skripting', slug: 'lernen/skripting' },
+            { label: 'Mit vim arbeiten', slug: 'lernen/vi-editor' },
             { label: 'Netzwerk-Schnittstellen', slug: 'lernen/netzwerk' },
           ],
         },
