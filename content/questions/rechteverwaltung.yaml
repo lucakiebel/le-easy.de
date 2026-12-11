@@ -1,0 +1,59 @@
+- type: gap
+  question: Welche Zahl steht für ein Verzeichnis mit Lese-, Schreib- und Ausführungsrechten nur für Besitzer und Gruppe (Andere nichts)? Schreibe nur die drei Ziffern.
+  accept: ["770"]
+  explanation: "770 heißt Besitzer rwx (7), Gruppe rwx (7), Andere --- (0). Mit setgid davor wird daraus 2770 — die vierte Ziffer schaltet das Sonderbit für die Gruppenvererbung ein."
+
+- type: single
+  question: Was bedeutet das s in der Gruppen-Position bei drwxrws---?
+  options:
+    - "setgid: Neue Dateien im Ordner erben die Gruppe des Ordners"
+    - Die Gruppe darf nur lesen
+    - Der Ordner ist eine Verknüpfung
+    - Das s steht für „sicher"
+  correct: [0]
+  explanation: "Das s anstelle des x in der Gruppen-Spalte ist das setgid-Bit. Legt ein Benutzer eine Datei in diesem Ordner an, bekommt sie automatisch die Gruppe des Ordners — ideal für Teamordner, in denen die Ablage zur Abteilung und nicht zur Person gehören soll."
+
+- type: single
+  question: Eine Datei gehört alice (Besitzer) und der Gruppe verwaltung, Modus 664. Bob gehört der Gruppe nicht an. Was darf Bob?
+  options:
+    - Nur lesen (Andere-Spalte = r)
+    - Lesen und schreiben
+    - Nichts, auch nicht den Namen sehen
+    - Löschen, wenn der Ordner das Sticky-Bit nicht hat
+  correct: [0]
+  explanation: "664 heißt: Besitzer rw, Gruppe rw, Andere r. Bob ist weder Besitzer noch in der Gruppe verwaltung — für ihn zählt die Andere-Spalte, also nur lesen. Löschen einer Datei hängt zusätzlich am Schreibrecht auf den Ordner (und ggf. Sticky-Bit)."
+
+- type: multiple
+  question: Welche Rechte braucht man, um eine Datei in einem Ordner zu löschen? (Mehrfachantwort)
+  options:
+    - Schreibrecht auf den Ordner
+    - Ausführungsrecht (x) auf den Ordner, um ihn zu durchsuchen
+    - Schreibrecht auf die Datei selbst
+    - Leserecht auf die Datei selbst
+  correct: [0, 1]
+  explanation: "Löschen ist eine Operation am Ordner, nicht an der Datei: Du brauchst w (Eintrag entfernen) und x (Ordner durchsuchen) auf dem Ordner. Die Rechte der Datei selbst sind dafür unerheblich — genau deshalb hilft das Sticky-Bit gegen fremde Löschungen."
+
+- type: gap
+  question: Mit welchem chmod-Plus-Befehl setzt du das Sticky-Bit auf einen Ordner namens gemeinsam? (Befehl und Option, ohne Pfad davor - schreibe z. B. chmod +t gemeinsam)
+  accept: ["chmod +t gemeinsam"]
+  explanation: "`chmod +t ordner` setzt das Sticky-Bit (t in der Andere-x-Position). /tmp trägt es aus demselben Grund: Alle dürfen schreiben, aber jeder nur seine eigenen Dateien löschen."
+
+- type: single
+  question: Was ist der Unterschied zwischen chmod 755 und chmod 4755?
+  options:
+    - 4755 setzt zusätzlich das setuid-Bit — die Datei läuft beim Ausführen mit den Rechten des Besitzers
+    - 4755 ist viermal so sicher wie 755
+    - 4755 gilt nur für Verzeichnisse, 755 nur für Dateien
+    - Es gibt keinen Unterschied
+  correct: [0]
+  explanation: "Die führende Ziffer ist eine Bitmaske der Sonderbits: 4=setuid, 2=setgid, 1=sticky. 4755 macht eine ausführbare Datei zur Datei, die mit Besitzerrechten läuft (so arbeiten sudo und passwd). Bei Verzeichnissen steuern dieselben Bits Vererbung und Löschschutz."
+
+- type: single
+  question: "`sudo -u bob touch /srv/firma/verwaltung/probe.txt` meldet „Permission denied“. Wo stellst du die Rechte richtig?"
+  options:
+    - "chmod auf das Zielverzeichnis (Gruppe verwaltung, 2770) — nicht auf die noch nicht existierende Datei"
+    - "Bob in die Gruppe root aufnehmen"
+    - "Die Datei mit chmod 777 anlegen"
+    - "Bob zum Besitzer von /srv machen"
+  correct: [0]
+  explanation: "Zugriff entscheidet sich am Pfad: Jeder Ordner auf dem Weg (und das Ziel selbst) braucht x für die jeweilige Gruppe und für das Schreiben das w am Zielordner. Wer Rechte zuschießt, gibt sie am Ordner, nicht an der (noch nicht vorhandenen) Datei — und nie pauschal mit 777."

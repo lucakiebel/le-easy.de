@@ -65,6 +65,7 @@ export default defineConfig({
             { label: 'Hardware und Linux', slug: 'lernen/hardware' },
             { label: 'Prozesse, Speicher und Logs', slug: 'lernen/prozesse' },
             { label: 'Benutzer und Gruppen', slug: 'lernen/benutzer' },
+            { label: 'Rechteverwaltung', slug: 'lernen/rechteverwaltung' },
             { label: 'Netzwerk-Schnittstellen', slug: 'lernen/netzwerk' },
           ],
         },
