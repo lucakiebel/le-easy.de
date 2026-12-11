@@ -78,6 +78,8 @@
   let starting = false;
   let saveTimer: number | undefined;
   let tail = '';
+  let booted = false;
+  let bootTimer: number | undefined;
   let readyWaiters: (() => void)[] = [];
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
@@ -208,19 +210,43 @@
     });
   }
 
+  const readyRegex = () => new RegExp(config?.readyPattern ?? '[#$] $');
+
   function watchOutput(chunk: string) {
     tail = (tail + chunk).slice(-200);
-    if (readyWaiters.length && new RegExp(config?.readyPattern ?? '[#$] $').test(tail)) {
-      readyWaiters.forEach((resolve) => resolve());
-      readyWaiters = [];
-    }
+    if (!readyRegex().test(tail)) return;
+    if (!booted) finishBootProgress();
+    readyWaiters.forEach((resolve) => resolve());
+    readyWaiters = [];
   }
 
   function waitUntilReady(): Promise<void> {
+    if (booted) return Promise.resolve();
     return new Promise((resolve) => {
       readyWaiters.push(resolve);
-      window.setTimeout(resolve, 60_000); // never block forever
+      window.setTimeout(resolve, 90_000); // never block forever
     });
+  }
+
+  /** Shows that something is happening: loading the image and booting takes a while. */
+  function beginBootProgress() {
+    booted = false;
+    tail = '';
+    const startedAt = Date.now();
+    terminal?.write('\x1b[1;32m$\x1b[0m Linux wird geladen und gestartet …\r\n');
+    terminal?.write('Das dauert beim ersten Mal etwa eine halbe Minute. Bitte warten.\r\n');
+    setStatus('lädt … 0 s');
+    window.clearInterval(bootTimer);
+    bootTimer = window.setInterval(() => {
+      setStatus(`startet … ${Math.round((Date.now() - startedAt) / 1000)} s`);
+      terminal?.write('.');
+    }, 1000);
+  }
+
+  function finishBootProgress() {
+    booted = true;
+    window.clearInterval(bootTimer);
+    setStatus('bereit');
   }
 
   async function startLinux() {
@@ -282,7 +308,12 @@
       emulator = instance;
 
       showMessage(false);
-      setStatus(snapshot ? 'gespeicherter Stand geladen' : 'läuft');
+      if (snapshot) {
+        booted = true;
+        setStatus('gespeicherter Stand geladen');
+      } else {
+        beginBootProgress();
+      }
       ($('le-term-prep') as HTMLButtonElement).disabled = false;
       ($('le-term-reset') as HTMLButtonElement).disabled = false;
       terminal?.focus();
@@ -305,6 +336,8 @@
       /* already gone */
     }
     emulator = null;
+    booted = false;
+    window.clearInterval(bootTimer);
     terminal?.reset();
     ($('le-term-prep') as HTMLButtonElement).disabled = true;
     ($('le-term-reset') as HTMLButtonElement).disabled = true;

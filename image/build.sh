@@ -14,7 +14,9 @@ ARCH=x86
 MIRROR="${MIRROR:-https://dl-cdn.alpinelinux.org/alpine}"
 WORK="${WORK:-$PWD/work}"
 OUT="${OUT:-$PWD/../site/public/v86}"
-MEMORY_MB="${MEMORY_MB:-256}"
+# RAM must hold the unpacked root file system (tmpfs) plus working room for learners
+MEMORY_MB="${MEMORY_MB:-384}"
+ROOT_SIZE_MB="${ROOT_SIZE_MB:-240}"
 
 log() { printf '\n== %s\n' "$*" >&2; }
 
@@ -121,7 +123,7 @@ cat > "$OUT/config.json" <<EOF
   "vgaBios": "vgabios.bin",
   "bzimage": "bzimage.bin",
   "initrd": "rootfs.cpio.gz",
-  "cmdline": "console=ttyS0 quiet loglevel=3",
+  "cmdline": "console=ttyS0 quiet loglevel=3 rootfstype=tmpfs rootflags=size=${ROOT_SIZE_MB}m",
   "readyPattern": "[#\$] \$"
 }
 EOF

@@ -63,6 +63,11 @@ const checks = [
   ['vim --version | head -1', /VIM/],
   ['find / -maxdepth 1 -printf "%f\\n" | sort | head -3', /\w/],
   ['echo $BASH_VERSION', /^5/m],
+  // the file system must be fully unpacked and have room for learners to work
+  ['sudo dmesg | grep -c "unpacking failed"', /^0/m],
+  ['df -m / | tail -1', /\s([5-9]\d|\d{3,})\s+\d+%/],
+  ['dd if=/dev/zero of=$HOME/big bs=1M count=40 2>&1 | tail -1; test -s $HOME/big && echo WROTE; rm -f $HOME/big', /WROTE/],
+  ['echo hallo > $HOME/t.txt && cat $HOME/t.txt', /^hallo/m],
 ];
 let failed = 0;
 for (const [command, expected] of checks) {
