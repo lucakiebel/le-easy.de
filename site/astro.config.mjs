@@ -59,6 +59,7 @@ export default defineConfig({
             { label: 'Dateien und Verzeichnisse', slug: 'lernen/dateien-verzeichnisse' },
             { label: 'Archivierung', slug: 'lernen/archivierung' },
             { label: 'Dateien finden', slug: 'lernen/finden' },
+            { label: 'Reguläre Ausdrücke', slug: 'lernen/regulaere-ausdruecke' },
             { label: 'Netzwerk-Schnittstellen', slug: 'lernen/netzwerk' },
           ],
         },

@@ -1,0 +1,178 @@
+---
+title: Reguläre Ausdrücke
+description: "In Webserver-Logs Muster erkennen, filtern, zählen und anonymisieren – reguläre Ausdrücke mit grep und sed."
+unit: regulaere-ausdruecke
+objectives: ['3.2']
+environments: [browser, pi, own]
+duration: ca. 90 Minuten
+prerequisites: ['lernen/finden']
+---
+
+import Classroom from '@components/Classroom.astro';
+import EnvTabs from '@components/EnvTabs.astro';
+import Hint from '@components/Hint.astro';
+import MarkDone from '@components/MarkDone.astro';
+import PrepScript from '@components/PrepScript.astro';
+import Quiz from '@components/Quiz.astro';
+import Solution from '@components/Solution.astro';
+import Task from '@components/Task.astro';
+
+Wer in einer großen Textdatei immer dieselbe Art von Zeile sucht, formuliert das Muster einmal als **regulären Ausdruck** — und lässt den Computer den Rest machen. Ein Webserver-Log ist dafür das perfekte Spielfeld: Jede Zeile folgt demselben Bauplan, und die Fragen sind immer dieselben: Wie viele Zugriffe? Welche waren Fehler? Was wurde übertragen?
+
+<Classroom
+  duration="2 Unterrichtsstunden"
+  groupFormat="Partnerarbeit"
+  presentation="Jedes Paar zeigt einen seiner Befehle und erklärt das Muster darin — welche Zeichen Klasse, Anker und Joker sind."
+  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+/>
+
+## Szenario
+
+Deine Website läuft auf einem eigenen Server. In `~/logs/access.log` sammelt der Webserver jeden Zugriff: IP-Adresse, Zeitpunkt, gewünschte Seite, Statuscode und übertragene Bytes. Du sollst die Logdatei auswerten: Wie beliebt war die Seite gestern? Wie viele Fehler gab es? Und bevor du einen Ausschnitt an die Gruppe schickst, gehört die Datei anonymisiert.
+
+Jede Zeile sieht so aus:
+
+```text
+192.168.10.21 - - [12/Dec/2026:08:17:05 +0100] "GET /v86/rootfs.cpio.gz HTTP/1.1" 200 34994520
+```
+
+## Vorbereitung
+
+<EnvTabs>
+  <Fragment slot="browser">
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. GNU-`grep` und `sed` sind im Browser-Linux an Bord.
+  </Fragment>
+  <Fragment slot="pi">
+    Öffne auf dem Raspberry Pi das Terminal über das Symbol in der oberen Leiste.
+  </Fragment>
+  <Fragment slot="own">
+    Öffne das Terminal deiner Distribution (oft mit Strg+Alt+T), bei WSL die Ubuntu-Konsole, in einer VM das Terminal im Gastsystem.
+  </Fragment>
+</EnvTabs>
+
+<PrepScript unit="regulaere-ausdruecke" />
+
+## Die wichtigsten Zeichen
+
+| Zeichen | Bedeutung | Beispiel |
+|---|---|---|
+| `.` | irgendein einzelnes Zeichen | `d.t` findet „dat", „d-t", „d.t" |
+| `*` | das Zeichen davor, beliebig oft (auch nullmal) | `go*` findet „g", „gooo" |
+| `+` | das Zeichen davor, mindestens einmalig (nur mit `grep -E`) | `[0-9]+` findet alle Ziffernfolgen |
+| `?` | das Zeichen davor, null- oder einmalig (nur mit `-E`) | `colou?r` findet „color" und „colour" |
+| `[abc]` | eines der Zeichen in der Klasse | `[45]` findet `4` oder `5` |
+| `[0-9]` | eines der Zeichen aus dem Bereich | `[0-9][0-9]` findet zweistellige Zahlen |
+| `^` | Anfang der Zeile | `^192` findet nur Zeilen, die mit `192` beginnen |
+| `$` | Ende der Zeile | `[0-9]+$` findet Zeilen, die auf Ziffern enden (als `-o`-Extraktion: die Größe) |
+| `\|` / `\|` mit `-E` | Oder-Verknüpfung | `grep -E '404|500'` findet beide Statuscodes |
+| `\.` | ein escaped Punkt = wörtlicher Punkt | `\.` findet nur `.`, nicht „irgendein Zeichen" |
+
+Zwei Schalter von `grep` wirst du ständig brauchen: `-E` schaltet die erweiterten Symbole (`+`, `?`, `|`, `()`) ohne Backslash frei, `-o` gibt nur den gemusterten Teil aus statt der ganzen Zeile. Und `-c` zählt nur die Trefferzeilen.
+
+## Aufgaben
+
+<Task title="Aufgabe 1: Zählen und nach Datum filtern">
+
+1. Wie viele Zugriffe stehen insgesamt in der Logdatei?
+2. Wie viele Zugriffe gab es am 12.12.2026?
+3. Wie viele Zeilen beginnen mit der internen Adresse `192.168.10.21`?
+
+<Hint level={1}>
+Fürs Zählen aller Zeilen genügt `wc -l`. Für die Datumsfrage wird aus dem `grep` von eben eine `grep -c`-Zählung — das Datum steht unverändert in jeder Zeile. Für den Zeilenanfang gibt es einen Anker: `^` direkt vor dem Muster.
+</Hint>
+
+<Solution>
+
+```bash
+wc -l ~/logs/access.log                 # 20 Zugriffe insgesamt
+grep -c '12/Dec/2026' ~/logs/access.log # 15 am 12.12.2026
+grep -c '^192.168.10.21' ~/logs/access.log  # 4 Zeilen von der internen Adresse
+```
+
+Das `^` ist der Unterschied zwischen „irgendwo in der Zeile" und „am Zeilenanfang": Ohne `^` würde `grep '192.168.10.21'` auch Zeilen treffen, in denen die Adresse irgendwo später auftaucht. Die interne Adresse des Vereinsnetzes steht hier an erster Stelle jeder ihrer Zeilen — genau dafür ist der Anker da.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 2: Muster mit Klassen und Quantoren bauen">
+
+1. Schreibe ein Muster, das den Anfang jeder Zeile prüft: eine IPv4-Adresse (`Zahl.Zahl.Zahl.Zahl`) gefolgt von einem Leerzeichen. Zähle die Treffer.
+2. Wie viele Zugriffe waren Fehler — Statuscodes von 400 bis 599? Der Statuscode steht in Anführungszeichen-Zeile nach dem Pfad, also etwa `" 404 `.
+3. Erkläre einem Partner, warum du für den Punkt im Muster ein `\.` brauchst und nicht nur den Punkt.
+
+<Hint level={1}>
+Für „eine oder mehr Ziffern" brauchst du Klasse plus Quantor: `[0-9]+`, und dafür das `-E`-Flag. Der Fehlercode beginnt mit 4 oder 5, gefolgt von genau zwei Ziffern.
+</Hint>
+
+<Solution>
+
+```bash
+grep -cE '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+ ' ~/logs/access.log   # 20 — jede Zeile beginnt mit einer IPv4-Adresse
+grep -cE '" [45][0-9][0-9] ' ~/logs/access.log                  # 5 Fehler: 3× 404, 1× 403, 1× 500
+```
+
+`[0-9]+` heißt: ein Zeichen aus der Klasse Ziffern, ein- oder mehrmals. Vier solcher Gruppen, durch Punkte verbunden, beschreiben genau eine IPv4-Adresse. Das `\.` ist Pflichtprogramm: Der bloße Punkt wäre „irgendein Zeichen" — das Muster `203x0y113z10` würde dann als Adresse durchgehen. Erst `\.` verlangt an dieser Stelle einen echten Punkt.
+
+Die Fehlerzeilen erkennst du am Muster `" [45][0-9][0-9] `: Anführungszeichen und Leerzeichen davor (das trennt den Status sauber vom Pfad), dann `4` oder `5`, dann zwei Ziffern. Treffer sind die 404-Seiten, der Tippfehler-Zugriff mit 403 und der gescheiterte Login-Versuch mit 500.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 3: Aussondern und Größen extrahieren">
+
+1. Wie viele Zugriffe bleiben übrig, wenn du die automatischen Health-Checks (`/healthz`) *nicht* mitzählst?
+2. Extrahiere nur die übertragenen Bytes aus jeder Zeile (sie stehen am Zeilenende) und liste die drei größten Downloads absteigend.
+
+<Hint level={1}>
+Zum Weglassen kehrt `-v` die Auswahl um. Zum Extrahieren nur des Musters brauchst du `-o` — und das Muster muss auf das Zeilenende zeigen: `[0-9]+$`.
+</Hint>
+
+<Solution>
+
+```bash
+grep -vc '/healthz' ~/logs/access.log        # 18 (20 Zeilen minus 2 Health-Checks)
+grep -oE '[0-9]+$' ~/logs/access.log | sort -nr | head -3
+# 34994520
+# 22140
+# 22140
+```
+
+Die größte Übertragung ist das Rootfs-Paket des Browser-Linux mit knapp 35 MB — ein einzelner Download, der mehr Bytes bewegt als alle Seitenaufrufe des Tages zusammen. Genau solche Spitzen findet man mit der Kombination aus Extraktion (`-oE '…$'`), numerischem Sortieren (`sort -nr`) und `head`. Merke: `grep` findet, `sort` ordnet — die Pipe macht aus beiden einen Arbeitsablauf.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 4: Log anonymisieren mit sed">
+
+Bevor du die Logdatei in der Gruppe teilst, sollen alle IP-Adressen durch `XXX.XXX.XXX.XXX` ersetzt sein. Das Original bleibt unverändert.
+
+1. Erstelle mit `sed` eine Kopie `~/logs/access-anonym.log` ohne echte IP-Adressen.
+2. Prüfe: Wie viele Zeilen enthalten jetzt `XXX`? Findet das Muster von Aufgabe 2 noch eine echte Adresse?
+
+<Hint level={1}>
+`sed` arbeitet zeilenweise mit demselben Muster wie `grep`. Die Ersetzung schreibt man als `s/altes/neues/g` — das `g` am Ende ersetzt *alle* Vorkommen pro Zeile. Mit `>` in eine neue Datei umleiten statt die Originaldatei anzufassen.
+</Hint>
+
+<Solution>
+
+```bash
+sed 's/[0-9]*\.[0-9]*\.[0-9]*\.[0-9]*/XXX.XXX.XXX.XXX/g' ~/logs/access.log > ~/logs/access-anonym.log
+grep -c 'XXX' ~/logs/access-anonym.log   # 20 — jede Zeile hatte eine Adresse
+```
+
+Im Standard-`grep`/`sed` ohne `-E` heißt „ein- oder mehrmal" übrigens `\+` — wer's ohne `-E` mit `+` versucht, sucht ein wörtliches Pluszeichen. Hier genügt `*` („kein- bis beliebig oft"), weil die Adressen immer mit Ziffern beginnen.
+
+Ein Hinweis in eigener Sache: IP-Adressen gelten als personenbezogene Daten. Anonymisierte Logs sind genau das Werkzeug, mit dem man Serverstatistiken auswertet, ohne Besucheradressen weiterzugeben — diese Seite selbst verzichtet auf Tracking und wertet nur anonymisierte Server-Logs aus.
+
+</Solution>
+
+</Task>
+
+## Quiz
+
+<Quiz unit="regulaere-ausdruecke" />
+
+<MarkDone />
