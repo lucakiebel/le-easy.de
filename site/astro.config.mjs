@@ -54,6 +54,7 @@ export default defineConfig({
           label: 'Lernpfad',
           items: [
             { label: 'Distributionen und Open Source', slug: 'lernen/distributionen' },
+            { label: 'Erste Kommandos', slug: 'lernen/erste-kommandos' },
             { label: 'Dateien und Verzeichnisse', slug: 'lernen/dateien-verzeichnisse' },
             { label: 'Netzwerk-Schnittstellen', slug: 'lernen/netzwerk' },
           ],
