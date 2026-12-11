@@ -39,7 +39,7 @@
 </aside>
 
 <script>
-  import '@xterm/xterm/css/xterm.css';
+  import xtermCss from '@xterm/xterm/css/xterm.css?inline';
   import { getEnv, ENV_LABELS } from '../lib/store';
 
   interface TermConfig {
@@ -203,6 +203,7 @@
     fit = new FitAddon();
     terminal.loadAddon(fit);
     const screen = $('le-term-screen');
+    ensureTerminalStyles();
     if (screen) {
       terminal.open(screen);
       // Password managers and autofill extensions treat xterm's hidden textarea as a form field and
@@ -219,6 +220,21 @@
       emulator?.serial0_send(data);
       scheduleSave();
     });
+  }
+
+  /**
+   * xterm needs its stylesheet: without it the hidden input field and the measuring elements are
+   * visible and push the screen down. A stylesheet that comes with the page can be missing or stale
+   * (an old cached page in the browser), so the script inserts it itself. It sits inside the
+   * persisted panel, so it survives page changes.
+   */
+  function ensureTerminalStyles() {
+    const panel = $('le-term');
+    if (!panel || panel.querySelector('style[data-le-xterm]')) return;
+    const style = document.createElement('style');
+    style.setAttribute('data-le-xterm', '');
+    style.textContent = xtermCss;
+    panel.prepend(style);
   }
 
   const readyRegex = () => new RegExp(config?.readyPattern ?? '[#$] $');
