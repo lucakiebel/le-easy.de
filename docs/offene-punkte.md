@@ -7,8 +7,10 @@ noch zu tun ist.
 
 - [ ] **Quiz, Fortschritt und „Mein Stand“ im Browser durchklicken:** Fragetypen, Auswertung, „Erledigt“-Markierung,
       JSON-Export und -Import, Druckansicht, Zurücksetzen. Bisher nur gebaut und mit `astro check` geprüft.
-- [ ] **Snapshot komprimieren:** Der Zustand des Browser-Linux (384 MB RAM) wird unkomprimiert in IndexedDB gespeichert.
-      Wie groß die Speicherspitze beim Speichern ist, ist nicht gemessen. `CompressionStream('gzip')` prüfen.
+- [x] **Snapshot komprimieren:** Snapshots werden gzip-komprimiert als Blob in IndexedDB gespeichert
+      (gemessen 187 MiB roh → 54 MiB gzip; `save_state()` selbst dauert nur ~0,1 s, der IndexedDB-Write
+      ist der teure Teil). Ältere unkomprimierte Stände werden weiter geladen, ohne `CompressionStream`
+      wird roh gespeichert.
 - [x] **Lizenzdateien:** `LICENSE` (GPL-3.0, Code in `site/` und `image/`) und `content/LICENSE`
       (CC BY-NC-SA 4.0, Inhalte und `docs/`) liegen im Repo; Hinweis auf die Schriftlizenz
       (JetBrains Mono, SIL OFL 1.1) steht auf der Über-Seite.

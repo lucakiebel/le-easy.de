@@ -164,8 +164,45 @@
   }
 
   const snapshotKey = () => `snapshot:${config?.version ?? 'none'}`;
-  const loadSnapshot = () => dbOp<ArrayBuffer>('readonly', (s) => s.get(snapshotKey()));
-  const storeSnapshot = (buffer: ArrayBuffer) => dbOp('readwrite', (s) => s.put(buffer, snapshotKey()));
+
+  // Snapshots are ~190 MiB raw; gzip shrinks them to roughly a quarter, which
+  // also makes the IndexedDB write (the slow part) much cheaper. Stored as a
+  // Blob under the same key as before; older raw ArrayBuffer values still load.
+  async function gzip(buffer: ArrayBuffer): Promise<Blob> {
+    const stream = new Blob([buffer]).stream().pipeThrough(new CompressionStream('gzip'));
+    return new Response(stream).blob();
+  }
+
+  async function gunzip(blob: Blob): Promise<ArrayBuffer> {
+    const stream = blob.stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).arrayBuffer();
+  }
+
+  async function loadSnapshot(): Promise<ArrayBuffer | undefined> {
+    const stored = await dbOp<unknown>('readonly', (s) => s.get(snapshotKey()));
+    if (stored instanceof ArrayBuffer) return stored; // legacy, stored uncompressed
+    if (stored instanceof Blob) {
+      try {
+        return await gunzip(stored);
+      } catch {
+        return undefined; // corrupt snapshot: boot fresh instead of failing
+      }
+    }
+    return undefined;
+  }
+
+  async function storeSnapshot(buffer: ArrayBuffer) {
+    let value: Blob | ArrayBuffer = buffer;
+    if (typeof CompressionStream !== 'undefined') {
+      try {
+        value = await gzip(buffer);
+      } catch {
+        value = buffer; // fall back to raw storage
+      }
+    }
+    return dbOp('readwrite', (s) => s.put(value, snapshotKey()));
+  }
+
   const deleteSnapshot = () => dbOp('readwrite', (s) => s.delete(snapshotKey()));
 
   async function saveNow() {
