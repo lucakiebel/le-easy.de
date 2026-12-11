@@ -22,6 +22,10 @@ export default defineConfig({
         alt: '',
       },
       favicon: '/images/icon-filled.svg',
+      head: [
+        // iOS/Home-Bildschirm-Icon: Apple unterstützt dafür kein SVG, daher das PNG.
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/images/apple-touch-icon.png' } },
+      ],
       defaultLocale: 'root',
       locales: { root: { label: 'Deutsch', lang: 'de' } },
       description:

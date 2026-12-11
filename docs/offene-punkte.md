@@ -9,20 +9,22 @@ noch zu tun ist.
       JSON-Export und -Import, Druckansicht, Zurücksetzen. Bisher nur gebaut und mit `astro check` geprüft.
 - [ ] **Snapshot komprimieren:** Der Zustand des Browser-Linux (384 MB RAM) wird unkomprimiert in IndexedDB gespeichert.
       Wie groß die Speicherspitze beim Speichern ist, ist nicht gemessen. `CompressionStream('gzip')` prüfen.
-- [ ] **Lizenzdateien:** `LICENSE` mit GPL-3.0-or-later für den Code (`site/`, `image/`) und CC BY-NC-SA 4.0 für die
-      Inhalte (`content/`). Die Volltexte fehlen noch, weil der Download im Workspace nicht ging. Auf der Über-Seite einen
-      Hinweis auf die Schriftlizenz ergänzen (JetBrains Mono, SIL OFL 1.1, liegt in `site/public/third-party/`).
+- [x] **Lizenzdateien:** `LICENSE` (GPL-3.0, Code in `site/` und `image/`) und `content/LICENSE`
+      (CC BY-NC-SA 4.0, Inhalte und `docs/`) liegen im Repo; Hinweis auf die Schriftlizenz
+      (JetBrains Mono, SIL OFL 1.1) steht auf der Über-Seite.
 - [ ] **Zwischenstand vorstellen**, wie im Konzept vorgesehen.
 
 ## Technik
 
-- [ ] **GitHub Action `.github/workflows/image.yml`** ist noch nie gelaufen. Nach dem ersten Push prüfen.
+- [x] **GitHub Action `.github/workflows/image.yml`:** läuft erfolgreich (Push-Runs auf `relaunch`,
+      u. a. am 2026-12-11). Die Deploy-Pipeline (`.github/workflows/deploy.yml`) läuft ebenfalls.
 - [ ] **Browser-Tests ins Repo übernehmen:** Die Playwright-Tests für Terminal, Scrollen, Fokus, Startzustand und Umlaute
       liefen bisher nur aus einem temporären Ordner. Sie gehören z. B. nach `site/tests/`. Der Boot-Test des Images
       (`image/test-boot.mjs`) ist schon im Repo.
 - [ ] **Scrollgeschwindigkeit an echten Geräten prüfen:** `PIXELS_PER_LINE` (20) in
       `site/src/components/TerminalPanel.astro` ist nur mit simulierten Touchpad-Werten abgestimmt.
-- [ ] **apple-touch-icon** als PNG fehlt (SVG wird dort nicht unterstützt).
+- [x] **apple-touch-icon** als PNG (`site/public/images/apple-touch-icon.png`, 180×180) ist angelegt
+      und in der Starlight-Head-Konfiguration verlinkt (SVG wird von Apple dort nicht unterstützt).
 - [ ] Optional: Überschriften `h2` und `h3` in JetBrains Mono setzen, der Fließtext bleibt in der Systemschrift.
 
 Hinweis: Das Image des Browser-Linux liegt nicht im Git (`site/public/v86/` ist ignoriert). Auf einem neuen Rechner baut

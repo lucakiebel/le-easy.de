@@ -102,7 +102,7 @@ Lücken: 5.4 (Special Directories and Files) hat keine WebQuest. Von 4.3 (Where 
 - **Name:** Ein neuer Name ohne „Linux Essentials“ im Titel ist entschieden, der Name selbst noch offen. Die Über-Seite nennt die Herkunft aus „Linux Essentials Easy“. Ein Hinweis macht klar, dass das Projekt kein Angebot des LPI ist.
 - **Repo:** Dieses Repo wird weitergeführt. Der Neubau entsteht auf dem Branch `relaunch`. Beim Wechsel wird die alte Fassung als `legacy-2020` getaggt und aus dem Hauptzweig entfernt.
 - **Beiträge:** über Pull Requests und Issues, auf jeder Seite ein Link „Seite bearbeiten / Fehler melden“, dazu eine Mailadresse für alle ohne Git.
-- **Hosting:** vorerst im Homelab des Maintainers. GitHub Actions baut die Seite und spielt sie per CD auf den Server aus; die CI bekommt dafür Zugriff auf den Server. Weil kein externer Hoster beteiligt ist, braucht es keinen Vertrag zur Auftragsverarbeitung, und die Server-Logs bleiben in eigener Hand. GitHub Pages höchstens als Vorschau.
+- **Hosting:** vorerst im Homelab des Maintainers. GitHub Actions baut die Seite und lädt sie nach S3 (RustFS); ein Puller-Container im Homelab zieht neue Releases selbst (siehe `deploy/README.md`) — die CI braucht keinen Zugriff auf den Server und das Homelab keine eingehenden Ports. Weil kein externer Hoster beteiligt ist, braucht es keinen Vertrag zur Auftragsverarbeitung, und die Server-Logs bleiben in eigener Hand. GitHub Pages höchstens als Vorschau.
 - **Statistik:** kein Tracking-Skript, nur eine anonymisierte Auswertung der Server-Logs, ohne Cookie-Banner.
 - **Anbieter:** vorerst privat der Maintainer, mit Impressum nach DDG/MStV und einer Datenschutzerklärung. Eine spätere Übernahme durch das HBBK ist denkbar.
 - **Vorstellung:** Vor dem Launch wird der Stand den Originalautoren vorgestellt.
@@ -124,7 +124,7 @@ Lücken: 5.4 (Special Directories and Files) hat keine WebQuest. Von 4.3 (Where 
 Die laufende Aufgabenliste steht in [offene-punkte.md](offene-punkte.md).
 
 - Projektname, und davon abhängig die Domain und die Projekt-Mailadresse
-- Weg des Deployments ins Homelab: Push per SSH/rsync mit einem eingeschränkten Deploy-Key (braucht einen erreichbaren SSH-Zugang) oder Pull durch den Server (kein offener Port nötig)
+- ~~Weg des Deployments ins Homelab~~ entschieden: Pull-Modell per Docker Compose — GitHub Actions baut und lädt nach S3/RustFS, ein Puller-Sidecar im Homelab versorgt den nginx-Container (siehe `deploy/README.md`)
 - LPI-Lernziele 1.6 gegen die Originalseite prüfen, bevor das Mapping festgeschrieben wird
 - ~~Distribution für das v86-Image (Alpine, Buildroot oder 32-bit Debian), abgewogen nach Größe und Tempo~~ entschieden: Alpine Linux
 - Umfang des Fragenpools für die Probeprüfung
