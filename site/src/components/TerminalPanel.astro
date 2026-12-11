@@ -62,7 +62,7 @@
   // Minimal shape of the v86 emulator that this panel uses.
   interface Emulator {
     add_listener(event: string, listener: (arg: never) => void): void;
-    serial0_send(data: string): void;
+    serial_send_bytes(port: number, data: Uint8Array): void;
     save_state(): Promise<ArrayBuffer>;
     destroy(): Promise<void>;
   }
@@ -83,6 +83,10 @@
   let booted = false;
   let bootTimer: number | undefined;
   let readyWaiters: (() => void)[] = [];
+  let outputWaiters: { pattern: RegExp; seen: string; done: () => void }[] = [];
+  const encoder = new TextEncoder();
+  /** While a prep script is uploaded, the console output is not shown. */
+  let muteOutput = false;
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
@@ -217,7 +221,7 @@
     fit.fit();
     if (screen) attachWheelScrolling(terminal, screen);
     terminal.onData((data) => {
-      emulator?.serial0_send(data);
+      sendText(data);
       scheduleSave();
     });
   }
@@ -269,8 +273,37 @@
     );
   }
 
+  /**
+   * Sends text to the serial console as UTF-8. v86's serial0_send sends UTF-16 code units,
+   * so umlauts and other non-ASCII characters would arrive broken.
+   */
+  function sendText(text: string) {
+    emulator?.serial_send_bytes(0, encoder.encode(text));
+  }
+
+  /** Resolves when the console prints something matching the pattern, or after the timeout. */
+  function waitForOutput(pattern: RegExp, timeoutMs: number): Promise<void> {
+    return new Promise((resolve) => {
+      const waiter = {
+        pattern,
+        seen: '',
+        done: () => {
+          window.clearTimeout(timer);
+          outputWaiters = outputWaiters.filter((w) => w !== waiter);
+          resolve();
+        },
+      };
+      const timer = window.setTimeout(waiter.done, timeoutMs);
+      outputWaiters.push(waiter);
+    });
+  }
+
   function watchOutput(chunk: string) {
     tail = (tail + chunk).slice(-200);
+    for (const waiter of [...outputWaiters]) {
+      waiter.seen = (waiter.seen + chunk).slice(-200);
+      if (waiter.pattern.test(waiter.seen)) waiter.done();
+    }
     if (!readyRegex().test(tail)) return;
     if (!booted) finishBootProgress();
     readyWaiters.forEach((resolve) => resolve());
@@ -286,9 +319,15 @@
   }
 
   /** Shows that something is happening: loading the image and booting takes a while. */
+  /** Boot progress dots are on the current line; the first output from Linux starts a new one. */
+  let progressDots = false;
+  let guestSpoke = false;
+
   function beginBootProgress() {
     booted = false;
     tail = '';
+    progressDots = false;
+    guestSpoke = false;
     const startedAt = Date.now();
     terminal?.write('\x1b[1;32m$\x1b[0m Linux wird geladen und gestartet …\r\n');
     terminal?.write('Das dauert beim ersten Mal etwa eine halbe Minute. Bitte warten.\r\n');
@@ -296,7 +335,9 @@
     window.clearInterval(bootTimer);
     bootTimer = window.setInterval(() => {
       setStatus(`startet … ${Math.round((Date.now() - startedAt) / 1000)} s`);
+      if (guestSpoke) return; // dots would mix with the output of Linux
       terminal?.write('.');
+      progressDots = true;
     }, 1000);
   }
 
@@ -359,7 +400,12 @@
           flushScheduled = false;
           const bytes = Uint8Array.from(pending);
           pending = [];
-          terminal?.write(bytes);
+          guestSpoke = true;
+          if (progressDots) {
+            terminal?.write('\r\n');
+            progressDots = false;
+          }
+          if (!muteOutput) terminal?.write(bytes);
           watchOutput(decoder.decode(bytes, { stream: true }));
         });
       }) as (arg: never) => void);
@@ -422,11 +468,25 @@
       return;
     }
     setStatus('lade Startzustand …');
-    const lines = ['stty -echo', `cat > /tmp/le-prep.sh <<'LE_PREP_EOF'`, ...script.split('\n'), 'LE_PREP_EOF', 'stty echo', 'sh /tmp/le-prep.sh && echo "Startzustand geladen."'];
-    for (const line of lines) {
-      emulator?.serial0_send(`${line}\n`);
-      await new Promise((resolve) => setTimeout(resolve, 8));
+    // The upload is hidden: the output is muted and echo is switched off. Input that arrives while
+    // the shell still runs stty would be echoed, so the script is only sent once the prompt is back.
+    // Afterwards only the call of the script is visible, as if it had been typed at the prompt.
+    muteOutput = true;
+    try {
+      const prompt = waitForOutput(readyRegex(), 5_000);
+      sendText('\x15stty -echo\n'); // Ctrl+U first clears anything typed but not yet sent
+      await prompt;
+      const uploaded = waitForOutput(new RegExp(`LE_PREP_READY[\\s\\S]*${readyRegex().source}`), 10_000);
+      const lines = [`cat > /tmp/le-prep.sh <<'LE_PREP_EOF'`, ...script.split('\n'), 'LE_PREP_EOF', 'stty echo; echo LE_PREP_READY'];
+      for (const line of lines) {
+        sendText(`${line}\n`);
+        await new Promise((resolve) => setTimeout(resolve, 8));
+      }
+      await uploaded;
+    } finally {
+      muteOutput = false;
     }
+    sendText('sh /tmp/le-prep.sh\n');
     setStatus('Startzustand geladen');
     scheduleSave();
   }
