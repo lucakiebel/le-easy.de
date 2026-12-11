@@ -1,0 +1,59 @@
+- type: gap
+  question: Welcher Befehl zeigt Prozessor-Modell, Architektur und Kerne deines Systems?
+  accept: [lscpu]
+  explanation: lscpu fasst die CPU-Informationen des Kernels zusammen (Architektur wie x86_64 oder aarch64, Kerne, Modellname, Virtualisierung). Die Rohdaten stecken in /proc/cpuinfo.
+
+- type: single
+  question: Was ist der Unterschied zwischen RAM und einer SSD?
+  options:
+    - RAM ist flüchtiger Arbeitsspeicher (Daten weg bei Strom aus), die SSD speichert dauerhaft
+    - Die SSD läuft ohne Strom weiter, RAM ist schneller beim Booten
+    - RAM besteht aus drehenden Platten, die SSD aus Chips
+    - Es gibt keinen Unterschied, nur die Größe zählt
+  correct: [0]
+  explanation: "Der Arbeitsspeicher hält die Daten der laufenden Programme — ohne Strom sind sie weg. Die SSD behält System und Dateien dauerhaft, ist aber um Größenordnungen langsamer als RAM. Genau deshalb bootet ein System erst von der Platte in den RAM."
+
+- type: single
+  question: Warum muss der Prozessor zum Mainboard-Sockel passen?
+  options:
+    - Mechanisch und elektrisch passen nur zueinander passende Sockel zusammen — falsche Kombination lässt sich nicht einbauen
+    - Der Sockel entscheidet, welches Betriebssystem läuft
+    - Nur aus optischen Gründen (gleiche Herstellerfarbe)
+    - Der Sockel bestimmt die Größe der Festplatte
+  correct: [0]
+  explanation: "Jede CPU-Generation hat ihren eigenen Sockel (z. B. AM5 bei AMD, LGA1700 bei Intel). Dazu kommen Chipsatz und RAM-Generation (DDR4/DDR5) — „passt schon irgendwie“ gibt es beim Mainboard nicht, erst recht nicht elektrisch."
+
+- type: multiple
+  question: Welche Komponenten machen unter Linux am häufigsten Ärger? (Mehrfachantwort)
+  options:
+    - WLAN-Chips ohne Mainline-Treiber
+    - NVIDIA-Grafikkarten (proprietärer Treiber)
+    - NVMe-SSDs
+    - USB-Tastaturen
+  correct: [0, 1]
+  explanation: "NVMe-SSDs und USB-Tastaturen laufen unter Linux praktisch immer. Kritisch sind WLAN-Chips ohne Kernel-Treiber, Fingerprint-Leser und die NVIDIA-Grafik, die meist den proprietären Treiber braucht. Intel/AMD-Grafiken und Intel-WLAN sind die unkomplizierte Bank."
+
+- type: single
+  question: Was bedeutet `ROTA=0` in der Ausgabe von `lsblk`?
+  options:
+    - Das Gerät rotiert nicht — SSD, NVMe oder SD-Karte statt Festplatte
+    - Das Gerät ist schreibgeschützt
+    - Das Gerät ist defekt
+    - Die Platte ist verschlüsselt
+  correct: [0]
+  explanation: "`ROTA` fragt den Kernel, ob das Medium rotiert. 0 = keine Drehscheibe (SSD/NVMe/SD), 1 = klassische Festplatte. Darum ist die SSD der Boot-Beschleuniger: keine mechanische Wartezeit beim Lesen der vielen kleinen Systemdateien."
+
+- type: single
+  question: Dein Freund möchte einen leisen Rechner. Welche Maßnahme hilft am zuverlässigsten?
+  options:
+    - Prozessor mit kleiner TDP plus großem, langsam drehendem Lüfter und sparsames Netzteil
+    - Möglichst viele kleine Lüfter mit hoher Drehzahl
+    - Die lauteste Festplatte durch eine noch lautere HDD ersetzen
+    - Netzteil mit möglichst wenig Watt wählen
+  correct: [0]
+  explanation: "Lautstärke entsteht durch Lüfterdrehzahl. Wenig Verlustleistung (TDP) heißt weniger Abwärme, große Kühlkörper bewegen Luft bei niedriger Drehzahl, und ein effizientes Netzteil (80 Plus) muss seine Abwärme selbst kleiner halten."
+
+- type: gap
+  question: Welches Bauteil verbindet Prozessor, RAM, Platten und Erweiterungskarten im PC miteinander?
+  accept: [Hauptplatine, Mainboard, Motherboard]
+  explanation: "Die Hauptplatine (Mainboard) trägt CPU-Sockel, RAM-Steckplätze, Anschlüsse und Busse wie PCIe. Ihre Wahl entscheidet mit, welche Prozessoren, welcher RAM-Typ und wie viele Platten überhaupt passen."
