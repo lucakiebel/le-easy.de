@@ -38,25 +38,12 @@ nicht direkt importieren, dafür gibt es Re-Exports wie `src/components/starligh
 Das Terminal-Panel startet erst auf Klick und braucht in `public/v86/`:
 
 - `libv86.mjs` und `v86.wasm` (kommen aus `npm run prepare:v86`)
-- `seabios.bin` und `vgabios.bin` (BIOS-Dateien, nicht im npm-Paket enthalten)
-- ein Linux-Image und eine `config.json`
+- `seabios.bin`, `vgabios.bin`, `bzimage.bin`, `rootfs.cpio.gz` und `config.json` (kommen aus dem Image-Bau)
 
-Fehlt `config.json`, zeigt das Panel einen Hinweis. Das Format der Datei steht als Typ `TermConfig` in
-`src/components/TerminalPanel.astro`. Ein Beispiel:
+Das Image ist ein Alpine-Linux (x86) mit GNU-Werkzeugen, `sudo`, `shadow`, `iproute2`, `mandoc` und `vim`. Es entsteht
+mit `../image/build.sh` ohne root (siehe `../image/README.md`) und lässt sich mit `node ../image/test-boot.mjs` headless
+testen. Fehlt `config.json`, zeigt das Panel einen Hinweis.
 
-```json
-{
-  "version": "2026-12-01",
-  "memoryMb": 128,
-  "bios": "seabios.bin",
-  "vgaBios": "vgabios.bin",
-  "bzimage": "bzimage.bin",
-  "initrd": "rootfs.cpio.gz",
-  "cmdline": "console=ttyS0 quiet",
-  "readyPattern": "[#$] $"
-}
-```
-
-Die Konsole läuft über die serielle Schnittstelle (`console=ttyS0`). Ändert sich das Image, muss `version` erhöht werden,
-damit alte gespeicherte Stände verworfen werden. Welche Distribution das Image bekommt, ist noch offen
-(siehe `../docs/konzept.md`).
+Das Format der `config.json` steht als Typ `TermConfig` in `src/components/TerminalPanel.astro`. Die Konsole läuft über
+die serielle Schnittstelle (`console=ttyS0`). Ändert sich das Image, erhöht der Bau `version`, damit alte gespeicherte
+Stände verworfen werden.

@@ -1,0 +1,42 @@
+name: Browser-Linux-Image
+
+# Builds the Alpine image for the in-browser terminal and boots it once as a smoke test.
+# Runs only when the image sources change, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'image/**'
+      - '.github/workflows/image.yml'
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install site dependencies (for the v86 runtime)
+        run: npm ci
+        working-directory: site
+
+      - name: Build the image
+        run: ./image/build.sh
+
+      - name: Boot test
+        run: node image/test-boot.mjs
+
+      - name: Upload the image
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-linux-image
+          path: |
+            site/public/v86/bzimage.bin
+            site/public/v86/rootfs.cpio.gz
+            site/public/v86/config.json
+            site/public/v86/seabios.bin
+            site/public/v86/vgabios.bin
+          if-no-files-found: error

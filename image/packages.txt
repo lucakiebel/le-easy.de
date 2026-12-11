@@ -1,0 +1,52 @@
+# Packages baked into the browser Linux image (one per line, comments allowed).
+# The image has no network by default, so everything learners need must be in here.
+
+# base system and shell
+alpine-baselayout
+busybox
+bash
+bash-completion
+
+# GNU userland, so commands behave like on Debian/Raspberry Pi OS
+coreutils
+findutils
+grep
+sed
+gawk
+tar
+gzip
+bzip2
+xz
+diffutils
+less
+file
+tree
+util-linux
+util-linux-misc
+procps-ng
+psmisc
+
+# users, groups, permissions
+shadow
+shadow-login
+sudo
+
+# help system
+mandoc
+man-pages
+man-pages-posix
+
+# editors
+nano
+vim
+
+# hardware and system information
+pciutils
+usbutils
+kmod
+
+# networking
+iproute2
+iputils
+bind-tools
+ifupdown-ng

@@ -1,0 +1,5 @@
+# BusyBox init for the browser Linux. Console is the serial line of v86.
+::sysinit:/etc/le-sysinit.sh
+ttyS0::respawn:/bin/login -f lerner
+::ctrlaltdel:/sbin/reboot
+::shutdown:/bin/sync

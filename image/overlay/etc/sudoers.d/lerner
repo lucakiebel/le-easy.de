@@ -1,0 +1,2 @@
+# Learners may use sudo without a password, there is nothing to protect in this sandbox.
+lerner ALL=(ALL:ALL) NOPASSWD: ALL
