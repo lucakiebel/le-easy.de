@@ -45,6 +45,8 @@ export default defineConfig({
         PageFrame: './src/components/overrides/PageFrame.astro',
         // Unit meta box (objectives, environments, prerequisites) before the content
         PageTitle: './src/components/overrides/PageTitle.astro',
+        // Licence note (content CC, code GPL) at the bottom of every page
+        Footer: './src/components/overrides/Footer.astro',
       },
       sidebar: [
         { label: 'Start', link: '/' },

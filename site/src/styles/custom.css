@@ -117,6 +117,15 @@
 }
 .le-chip--best { border-color: var(--sl-color-accent); color: var(--sl-color-text-accent); }
 
+/* ---------- Footer license note ---------- */
+
+.le-license-note {
+  margin-block: 0 1.5rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+  text-align: center;
+}
+
 /* ---------- Boxes: classroom, hint, solution ---------- */
 
 .le-classroom {
