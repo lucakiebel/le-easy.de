@@ -26,7 +26,12 @@ export default defineConfig({
       locales: { root: { label: 'Deutsch', lang: 'de' } },
       description:
         'Linux lernen mit realistischen Szenarien: im Unterricht oder im Selbststudium, mit Terminal im Browser.',
-      customCss: ['./src/styles/custom.css'],
+      customCss: [
+        // JetBrains Mono (SIL OFL 1.1), self-hosted, only the latin subset (includes German umlauts)
+        '@fontsource/jetbrains-mono/latin-400.css',
+        '@fontsource/jetbrains-mono/latin-700.css',
+        './src/styles/custom.css',
+      ],
       components: {
         // Environment switch next to the theme switch in the header
         ThemeSelect: './src/components/overrides/ThemeSelect.astro',

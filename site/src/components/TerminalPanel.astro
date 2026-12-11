@@ -192,8 +192,10 @@
   async function ensureTerminal() {
     if (terminal) return;
     const [{ Terminal }, { FitAddon }] = await Promise.all([import('@xterm/xterm'), import('@xterm/addon-fit')]);
+    // xterm measures the character cell once, so the font has to be there first
+    await document.fonts.load('14px "JetBrains Mono"').catch(() => []);
     terminal = new Terminal({
-      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+      fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
       fontSize: 14,
       cursorBlink: true,
       theme: { background: '#0b0f12', foreground: '#d6e2da' },
