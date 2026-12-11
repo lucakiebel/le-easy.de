@@ -1,0 +1,60 @@
+- type: gap
+  question: Mit welchem Befehl legst du eine neue Gruppe namens `verwaltung` an? (ohne sudo davor, nur der Befehl mit sudo ist ok - schreibe den Befehl ohne sudo)
+  accept: [groupadd verwaltung]
+  explanation: "`groupadd verwaltung` legt die Gruppe mit der nächsten freien GID an. Das Anlegen von Konten und Gruppen ist Systemverwaltung und braucht sudo — in der Übung wie im echten System."
+
+- type: single
+  question: Was ist der Unterschied zwischen Primär- und Sekundärgruppe?
+  options:
+    - Jeder Benutzer hat genau eine Primärgruppe (gid in /etc/passwd) und kann zusätzlich in mehreren Sekundärgruppen sein
+    - Die Primärgruppe entscheidet über das Passwort, die Sekundärgruppen über das Home-Verzeichnis
+    - Sekundärgruppen gibt es nur für root
+    - Es gibt keinen Unterschied, die Begriffe sind austauschbar
+  correct: [0]
+  explanation: "Die Primärgruppe steht als GID in der passwd-Zeile — neu erstellte Dateien gehören ihr standardmäßig. Sekundärgruppen ergänzen Rechte, z. B. für Abteilungsablagen. `id` zeigt beides: gid= ist die Primärgruppe, groups= die komplette Liste."
+
+- type: multiple
+  question: Welche Optionen gehören zu `useradd`, um Konto komplett einzurichten? (Mehrfachantwort)
+  options:
+    - "-m erstellt das Home-Verzeichnis"
+    - "-d legt den Home-Pfad fest"
+    - "-g setzt die Primärgruppe"
+    - "-G setzt die Sekundärgruppen"
+    - "-p löscht das Konto sofort wieder"
+  correct: [0, 1, 2, 3]
+  explanation: "Kombiniert ergibt das ein fertiges Konto in einem Befehl: `useradd -m -d /home/... -g primaer -G sekundaer -s /bin/bash name`. Das `-p` bei useradd setzt ein Passwort-Hash direkt mit — zum bloßen Löschen danach taugt es nicht, dafür gibt es userdel."
+
+- type: single
+  question: Du willst `kowalsky` zusätzlich in die Gruppe `verwaltung` aufnehmen, ohne seine anderen Gruppen zu verlieren. Welcher Befehl stimmt?
+  options:
+    - "sudo usermod -aG verwaltung kowalsky"
+    - "sudo usermod -G verwaltung kowalsky"
+    - "sudo groupadd verwaltung kowalsky"
+    - "sudo useradd -G verwaltung kowalsky"
+  correct: [0]
+  explanation: "Das `-a` (append) entscheidet: `usermod -aG` fügt zur bestehenden Liste hinzu. Ohne `-a` ersetzt `-G` die Sekundärgruppen komplett — Kowalsky verlöre dabei seine Produktions-Gruppe."
+
+- type: single
+  question: Was steht an zweiter Stelle in der /etc/passwd-Zeile eines Benutzers?
+  options:
+    - "Ein x als Platzhalter — das Passwort-Hash steht in /etc/shadow"
+    - "Die UID des Benutzers"
+    - "Das Klartext-Passwort"
+    - "Die GID der Primärgruppe"
+  correct: [0]
+  explanation: "Die passwd-Zeile lautet name:x:uid:gid:gecos:home:shell. Das x verweist nur auf /etc/shadow, wo die Hashes stehen und nur root lesen darf. Deshalb ist /etc/passwd für alle lesbar, ohne dass Passwörter preisgegeben werden."
+
+- type: gap
+  question: Mit welchem Befehl entfernst du einen Benutzer aus einer Sekundärgruppe? (Befehl, dann Benutzer und Gruppe - Reihenfolge wie bei gpasswd)
+  accept: ["gpasswd -d schmidt verwaltung", "gpasswd -d BENUTZER GRUPPE"]
+  explanation: "`gpasswd -d benutzer gruppe` entfernt die Mitgliedschaft gezielt aus einer Sekundärgruppe, ohne die anderen anzutasten. Die Primärgruppe lässt sich so nicht entfernen — dafür ist usermod zuständig."
+
+- type: single
+  question: Ein Mitarbeiter scheidet aus. Was ist der vorsichtigere erste Schritt statt sofortigem userdel?
+  options:
+    - "Das Konto sperren (passwd -l) und Zugriffe prüfen, löschen erst nach Klärung der Daten"
+    - "userdel -r sofort ausführen, Daten sind unwichtig"
+    - "Dem Konto die Gruppe root geben, bis es gelöscht wird"
+    - "Das Passwort in der passwd-Datei löschen"
+  correct: [0]
+  explanation: "Sperren erhält Konto, Home und Zuordnungen und ist jederzeit rückgängig zu machen. `userdel -r` löscht Home und Daten unwiderruflich — Logs, die noch die UID referenzieren, und mögliche Aufbewahrungspflichten sprechen dafür, das Löschen ans Ende zu legen."

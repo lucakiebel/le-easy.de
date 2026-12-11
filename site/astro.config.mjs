@@ -64,6 +64,7 @@ export default defineConfig({
             { label: 'Mit vim arbeiten', slug: 'lernen/vi-editor' },
             { label: 'Hardware und Linux', slug: 'lernen/hardware' },
             { label: 'Prozesse, Speicher und Logs', slug: 'lernen/prozesse' },
+            { label: 'Benutzer und Gruppen', slug: 'lernen/benutzer' },
             { label: 'Netzwerk-Schnittstellen', slug: 'lernen/netzwerk' },
           ],
         },
