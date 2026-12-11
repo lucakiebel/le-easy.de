@@ -63,6 +63,7 @@ export default defineConfig({
             { label: 'Skripting', slug: 'lernen/skripting' },
             { label: 'Mit vim arbeiten', slug: 'lernen/vi-editor' },
             { label: 'Hardware und Linux', slug: 'lernen/hardware' },
+            { label: 'Prozesse, Speicher und Logs', slug: 'lernen/prozesse' },
             { label: 'Netzwerk-Schnittstellen', slug: 'lernen/netzwerk' },
           ],
         },

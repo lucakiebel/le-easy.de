@@ -1,0 +1,59 @@
+- type: gap
+  question: Wie heißt die eindeutige Prozess-Identnummer, die dir `ps` in der Spalte PID zeigt?
+  accept: ["PID", "Pid", "Prozess-ID"]
+  explanation: "Jeder Prozess bekommt beim Start eine PID (Prozess-ID). Sie ist die Adresse, über die man ihn anspricht — etwa mit `kill <PID>`. PID 1 ist immer der erste Prozess nach dem Booten (init/systemd)."
+
+- type: single
+  question: In `ps aux` siehst du die Spalte `%MEM`. Was bedeutet ein Wert von z. B. 5,0?
+  options:
+    - Der Prozess belegt 5 % des gesamten Arbeitsspeichers
+    - Der Prozess nutzt 5 % der CPU
+    - Der Prozess läuft seit 5 Minuten
+    - Der Prozess hat 5 % der Platte belegt
+  correct: [0]
+  explanation: "`%CPU` ist der CPU-Anteil, `%MEM` der Anteil am RAM. Beide sind Momentaufnahmen zum Erkennen von Ausreißern — sortiert nach `%CPU` findest du den Rechenhungrigen, nach `%MEM` den Speicherfresser."
+
+- type: single
+  question: Was macht `kill <PID>` ohne weitere Option?
+  options:
+    - Sendet SIGTERM — der Prozess darf sich ordentlich beenden
+    - Sendet SIGKILL — der Prozess ist sofort unrettbar weg
+    - Startet den Prozess unter der angegebenen PID neu
+    - Zeigt Informationen zum Prozess an
+  correct: [0]
+  explanation: "Das Standard-Signal von `kill` ist SIGTERM: Die Bitte ans Programm, sich regulär zu beenden und aufzuräumen. Erst wenn das nicht wirkt, hilft `kill -9` (SIGKILL) — der ist nicht abfangbar und verhindert jegliches Aufräumen."
+
+- type: multiple
+  question: Welche Aussagen zu Prozessen stimmen? (Mehrfachantwort)
+  options:
+    - pstree zeigt, welcher Prozess der Elternprozess ist
+    - "`pgrep name` findet die PID eines laufenden Programms"
+    - Nur root kennt PIDs — normale Benutzer sehen nur ihre eigenen
+    - Ein Hintergrundjob reagiert nicht auf Strg+C, weil er nicht im Vordergrund läuft
+  correct: [0, 1, 3]
+  explanation: "pstree zeichnet die Eltern-Kind-Kette, pgrep findet PIDs zu Namen. Und Strg+C geht an die Vordergrund-Prozessgruppe — Hintergrundjobs erreicht es nicht. Übrigens sieht `ps aux` alle Prozesse aller Benutzer; nur das Administrieren (kill) ist ein Rechtsthema."
+
+- type: gap
+  question: In welcher Datei unter /proc/<pid>/ steht der Name, Zustand (State) und RAM-Verbrauch (VmRSS) eines Prozesses? (nur der Dateiname)
+  accept: [status]
+  explanation: "`/proc/<pid>/status` sammelt Name, State, VmRSS und mehr. Die Kommandozeile selbst steht in `cmdline` (NUL-getrennt, mit `tr '\\0' ' '` lesbar)."
+
+- type: single
+  question: "`/proc/loadavg` zeigt `3.5 2.9 1.8` auf einem Rechner mit einer CPU. Was bedeutet das?"
+  options:
+    - Im Mittel warten deutlich mehr Prozesse als Kerne da sind — das System ist überlastet
+    - Die CPU läuft mit 3,5 GHz
+    - 3,5 GB RAM sind belegt
+    - Der Akku ist zu 3,5 % geladen
+  correct: [0]
+  explanation: "Load-Werte sind wartende Prozesse im Mittel der letzten 1/5/15 Minuten. Über der Kernzahl heißt: Die Prozesse stauen sich. Auf dem 1-Kern-Browser-Linux wären Werte um 0,1 entsprechend entspannt."
+
+- type: single
+  question: Warum meldet `dmesg` für normale Benutzer oft „Operation not permitted"?
+  options:
+    - Der Kernel schränkt den Ringpuffer aus Sicherheitsgründen auf root ein — `sudo dmesg` geht
+    - dmesg ist in der Distribution deaktiviert und muss installiert werden
+    - Der Ringpuffer ist gelöscht worden
+    - Es liegt kein Log vor, weil das System frisch gestartet ist
+  correct: [0]
+  explanation: "Kernel-Meldungen können Speicheradressen und Geräteinformationen verraten — moderne Kernel erlauben das Lesen nur root (`dmesg_restrict`). Als Admin liest du mit `sudo dmesg`, danach filtern `tail`/`grep` die relevanten Zeilen heraus."
