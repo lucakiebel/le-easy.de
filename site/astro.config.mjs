@@ -58,6 +58,7 @@ export default defineConfig({
             { label: 'Erste Kommandos', slug: 'lernen/erste-kommandos' },
             { label: 'Dateien und Verzeichnisse', slug: 'lernen/dateien-verzeichnisse' },
             { label: 'Archivierung', slug: 'lernen/archivierung' },
+            { label: 'Dateien finden', slug: 'lernen/finden' },
             { label: 'Netzwerk-Schnittstellen', slug: 'lernen/netzwerk' },
           ],
         },

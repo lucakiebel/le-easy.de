@@ -1,0 +1,59 @@
+- type: gap
+  question: Mit welchem Befehl findest du im Ordner `~/quellcode` alle C-Dateien nach Namen? (Startpunkt und Muster angeben)
+  accept: ["find ~/quellcode -name '*.c'", 'find ~/quellcode -name "*.c"']
+  explanation: "`find START -name 'muster'` — die Quotes sind wichtig, damit die Shell das Muster nicht selbst gegen das aktuelle Verzeichnis expandiert."
+
+- type: single
+  question: Warum schreibst du das Muster in `find ~/quellcode -name '*.c'` unbedingt in Anführungszeichen?
+  options:
+    - Sonst expandiert die Shell `*.c` vorher gegen die Dateien des aktuellen Verzeichnisses
+    - Anführungszeichen sind bei find zwingend vorgeschrieben
+    - Ohne Quotes ignoriert find das Muster
+    - Quotes machen die Suche case-insensitiv
+  correct: [0]
+  explanation: "Die Shell löst Platzhalter wie `*.c` auf, bevor das Programm startet. Stehen sie unquotiert in der Befehlszeile, bekommt `find` die Dateinamen des aktuellen Ordners statt des Musters — die Suche träfe dann etwas völlig anderes."
+
+- type: single
+  question: Du willst nur Verzeichnisse finden, keine Dateien. Welche Option nutzt du?
+  options:
+    - "-type d"
+    - "-type f"
+    - "-dir"
+    - "-only-dirs"
+  correct: [0]
+  explanation: "`-type d` schränkt auf Verzeichnisse ein, `-type f` auf reguläre Dateien. Für Links gibt es `-type l`."
+
+- type: multiple
+  question: Welche Aussagen zu `grep -rn 'main'` stimmen? (Mehrfachantwort)
+  options:
+    - Es durchsucht alle Dateien unter dem angegebenen Startpunkt rekursiv
+    - Es findet auch „main" als Teil von „domain"
+    - Mit `-w` fiele der Treffer in „domain" weg
+    - Es ändert die gefundenen Dateien
+  correct: [0, 1, 2]
+  explanation: "Das `-r` macht die Suche rekursiv, `-n` zeigt Zeilennummern. Ohne `-w` matcht grep Teilzeichenfolgen in Wörtern — `domain` enthält `main`. Grep selbst verändert nie Dateien, erst Umleitungen oder Editoren tun das."
+
+- type: single
+  question: Ein gesuchter Begriff taucht mit unterschiedlicher Schreibweise auf („main", „Main"). Welcher Zusatz findet beide?
+  options:
+    - "-i (case-insensitive)"
+    - "-v (invertieren)"
+    - "-l (nur Dateinamen)"
+    - "-c (zählen)"
+  correct: [0]
+  explanation: "`-i` ignoriert Groß-/Kleinschreibung. `-v` zeigt Zeilen *ohne* Treffer, `-l` nur Dateinamen, `-c` zählt Treffer pro Datei — nützlich, aber sie finden die Varianten nicht."
+
+- type: gap
+  question: Wie heißt die Option, mit der `find` Groß- und Kleinschreibung im Namen ignoriert? (nur die Option)
+  accept: ["-iname"]
+  explanation: "`-iname` verhält sich wie `-name`, vergleicht aber ohne Rücksicht auf Groß-/Kleinschreibung — etwa für `*HELPER*` gegen `helper.c`."
+
+- type: single
+  question: "`locate projekt` findet eine gestern erstellte Datei nicht, `find` schon. Warum?"
+  options:
+    - Die locate-Datenbank wurde seit gestern nicht neu aufgebaut
+    - locate kann nur nach Verzeichnissen suchen
+    - find ist immer schneller als locate
+    - Die Datei ist für locate gesperrt
+  correct: [0]
+  explanation: "`locate` fragt eine vorberechnete Datenbank ab, die ein Dienst regelmäßig erneuert. Neue Dateien fehlen darin, gelöschte stehen noch drin. `find` durchsucht das Dateisystem live und sieht deshalb den aktuellen Stand."
