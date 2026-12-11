@@ -205,6 +205,12 @@
     const screen = $('le-term-screen');
     if (screen) {
       terminal.open(screen);
+      // Password managers and autofill extensions treat xterm's hidden textarea as a form field and
+      // inject their own elements next to it, which can shift the terminal. Ask them to leave it alone.
+      terminal.textarea?.setAttribute('autocomplete', 'off');
+      for (const flag of ['data-lpignore', 'data-1p-ignore', 'data-bwignore', 'data-form-type']) {
+        terminal.textarea?.setAttribute(flag, flag === 'data-form-type' ? 'other' : 'true');
+      }
       new ResizeObserver(() => fit?.fit()).observe(screen);
     }
     fit.fit();
