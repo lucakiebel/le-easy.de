@@ -16,6 +16,12 @@ export default defineConfig({
   integrations: [
     starlight({
       title: TITLE,
+      logo: {
+        light: './src/assets/logo-light.svg',
+        dark: './src/assets/logo-dark.svg',
+        alt: '',
+      },
+      favicon: '/images/icon-filled.svg',
       defaultLocale: 'root',
       locales: { root: { label: 'Deutsch', lang: 'de' } },
       description:

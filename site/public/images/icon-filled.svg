@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="180" height="180" viewBox="0 0 180 180"
+     role="img" aria-labelledby="title">
+  <title id="title">Linux Easy – App-Icon</title>
+
+  <rect width="180" height="180" rx="42" fill="#0c7a4d"/>
+
+  <g transform="scale(2.8125)">
+    <rect x="4" y="4" width="56" height="56" rx="14"
+          fill="none" stroke="#ffffff" stroke-width="5"/>
+    <path d="M18 21 L30 32 L18 43"
+          fill="none" stroke="#ffffff" stroke-width="6"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="35" y="42" width="14" height="6" rx="1" fill="#ffffff"/>
+  </g>
+</svg>

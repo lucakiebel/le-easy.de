@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="320" height="80" viewBox="0 0 320 80"
+     role="img" aria-labelledby="title">
+  <title id="title">Linux Easy</title>
+  <style>
+    .frame  { fill: none; stroke: #0c7a4d; }
+    .prompt { fill: none; stroke: #11161a; }
+    .cursor { fill: #0c7a4d; }
+    .wordmark {
+      fill: none;
+      stroke: #11161a;
+      stroke-width: 3.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .frame  { stroke: #1f9d63; }
+      .prompt { stroke: #ffffff; }
+      .cursor { fill: #1f9d63; }
+      .wordmark { stroke: #ffffff; }
+    }
+  </style>
+
+  <g transform="translate(8 8)">
+    <rect class="frame" x="4" y="4" width="56" height="56" rx="14"
+          stroke-width="5"/>
+    <path class="prompt" d="M18 21 L30 32 L18 43"
+          stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect class="cursor" x="35" y="42" width="14" height="6" rx="1"/>
+  </g>
+
+  <g class="wordmark">
+    <!-- Linux -->
+    <path d="M94 28 V49 H107"/>
+    <path d="M120 36 V49 M120 30 V30"/>
+    <path d="M135 49 V36 M135 42
+             C135 38 137 35 141.5 35
+             C145.5 35 148 38 148 42 V49"/>
+    <path d="M157 36 V42.5
+             C157 47 159.7 50 163.5 50
+             C167.2 50 170 47.5 170 43 V36"/>
+    <path d="M179 36 L192 49 M192 36 L179 49"/>
+
+    <!-- Easy -->
+    <path d="M226 28 V49 M226 28 H239 M226 38 H236 M226 49 H239"/>
+    <path d="M259 41
+            C259 37 256.5 34.5 253 34.5
+            C249.2 34.5 247 37.5 247 42.5
+            C247 47.5 249.5 50 253.2 50
+            C256.7 50 259 47.5 259 43 V35"/>
+    <path d="M281 36
+            C278 34 271 34 269.5 38
+            C267 44 281 42 281 47
+            C281 52 272 52 269 49"/>
+    <path d="M291 36 L297 49 L303 36 M297 49 L295 53
+            C294 56 293 57 291 57"/>
+  </g>
+</svg>

@@ -32,12 +32,6 @@
   font-family: var(--sl-font-mono);
   font-weight: 700;
 }
-.site-title::before {
-  content: '$';
-  color: var(--sl-color-accent);
-  margin-inline-end: 0.4ch;
-}
-
 /* Prompt motif in front of the page heading */
 .sl-markdown-content :is(h1) { font-family: var(--sl-font-mono); }
 #_top::before {
