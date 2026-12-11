@@ -1,0 +1,59 @@
+- type: gap
+  question: In welchem Verzeichnis liegen die Konfigurationsdateien des ganzen Systems (Hostname, Benutzer, Dienste)? (Nur der Pfad)
+  accept: ["/etc", "etc"]
+  explanation: "`/etc` ist die Konfigurationszentrale des Systems — fast ausschließlich lesbare Textdateien. Programme und ihre Bibliotheken liegen dagegen unter `/usr`, Logs unter `/var/log`."
+
+- type: single
+  question: Was ist das Besondere am Dateisystem /proc?
+  options:
+    - Es wird vom Kernel zur Laufzeit erzeugt — die „Dateien" sind Ansichten des laufenden Systems, keine Plattendateien
+    - Es ist das Verzeichnis mit den Benutzerkonten
+    - Es enthält alle Programme des Systems
+    - Es wird bei jedem Start automatisch geleert wie /tmp
+  correct: [0]
+  explanation: "procfs ist ein virtuelles Dateisystem: Jeder Prozess hat dort einen Ordner, Systemwerte wie `loadavg` entstehen beim Lesen frisch im Kernel. Löschen kannst du darin nichts — es gibt keine gespeicherten Dateien."
+
+- type: single
+  question: Ein Programm soll seine Ausgabe ins Nichts schicken (wegwerfen). Welche Gerätedatei nutzt es?
+  options:
+    - "/dev/null"
+    - "/dev/zero"
+    - "/dev/tty"
+    - "/proc/cmdline"
+  correct: [0]
+  explanation: "`/dev/null` schluckt alles Hineingeschriebene. `/dev/zero` liefert umgekehrt endlose Nullbytes, `/dev/tty` ist das eigene Terminal — und `/proc/cmdline` ist eine reine Lese-Ansicht des Kernels."
+
+- type: multiple
+  question: Welche Aussagen zu den Sonderverzeichnissen stimmen? (Mehrfachantwort)
+  options:
+    - "/var enthält Logs, Caches und Zustandsdaten von Diensten"
+    - "/tmp ist ein Arbeitsbereich, dessen Dateien das System regelmäßig aufräumt"
+    - "/boot enthält die Kerndateien zum Starten des Systems"
+    - "/usr ist der Platz für die Home-Verzeichnisse aller Benutzer"
+  correct: [0, 1, 2]
+  explanation: "Logs und veränderliche Zustände in /var, Flüchtiges (mit Sticky-Bit) in /tmp, Kernel und Bootloader in /boot — alles richtig. Die Home-Verzeichnisse der Benutzer liegen unter /home, nicht unter /usr; /usr gehört den Programmen und Bibliotheken des Systems."
+
+- type: gap
+  question: Wie heißt das Verzeichnis, in dem man die persönliche Konfiguration der Shell (z. B. .bashrc) findet — als Pfad relativ zum Home?
+  accept: ["~", "$HOME", "/home/<benutzer>"]
+  explanation: "Persönliche Shell-Konfiguration liegt als Punktdatei im eigenen Home, z. B. `~/.bashrc`. Systemweite Einstellungen stehen dagegen in ` /etc/profile` und `/etc/bash.bashrc` — Geltungsbereich entscheidet über den Ort."
+
+- type: single
+  question: Warum darf `rm /proc/version` nicht funktionieren?
+  options:
+    - Weil /proc virtuell ist — die Datei wird beim Lesen vom Kernel erzeugt und existiert nicht auf der Platte
+    - Weil nur root in /proc-Dateien schreiben darf
+    - Weil /proc schreibgeschützt gemountet ist (Dateiattribute)
+    - Weil version eine versteckte Datei ist
+  correct: [0]
+  explanation: "procfs erzeugt Inhalte beim Lesen on-the-fly aus Kernel-Datenstrukturen. Es gibt nichts zu löschen — und das ist gut so, denn der Kernel schützt seine Steuerungsdateien vor versehentlichem Eingriff normaler Benutzer."
+
+- type: single
+  question: Auf dem Server ist die Platte voll. Du vermutest wachsende Logs. Wo fängst du die Suche an — und womit machst du die größten Brocken sichtbar?
+  options:
+    - "Unter /var/log nachsehen und mit `du -sh /var/* | sort -h` die größten Ordner finden"
+    - "In /usr nach nutzlosen Programmen suchen"
+    - "/proc löschen, um Platz zu machen"
+    - "In /dev nach großen Dateien suchen"
+  correct: [0]
+  explanation: "`du -sh` fasst die Größe pro Ordner zusammen, sortiert sie von klein nach groß sichtbar. Logs in /var/log sind der Klassiker für schleichendes Wachstum — dort steht meist auch die Ursache (der Dienst, der unaufhörlich meldet)."

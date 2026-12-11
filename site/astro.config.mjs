@@ -66,6 +66,7 @@ export default defineConfig({
             { label: 'Prozesse, Speicher und Logs', slug: 'lernen/prozesse' },
             { label: 'Benutzer und Gruppen', slug: 'lernen/benutzer' },
             { label: 'Rechteverwaltung', slug: 'lernen/rechteverwaltung' },
+            { label: 'Besondere Verzeichnisse', slug: 'lernen/besondere-verzeichnisse' },
             { label: 'Netzwerk-Schnittstellen', slug: 'lernen/netzwerk' },
           ],
         },
