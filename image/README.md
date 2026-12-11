@@ -27,3 +27,14 @@ Wichtige Variablen: `ALPINE` (Version, Standard 3.25), `WORK` (Arbeitsordner), `
 | `test-boot.mjs` | Boot-Test mit v86 in Node |
 
 Benutzer: `lerner` (Anmeldung automatisch, `sudo` ohne Passwort). Root hat kein Passwort.
+
+## Netzwerk
+
+Das Image hat eine emulierte NE2000-Karte (`eth0`). Die Module `8390`, `ne2k-pci` und `af_packet` werden beim Start geladen
+(`overlay/etc/le-sysinit.sh`), `depmod` erzeugt vorher den Modulindex. Die Adresse kommt per DHCP vom virtuellen Router von v86
+(`relayUrl: "fetch"` in `config.json`):
+
+- Adresse `192.168.86.100/24`, Gateway und DNS `192.168.86.1`
+- `ping` zum Gateway funktioniert
+- Namen werden zu Platzhalteradressen aus `192.168.87.x` aufgelöst, HTTP(S) läuft über `fetch` des Browsers (nur mit CORS)
+- Es gibt keinen Zugang zu anderen Rechnern im Netz und kein Ping ins Internet

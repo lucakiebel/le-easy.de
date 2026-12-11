@@ -20,6 +20,7 @@ const emulator = new V86({
   initrd: { url: resolve(dir, config.initrd) },
   cmdline: config.cmdline,
   autostart: true,
+  net_device: config.network && { type: config.network.type, relay_url: config.network.relayUrl },
   disable_keyboard: true,
   disable_mouse: true,
 });
@@ -68,7 +69,18 @@ const checks = [
   ['df -m / | tail -1', /\s([5-9]\d|\d{3,})\s+\d+%/],
   ['dd if=/dev/zero of=$HOME/big bs=1M count=40 2>&1 | tail -1; test -s $HOME/big && echo WROTE; rm -f $HOME/big', /WROTE/],
   ['echo hallo > $HOME/t.txt && cat $HOME/t.txt', /^hallo/m],
+  // network: card, lease, route, DNS and the virtual gateway
+  ['lsmod | grep -c "^ne2k_pci"', /^1/m],
+  ['ip -br -4 addr show eth0', /eth0\s+(UP|UNKNOWN)\s+192\.168\.86\.\d+\/24/],
+  ['ip route | grep default', /default via 192\.168\.86\.1/],
+  ['cat /etc/resolv.conf', /nameserver 192\.168\.86\.1/],
+  ['ping -c 2 192.168.86.1 | tail -2', /2 (packets )?received/],
 ];
+// the address comes from DHCP shortly after boot
+mark = output.length;
+emulator.serial0_send('for i in $(seq 1 60); do ip -4 addr show eth0 | grep -q inet && break; sleep 1; done; echo NETDONE\n');
+await waitFor(/NETDONE/, 90_000, 'DHCP lease');
+await waitFor(ready, 5_000, 'prompt');
 let failed = 0;
 for (const [command, expected] of checks) {
   mark = output.length;

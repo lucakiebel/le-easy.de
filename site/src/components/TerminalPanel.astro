@@ -52,6 +52,8 @@
     initrd?: string;
     hda?: string;
     cdrom?: string;
+    /** Network card. `relayUrl: "fetch"` is v86's built-in virtual router (DHCP, DNS, ping, HTTP via fetch). */
+    network?: { type: 'ne2k' | 'virtio'; relayUrl?: string };
     cmdline?: string;
     /** Regex (as string) that matches the end of the boot output once a shell prompt is ready. */
     readyPattern?: string;
@@ -287,6 +289,7 @@
       if (config.initrd) options.initrd = { url: BASE + config.initrd };
       if (config.hda) options.hda = { url: BASE + config.hda };
       if (config.cdrom) options.cdrom = { url: BASE + config.cdrom };
+      if (config.network) options.net_device = { type: config.network.type, relay_url: config.network.relayUrl };
       if (snapshot) options.initial_state = { buffer: snapshot };
 
       let pending: number[] = [];
