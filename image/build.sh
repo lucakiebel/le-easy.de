@@ -107,9 +107,11 @@ for tool in usr/bin/sudo usr/bin/passwd usr/bin/su usr/bin/chsh usr/bin/chfn usr
   [ -e "$ROOT/$tool" ] && chmod 4755 "$ROOT/$tool"
 done
 
-log "Adding the network card driver (NE2000, emulated by v86) and packet sockets"
+log "Adding kernel modules: network card (NE2000, emulated by v86), packet sockets, dummy interfaces"
 KVER="$(ls "$WORK/kernel/extract/lib/modules")"
-for module in kernel/drivers/net/ethernet/8390/8390 kernel/drivers/net/ethernet/8390/ne2k-pci kernel/net/packet/af_packet; do
+# dummy: the network unit practises "ip addr add" on a dummy interface instead of the real card
+for module in kernel/drivers/net/ethernet/8390/8390 kernel/drivers/net/ethernet/8390/ne2k-pci kernel/net/packet/af_packet \
+  kernel/drivers/net/dummy; do
   mkdir -p "$ROOT/lib/modules/$KVER/$(dirname "$module")"
   cp "$WORK/kernel/extract/lib/modules/$KVER/$module.ko.gz" "$ROOT/lib/modules/$KVER/$module.ko.gz"
 done
@@ -123,7 +125,8 @@ rm -rf "$ROOT/lib/apk/db/scripts.tar" 2>/dev/null || true
 log "Packing the initramfs"
 python3 make_initramfs.py "$ROOT" "$OUT/rootfs.cpio.gz"
 
-version="$(date -u +%Y-%m-%d)-alpine-$ALPINE"
+# The terminal panel drops stored snapshots when the version changes, so it includes a hash of the image.
+version="$(date -u +%Y-%m-%d)-alpine-$ALPINE-$(cat "$OUT/bzimage.bin" "$OUT/rootfs.cpio.gz" | sha256sum | cut -c1-8)"
 cat > "$OUT/config.json" <<EOF
 {
   "version": "$version",

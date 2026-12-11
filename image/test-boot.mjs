@@ -75,6 +75,17 @@ const checks = [
   ['ip route | grep default', /default via 192\.168\.86\.1/],
   ['cat /etc/resolv.conf', /nameserver 192\.168\.86\.1/],
   ['ping -c 2 192.168.86.1 | tail -2', /2 (packets )?received/],
+  // commands the pilot units rely on (content/lernen/*.mdx)
+  ['grep PRETTY_NAME /etc/os-release', /Alpine Linux/],
+  ['cd /tmp && mkdir -p Schule/Fach{1,2,3}/{Dokumente,Hausaufgaben} && ls Schule | tr "\\n" " "; rm -rf /tmp/Schule; cd', /Fach1 Fach2 Fach3/],
+  ['sudo ip link add dummy0 type dummy && echo ADDED', /ADDED/],
+  ['sudo ip addr add 192.168.10.21/24 dev dummy0 && sudo ip link set dummy0 up && ip route get 192.168.10.21', /^local 192\.168\.10\.21/m],
+  ['sudo ip link del dummy0 && ip route get 192.168.10.21', /via 192\.168\.86\.1/],
+  [
+    'printf "iface dummy1 inet static\\n  link-type dummy\\n  address 192.168.10.21\\n  netmask 255.255.255.0\\n" | sudo tee /etc/network/interfaces >/dev/null && sudo ifup dummy1 && ip -br addr show dummy1',
+    /dummy1\s+\S+\s+192\.168\.10\.21\/24/,
+  ],
+  ['sudo ifdown dummy1 && sudo rm /etc/network/interfaces && ip route | grep -c default', /^1/m],
 ];
 // the address comes from DHCP shortly after boot
 mark = output.length;

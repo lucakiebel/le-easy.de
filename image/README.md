@@ -35,6 +35,12 @@ Das Image hat eine emulierte NE2000-Karte (`eth0`). Die Module `8390`, `ne2k-pci
 (`relayUrl: "fetch"` in `config.json`):
 
 - Adresse `192.168.86.100/24`, Gateway und DNS `192.168.86.1`
-- `ping` zum Gateway funktioniert
-- Namen werden zu Platzhalteradressen aus `192.168.87.x` aufgelöst, HTTP(S) läuft über `fetch` des Browsers (nur mit CORS)
-- Es gibt keinen Zugang zu anderen Rechnern im Netz und kein Ping ins Internet
+- Der Router beantwortet `ping` an **jede** Adresse, auch an solche, die es nicht gibt (`10.99.99.99`, `8.8.8.8`)
+- Namen werden zu Platzhalteradressen aus `192.168.87.x` aufgelöst
+- HTTP (Port 80) läuft über `fetch` des Browsers und klappt nur bei Servern, die CORS erlauben. HTTPS geht nicht
+  (`Connection refused`), deshalb kann `apk` keine Pakete laden
+- Es gibt keine anderen Rechner im Netz
+
+Für die Netzwerk-Einheit ist außerdem das Modul `dummy` dabei. `overlay/etc/modprobe.d/dummy.conf` setzt
+`numdummies=0`, damit `sudo ip link add dummy0 type dummy` nicht an einer schon angelegten `dummy0` scheitert.
+`ifupdown-ng` kann mit `link-type dummy` eine Übungs-Schnittstelle aus `/etc/network/interfaces` starten.
