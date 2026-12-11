@@ -37,7 +37,7 @@ Wenn du magst, schau zuerst nach, was für ein System du vor dir hast. Das Termi
 
 <EnvTabs>
   <Fragment slot="browser">
-    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**.
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. Im Browser läuft *Alpine Linux*, eine sehr kleine Distribution, die oft in Containern und auf kleinen Servern eingesetzt wird. Sie hat eine eigene Paketverwaltung namens `apk`. Pakete installieren kannst du im Browser-Linux nicht, denn es hat keinen Zugang zum Internet. Alles, was du für die Einheiten brauchst, ist schon da.
   </Fragment>
   <Fragment slot="pi">
     Dein Raspberry Pi läuft meist mit Raspberry Pi OS, einer Distribution auf Basis von Debian. Das Terminal öffnest du über das Symbol in der oberen Leiste.
@@ -69,7 +69,7 @@ Linux ist streng genommen nur der **Kernel**. Eine Distribution packt um den Ker
 - einen Installer und eine Standardauswahl an Anwendungen, oft mit grafischer **Desktop-Umgebung**
 - Updates und Sicherheitskorrekturen für eine bestimmte Zeit
 
-Verschiedene Distributionen nutzen denselben Kernel, treffen aber unterschiedliche Entscheidungen bei den übrigen Teilen. Die Ausgabe von `/etc/os-release` nennt dir Namen und Version deiner Distribution, `uname -r` die Kernel-Version. Beide Zahlen sind voneinander unabhängig.
+Verschiedene Distributionen nutzen denselben Kernel, treffen aber unterschiedliche Entscheidungen bei den übrigen Teilen. Die Ausgabe von `/etc/os-release` nennt dir Namen und Version deiner Distribution, `uname -r` die Kernel-Version. Beide Zahlen sind voneinander unabhängig. Im Browser-Linux steht dort zum Beispiel `Alpine Linux v3.25` und ein Kernel, dessen Version auf `-virt` endet. Das ist eine Variante des Kernels für virtuelle Maschinen.
 
 </Solution>
 
@@ -96,8 +96,9 @@ Viele Distributionen gehören zu einer von wenigen großen Familien. Zwei Beispi
 | Fedora | Red Hat | `.rpm` | `dnf`, `rpm` | GNOME |
 | openSUSE | eigenständig (SUSE) | `.rpm` | `zypper`, `rpm` | KDE Plasma oder GNOME (wählbar) |
 | Arch Linux | eigenständig | `.pkg.tar.zst` | `pacman` | keiner vorgegeben, du wählst selbst |
+| zum Vergleich: Alpine Linux (Browser-Linux) | eigenständig | `.apk` | `apk` | keiner, gedacht für Server und Container |
 
-Die Tabelle ist eine Momentaufnahme. Standards ändern sich, prüfe sie auf den Seiten der Distributionen. Die Familie bestimmt, welche Befehle du zum Installieren brauchst: `apt install` auf Debian und Ubuntu, `dnf install` auf Fedora, `zypper install` auf openSUSE, `pacman -S` auf Arch.
+Die Tabelle ist eine Momentaufnahme. Standards ändern sich, prüfe sie auf den Seiten der Distributionen. Die Familie bestimmt, welche Befehle du zum Installieren brauchst: `apt install` auf Debian und Ubuntu, `dnf install` auf Fedora, `zypper install` auf openSUSE, `pacman -S` auf Arch, `apk add` auf Alpine.
 
 </Solution>
 

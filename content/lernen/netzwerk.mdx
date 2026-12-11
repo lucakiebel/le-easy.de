@@ -21,7 +21,7 @@ import Task from '@components/Task.astro';
 Damit ein Linux-System mit anderen Rechnern sprechen kann, braucht jede Netzwerk-Schnittstelle (*Interface*), zum Beispiel Ethernet oder WLAN, eine passende Konfiguration. In dieser Einheit schaust du dir an, wie dein System vernetzt ist, planst die Adressen für ein kleines Firmennetz und hältst die Konfiguration fest.
 
 :::note[Am besten auf dem Raspberry Pi]
-Netzwerk lässt sich nur eingeschränkt im Browser-Linux üben, denn das hat keine richtige Netzwerkkarte. Du kannst die Planung und die Konfigurationsdateien überall machen. Die Befehle am echten System probierst du am besten auf dem Raspberry Pi oder einem eigenen Linux aus.
+Netzwerk lässt sich nur eingeschränkt im Browser-Linux üben. Es hat zwar eine Netzwerkkarte, die hängt aber an einem nachgebildeten Router im Browser und nicht an einem echten Netz. Du kannst die Planung und die Konfigurationsdateien überall machen. Die Befehle am echten System probierst du am besten auf dem Raspberry Pi oder einem eigenen Linux aus.
 :::
 
 <Classroom
@@ -43,7 +43,14 @@ Du arbeitest bei einem Beratungsbetrieb für Netzwerke. Für die Kundschaft „M
 
 <EnvTabs>
   <Fragment slot="browser">
-    Öffne das Terminal unten rechts und starte das Linux. Einige Befehle in dieser Einheit zeigen im Browser-Linux nur eine virtuelle Schnittstelle oder gar nichts an. Das ist kein Fehler. Notiere dir, was du siehst, und probiere es später auf einem Pi aus.
+    Öffne das Terminal unten rechts und starte das Linux. Das Browser-Linux hängt an einem nachgebildeten Router. Von ihm bekommt es per DHCP eine Adresse, meist `192.168.86.100`. Gateway und DNS-Server sind beide `192.168.86.1`. Weitere Rechner gibt es in diesem Netz nicht, und ins Internet kommst du nicht.
+
+    Zwei Dinge verhalten sich anders als in einem echten Netz:
+
+    - Der Router antwortet auf `ping` an **jede** Adresse, auch an solche, die es gar nicht gibt. Ein erfolgreicher `ping` beweist hier also nichts.
+    - Der DNS-Server gibt für jeden Namen eine erfundene Adresse aus `192.168.87.x` zurück.
+
+    Ändere die Einstellungen von `eth0` nicht. Falls doch etwas schiefgeht, stellt **Zurücksetzen** in der Leiste des Terminals den Anfangszustand wieder her.
   </Fragment>
   <Fragment slot="pi">
     Öffne das Terminal über das Symbol in der oberen Leiste. Dein Pi ist wahrscheinlich im Schulnetz oder im Heimnetz. Ändere deshalb **keine** Einstellungen der echten Schnittstelle, sonst kappst du dir die Verbindung. Für das Ausprobieren benutzt du in Aufgabe 3 eine eigene virtuelle Schnittstelle.
@@ -96,6 +103,8 @@ ping -c 3 192.168.x.1      # Gateway aus der Zeile oben einsetzen
 
 Die Schnittstelle `lo` ist die Loopback-Schnittstelle (`127.0.0.1`), mit der ein Rechner mit sich selbst spricht. Der Name der Ethernet-Schnittstelle unterscheidet sich je nach System, etwa `eth0` oder `enp0s3`. Steht in `resolv.conf` die Adresse `127.0.0.53`, läuft ein lokaler Zwischenspeicher, der die Anfragen an den eigentlichen DNS-Server weiterreicht.
 
+Im Browser-Linux heißt die Schnittstelle `eth0` und hat die Adresse `192.168.86.100/24`. Gateway und DNS-Server sind `192.168.86.1`.
+
 </Solution>
 
 </Task>
@@ -139,7 +148,7 @@ Probiere die Konfiguration an einer virtuellen Schnittstelle aus, damit deine ec
 3. Teste mit `ping`, ob die Adresse antwortet.
 4. Schalte die Schnittstelle wieder aus und entferne sie.
 
-Fehlt das Modul `dummy` (`Operation not supported`), kannst du diese Aufgabe auslassen. Das kann im Browser-Linux vorkommen.
+Meldet `ip` bei Schritt 1 `File exists`, gibt es `dummy0` schon. Manche Systeme legen sie an, sobald das Modul `dummy` geladen wird. Mach dann einfach mit Schritt 2 weiter. Meldet `ip` dagegen `Unknown device type` oder `Operation not supported`, fehlt deinem System das Kernel-Modul `dummy`. Dann kannst du diese Aufgabe auslassen.
 
 <Hint level={1}>
 `ip addr add ADRESSE/PRÄFIX dev SCHNITTSTELLE` vergibt eine Adresse. `ip link set SCHNITTSTELLE up` schaltet sie ein.
@@ -158,7 +167,7 @@ sudo ip link set dummy0 down
 sudo ip link del dummy0
 ```
 
-Der Rechner antwortet sich selbst, denn die Adresse liegt auf einer seiner Schnittstellen. Mit `ip` gesetzte Einstellungen gelten nur **bis zum nächsten Neustart** (oder bis du sie entfernst). Für eine dauerhafte Konfiguration braucht es eine Konfigurationsdatei oder ein Werkzeug der Distribution, siehe Aufgabe 4.
+Der Rechner antwortet sich selbst, denn die Adresse liegt auf einer seiner Schnittstellen. Ob das wirklich so ist, zeigt `ip route get 192.168.10.21`: Steht am Anfang `local`, gehört die Adresse deinem Rechner. Das ist vor allem im Browser-Linux wichtig, denn dort antwortet der Router auch dann, wenn `dummy0` fehlt. Ohne `dummy0` zeigt `ip route get` stattdessen `via 192.168.86.1`, die Anfrage geht also an den Router. Mit `ip` gesetzte Einstellungen gelten nur **bis zum nächsten Neustart** (oder bis du sie entfernst). Für eine dauerhafte Konfiguration braucht es eine Konfigurationsdatei oder ein Werkzeug der Distribution, siehe Aufgabe 4.
 
 </Solution>
 
@@ -172,7 +181,27 @@ Wie diese Konfiguration aussieht, hängt von deinem System ab:
 
 <EnvTabs>
   <Fragment slot="browser">
-    Im Browser-Linux richtest du nichts dauerhaft ein. Lege die Dateien trotzdem an, sie sind die Dokumentation für deine Kundschaft. Nimm dafür das Format der Registerkarte „Eigenes Linux“ (Debian-Stil).
+    Lege die Dateien in `~/netzwerk/` im Format der Registerkarte „Eigenes Linux“ an (Debian-Stil). Sie sind die Dokumentation für deine Kundschaft.
+
+    Ausprobieren kannst du das Format auch. Alpine, das System im Browser-Linux, liest `/etc/network/interfaces` im selben Format wie Debian. Das Programm dazu heißt *ifupdown-ng*. Damit `eth0` unberührt bleibt, übst du an einer Dummy-Schnittstelle. Die Zeile `link-type dummy` sorgt dafür, dass `ifup` sie selbst anlegt. Öffne die Datei mit `sudo nano /etc/network/interfaces` und trage ein:
+
+    ```text
+    # Client 1 zum Üben: ohne "auto", startet also nicht von selbst
+    iface dummy1 inet static
+        link-type dummy
+        address 192.168.10.21
+        netmask 255.255.255.0
+    ```
+
+    Dann startest und stoppst du die Schnittstelle von Hand:
+
+    ```bash
+    sudo ifup dummy1
+    ip addr show dummy1
+    sudo ifdown dummy1
+    ```
+
+    Lass beim Üben die Zeile `gateway` weg. Mit ihr legt `ifup` eine zweite Standardroute über `dummy1` an, und die hat Vorrang vor der über `eth0`. Solange `dummy1` läuft, kämen deine Pakete dann nicht mehr beim Router an. In die Dateien für deine Kundschaft gehören `gateway` und `dns-nameservers` aber hinein. Nach **Zurücksetzen** ist `/etc/network/interfaces` wieder leer, denn das Browser-Linux beginnt dann frisch.
   </Fragment>
   <Fragment slot="pi">
     Aktuelle Versionen von Raspberry Pi OS nutzen den *NetworkManager*. Du konfigurierst ihn mit `nmcli`. Die Verbindung heißt oft `Wired connection 1`. `nmcli con show` zeigt dir den Namen.
