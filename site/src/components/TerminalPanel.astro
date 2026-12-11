@@ -208,6 +208,7 @@
       new ResizeObserver(() => fit?.fit()).observe(screen);
     }
     fit.fit();
+    if (screen) attachWheelScrolling(terminal, screen);
     terminal.onData((data) => {
       emulator?.serial0_send(data);
       scheduleSave();
@@ -215,6 +216,36 @@
   }
 
   const readyRegex = () => new RegExp(config?.readyPattern ?? '[#$] $');
+
+  const PIXELS_PER_LINE = 20;
+
+  /**
+   * xterm scrolls at least ~3 lines per wheel event, however small the delta is.
+   * A touchpad sends dozens of tiny events per swipe, so the view jumped to the start or end.
+   * xterm's scrollable element has its own wheel listener, which a custom wheel handler cannot
+   * stop. So the event is taken in the capture phase before it gets there and scrolled in
+   * proportion to the delta. Programs like vim and nano (alternate screen) keep xterm's handling.
+   */
+  function attachWheelScrolling(term: import('@xterm/xterm').Terminal, container: HTMLElement) {
+    let remainder = 0;
+    container.addEventListener(
+      'wheel',
+      (event) => {
+        if (term.buffer.active.type === 'alternate') return;
+        const pixels =
+          event.deltaMode === 1 ? event.deltaY * PIXELS_PER_LINE : event.deltaMode === 2 ? event.deltaY * term.rows * PIXELS_PER_LINE : event.deltaY;
+        remainder += pixels / PIXELS_PER_LINE;
+        const lines = Math.trunc(remainder);
+        if (lines !== 0) {
+          term.scrollLines(lines);
+          remainder -= lines;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+      },
+      { capture: true, passive: false },
+    );
+  }
 
   function watchOutput(chunk: string) {
     tail = (tail + chunk).slice(-200);
@@ -410,7 +441,15 @@
   });
 
   // The body element is replaced on navigation, so its state is re-applied.
-  document.addEventListener('astro:after-swap', applyPanelState);
+  // Moving the panel drops keyboard focus, so it is handed back if the terminal had it.
+  let terminalHadFocus = false;
+  document.addEventListener('astro:before-swap', () => {
+    terminalHadFocus = Boolean(document.activeElement?.closest('#le-term'));
+  });
+  document.addEventListener('astro:after-swap', () => {
+    applyPanelState();
+    if (terminalHadFocus) requestAnimationFrame(() => terminal?.focus());
+  });
   document.addEventListener('astro:page-load', () => {
     applyPanelState();
     refreshEnvNote();

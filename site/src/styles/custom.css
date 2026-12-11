@@ -266,13 +266,16 @@ body[data-term='open'] { padding-block-end: var(--le-term-h); }
 @media (min-width: 80rem) {
   .le-term {
     inset-inline: auto 0;
-    inset-block: var(--sl-nav-height) 0;
+    inset-block: 0;
     width: var(--le-term-w);
     height: auto;
     border-width: 0 0 0 1px;
   }
   body[data-term='open'] { padding-block-end: 0; padding-inline-end: var(--le-term-w); }
   body[data-term='open'] header.header { width: calc(100% - var(--le-term-w)); }
+  /* Starlight sizes its columns by window width, so the table of contents makes way for the terminal. */
+  body[data-term='open']:not([data-dock='bottom']) .right-sidebar-container { display: none; }
+  body[data-term='open']:not([data-dock='bottom']) .main-pane { width: 100%; }
 }
 /* user choice: dock at the bottom even on wide screens */
 @media (min-width: 80rem) {
@@ -318,4 +321,17 @@ body[data-term='open'] { padding-block-end: var(--le-term-h); }
 .le-term__hint { font-size: var(--sl-text-xs); color: #8fa399; }
 @media (max-width: 50rem) {
   .le-term__keyboard { display: block !important; }
+}
+
+/* ---------- Small fixes ---------- */
+
+/* the page title is monospace and large, so it must wrap gracefully in the narrower column */
+#_top {
+  font-size: clamp(1.6rem, 2.2vw + 0.8rem, 2.5rem);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.le-meta a {
+  color: var(--sl-color-text-accent);
 }
