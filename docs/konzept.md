@@ -121,8 +121,10 @@ Lücken: 5.4 (Special Directories and Files) hat keine WebQuest. Von 4.3 (Where 
 
 ## Offen
 
+Die laufende Aufgabenliste steht in [offene-punkte.md](offene-punkte.md).
+
 - Projektname, und davon abhängig die Domain und die Projekt-Mailadresse
 - Weg des Deployments ins Homelab: Push per SSH/rsync mit einem eingeschränkten Deploy-Key (braucht einen erreichbaren SSH-Zugang) oder Pull durch den Server (kein offener Port nötig)
 - LPI-Lernziele 1.6 gegen die Originalseite prüfen, bevor das Mapping festgeschrieben wird
-- Distribution für das v86-Image (Alpine, Buildroot oder 32-bit Debian), abgewogen nach Größe und Tempo
+- ~~Distribution für das v86-Image (Alpine, Buildroot oder 32-bit Debian), abgewogen nach Größe und Tempo~~ entschieden: Alpine Linux
 - Umfang des Fragenpools für die Probeprüfung

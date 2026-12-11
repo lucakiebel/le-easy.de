@@ -1,0 +1,47 @@
+# Offene Punkte
+
+Stand: 2026-12-11, Branch `relaunch`. Die Entscheidungen stehen in [konzept.md](konzept.md), diese Liste hält fest, was
+noch zu tun ist.
+
+## Etappe 1 abschließen
+
+- [ ] **Quiz, Fortschritt und „Mein Stand“ im Browser durchklicken:** Fragetypen, Auswertung, „Erledigt“-Markierung,
+      JSON-Export und -Import, Druckansicht, Zurücksetzen. Bisher nur gebaut und mit `astro check` geprüft.
+- [ ] **Snapshot komprimieren:** Der Zustand des Browser-Linux (384 MB RAM) wird unkomprimiert in IndexedDB gespeichert.
+      Wie groß die Speicherspitze beim Speichern ist, ist nicht gemessen. `CompressionStream('gzip')` prüfen.
+- [ ] **Lizenzdateien:** `LICENSE` mit GPL-3.0-or-later für den Code (`site/`, `image/`) und CC BY-NC-SA 4.0 für die
+      Inhalte (`content/`). Die Volltexte fehlen noch, weil der Download im Workspace nicht ging. Auf der Über-Seite einen
+      Hinweis auf die Schriftlizenz ergänzen (JetBrains Mono, SIL OFL 1.1, liegt in `site/public/third-party/`).
+- [ ] **Zwischenstand vorstellen**, wie im Konzept vorgesehen.
+
+## Technik
+
+- [ ] **GitHub Action `.github/workflows/image.yml`** ist noch nie gelaufen. Nach dem ersten Push prüfen.
+- [ ] **Browser-Tests ins Repo übernehmen:** Die Playwright-Tests für Terminal, Scrollen, Fokus, Startzustand und Umlaute
+      liefen bisher nur aus einem temporären Ordner. Sie gehören z. B. nach `site/tests/`. Der Boot-Test des Images
+      (`image/test-boot.mjs`) ist schon im Repo.
+- [ ] **Scrollgeschwindigkeit an echten Geräten prüfen:** `PIXELS_PER_LINE` (20) in
+      `site/src/components/TerminalPanel.astro` ist nur mit simulierten Touchpad-Werten abgestimmt.
+- [ ] **apple-touch-icon** als PNG fehlt (SVG wird dort nicht unterstützt).
+- [ ] Optional: Überschriften `h2` und `h3` in JetBrains Mono setzen, der Fließtext bleibt in der Systemschrift.
+
+Hinweis: Das Image des Browser-Linux liegt nicht im Git (`site/public/v86/` ist ignoriert). Auf einem neuen Rechner baut
+es `image/build.sh`, danach `npm run prepare:v86` in `site/`. Das Verhalten des virtuellen Netzes steht in
+[image/README.md](../image/README.md).
+
+## Inhalt
+
+- [ ] **LPI-Lernziele 1.6 prüfen:** Das Konzept nennt 18 Unterpunkte, die eigene Zählung ergibt 19. Vor dem
+      Festschreiben gegen die Originalseite des LPI abgleichen. Die Lernziele der Pilot-Einheiten sind vorläufig.
+
+## Aus dem Konzept
+
+- [ ] Projektname (Arbeitstitel „Linux Easy“), davon abhängig Domain und Projekt-Mailadresse
+- [ ] Weg des Deployments ins Homelab (Push per SSH/rsync oder Pull durch den Server)
+- [ ] Umfang des Fragenpools für die Probeprüfung
+- [ ] Tag `legacy-2020` auf `master` (`d5d3aef`) über das GitHub-Release anlegen. Lokal gibt es bisher nur das Tag
+      `legacy` auf demselben Commit.
+- [ ] Etappe 2: restliche Einheiten, neue Einheiten für 4.3 und 5.4, Probeprüfung, Lehrkräfte-Bereich, Offline-Paket, PDFs
+- [ ] Etappe 3: Domain, Deployment, Impressum und Datenschutz, Wechsel des Hauptzweigs
+
+Entschieden seit dem Konzept: Das Browser-Linux basiert auf **Alpine Linux** (x86), siehe [image/README.md](../image/README.md).
