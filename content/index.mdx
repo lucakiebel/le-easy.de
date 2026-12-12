@@ -1,9 +1,9 @@
 ---
 title: Linux lernen, Schritt für Schritt
-description: Realistische Aufgaben zu den Linux-Grundlagen, mit Hinweisen, Lösungen und Quiz. Zum Selbstlernen und für den Unterricht.
+description: Linux-Grundlagen mit praktischen Aufgaben, Hinweisen, Lösungen und Quizfragen. Für den Unterricht und zum Selbstlernen.
 template: splash
 hero:
-  tagline: Linux im Unterricht und zum Selbstlernen – realistische Szenarien statt Befehlsketten, mit Terminal direkt im Browser und ganz ohne Installation.
+  tagline: Lerne Linux an konkreten Aufgaben. Das Terminal läuft direkt im Browser, ganz ohne Installation.
   actions:
     - text: "Für Lehrkräfte: Einsatz im Unterricht"
       link: /lehrkraefte/
@@ -15,50 +15,52 @@ hero:
 
 import { Card, CardGrid, LinkCard } from '@components/starlight';
 
-## Warum Linux so lernen?
+## Linux an konkreten Aufgaben lernen
 
-Linux steckt überall — in Servern, Routern, Autos und Handys —, aber im Unterricht begegnen ihm Lernende oft nur als fremder Oberfläche mit unverständlichen Fehlermeldungen. „Linux Essentials Easy" entstand deshalb als **WebQuest-Sammlung**: keine Befehlsketten zum Auswendiglernen, sondern reale Aufgaben in Szenarien, die sich in bestehende Lehrpläne einordnen lassen und integrativ auf die Linux-Essentials-Prüfung des LPI vorbereiten. Partnerarbeit, Präsentation der Ergebnisse und Evaluation waren von Anfang an Teil des Konzepts.
+Wie packst du die Dateien aus einem Projektordner für jemanden zusammen? Wie findest du heraus, welcher Prozess den Rechner ausbremst? In „Linux Essentials Easy“ beginnst du mit einer Aufgabe und lernst die Befehle kennen, die du dafür brauchst.
 
-Diese Neufassung führt den Ansatz weiter und behebt die Schwächen der alten Fassung: Hinweise und Lösungen sind gestuft eingebaut, sodass jede Einheit auch **ohne Lehrkraft** funktioniert — zu Hause, im Krankheitsfall oder als Hausaufgabe. Und das Terminal läuft im Browser: keine Installation, keine Administratorrechte, keine Voraussetzungen an die Raumausstattung. Wer einen Raspberry Pi oder ein eigenes Linux hat, schaltet die Umgebung einfach um und arbeitet dort weiter.
+Das Material geht auf WebQuests für den Unterricht zurück. Partnerarbeit, kurze Präsentationen und die gemeinsame Auswertung gehören deshalb weiterhin dazu. Du kannst die Aufgaben aber auch allein bearbeiten: Wenn du festhängst, findest du zu jeder Aufgabe einen Hinweis und kannst anschließend bei Bedarf die Lösung ansehen.
 
 <CardGrid>
-  <Card title="Für den Unterricht gebaut" icon="pencil">
-    Jede Einheit ist eine Lernsituation mit Szenario, konkreten Aufgaben und einem „Im Unterricht"-Kasten, der Dauer, Sozialform, Präsentation und Evaluation nennt — Partnerarbeit und Vorstellung der Ergebnisse inklusive.
+  <Card title="Für den Unterricht" icon="pencil">
+    Im Kasten „Im Unterricht“ steht, wie viel Zeit Sie einplanen sollten, wie die Lernenden zusammenarbeiten und wie sie ihre Ergebnisse vorstellen und auswerten können.
   </Card>
-  <Card title="Ohne Setup einsatzbereit" icon="laptop">
-    Das Browser-Linux startet per Klick im Terminal-Panel. Keine Installation, keine Konten, kein Warten auf die IT. Auf dem Raspberry Pi oder eigenem Linux laufen dieselben Einheiten und Vorbereitungsskripte.
+  <Card title="Terminal direkt im Browser" icon="laptop">
+    Öffne das Terminal auf der Seite und leg los. Du brauchst weder ein Konto noch Administratorrechte. Wenn du mit einem Raspberry Pi oder einem eigenen Linux-Rechner arbeitest, kannst du die Hinweise für deine Umgebung einblenden.
   </Card>
-  <Card title="An Zielen und Prüfung orientiert" icon="approve-check">
-    Jede Einheit nennt die LPI-Lernziele, auf die sie ausgerichtet ist. Die Probeprüfung am Ende des Lernpfads zieht 40 zufällige Fragen aus allen Einheiten — wie in der echten Prüfung.
+  <Card title="Vorbereitung auf Linux Essentials" icon="approve-check">
+    Bei jeder Einheit steht, welche Lernziele der Linux-Essentials-Prüfung des LPI sie abdeckt. Am Ende kannst du mit einer Probeprüfung üben.
   </Card>
-  <Card title="Offen und frei verwendbar" icon="open-book">
-    Inhalte unter CC BY-NC-SA 4.0, Code unter GPL-3.0: anpassen, ergänzen und weitergeben ist ausdrücklich erwünscht. Kein Tracking, keine Anmeldung — Fortschritt bleibt lokal im Browser der Lernenden.
+  <Card title="Offenes Lernmaterial" icon="open-book">
+    Die Inhalte stehen unter CC BY-NC-SA 4.0, der Code unter GPL-3.0-or-later. Du kannst das Material unter den jeweiligen Lizenzbedingungen anpassen und weitergeben.
   </Card>
 </CardGrid>
 
 ## Die Einheiten
 
-Der Lernpfad führt der Reihe nach durch alle Themen — vom Überblick über Distributionen bis zur Verwaltung von Benutzern und Rechten. Jede Einheit zeigt am Kopf ihre Lernziele, Dauer und Umgebungen.
+Der Lernpfad beginnt mit Linux-Distributionen und freier Software. Danach arbeitest du mit der Shell, schreibst eigene Skripte und lernst, wie du Benutzerkonten, Dateirechte und Netzwerkschnittstellen verwaltest. Am Anfang jeder Einheit stehen die Lernziele, die ungefähre Dauer und die passenden Arbeitsumgebungen.
 
-<LinkCard title="Distributionen und Open Source" description="Was ist eine Distribution, was bedeutet freie Software?" href="/lernen/distributionen/" />
-<LinkCard title="Linux-Desktop und Privatsphäre" description="Favoriten, Browser-Startseite und -Lesezeichen, Verlauf, Passwörter, Anmeldung." href="/lernen/iuk-kenntnisse/" />
-<LinkCard title="Erste Kommandos" description="An der Shell orientieren, Hilfe finden, sudo und su sicher nutzen." href="/lernen/erste-kommandos/" />
-<LinkCard title="Dateien und Verzeichnisse" description="Im Dateisystem navigieren und Dateien verwalten." href="/lernen/dateien-verzeichnisse/" />
-<LinkCard title="Archivierung" description="Mit tar packen, mit gzip, bzip2 und xz komprimieren, wieder auspacken." href="/lernen/archivierung/" />
-<LinkCard title="Dateien finden" description="Mit find nach Namen und Kriterien suchen, mit grep in Inhalten." href="/lernen/finden/" />
-<LinkCard title="Reguläre Ausdrücke" description="Muster erkennen, in Logs zählen und filtern, Daten anonymisieren." href="/lernen/regulaere-ausdruecke/" />
-<LinkCard title="Skripting" description="Wiederkehrende Befehle als Skript: Variablen, Argumente, Schleifen, Exit-Codes." href="/lernen/skripting/" />
-<LinkCard title="Mit vim arbeiten" description="Modi verstehen, Dateien schreiben, suchen und ersetzen mit vim." href="/lernen/vi-editor/" />
-<LinkCard title="Hardware und Linux" description="Prozessor, RAM, Platten erfassen und einen leisen Linux-PC zusammenstellen." href="/lernen/hardware/" />
-<LinkCard title="Prozesse, Speicher und Logs" description="Laufende Prozesse finden, Störer beenden, /proc und Kernel-Logs lesen." href="/lernen/prozesse/" />
-<LinkCard title="Benutzer und Gruppen" description="Konten und Gruppen anlegen, Mitgliedschaften prüfen und ändern." href="/lernen/benutzer/" />
-<LinkCard title="Rechteverwaltung" description="Dateirechte lesen und setzen, Gruppenrechte, setgid und Sticky-Bit." href="/lernen/rechteverwaltung/" />
-<LinkCard title="Besondere Verzeichnisse und Dateien" description="Die Standardverzeichnisse von Linux kennen, /etc, /proc, /sys und /dev einordnen." href="/lernen/besondere-verzeichnisse/" />
-<LinkCard title="Netzwerk-Schnittstellen" description="Schnittstellen untersuchen und ein kleines Netz planen." href="/lernen/netzwerk/" />
-<LinkCard title="Probeprüfung" description="40 zufällige Fragen aus allen Einheiten in 60 Minuten — wie die echte Prüfung." href="/probepruefung/" />
+<LinkCard title="Distributionen und Open Source" description="Was ist eine Linux-Distribution, und was macht Software frei?" href="/lernen/distributionen/" />
+<LinkCard title="Linux-Desktop und Privatsphäre" description="Favoriten, Startseite und Lesezeichen einrichten und mit Verlauf, Passwörtern und Anmeldungen umgehen." href="/lernen/iuk-kenntnisse/" />
+<LinkCard title="Erste Kommandos" description="Sich in der Shell zurechtfinden, Hilfe zu Befehlen aufrufen und sudo und su sicher verwenden." href="/lernen/erste-kommandos/" />
+<LinkCard title="Dateien und Verzeichnisse" description="Im Dateisystem navigieren, Dateien kopieren und verschieben und Verzeichnisse anlegen." href="/lernen/dateien-verzeichnisse/" />
+<LinkCard title="Archivierung" description="Dateien mit tar bündeln, mit gzip, bzip2 oder xz komprimieren und wieder auspacken." href="/lernen/archivierung/" />
+<LinkCard title="Dateien finden" description="Mit find nach Dateien suchen und mit grep passende Zeilen in Dateien finden." href="/lernen/finden/" />
+<LinkCard title="Reguläre Ausdrücke" description="Logeinträge filtern und zählen und sensible Angaben in Texten anonymisieren." href="/lernen/regulaere-ausdruecke/" />
+<LinkCard title="Skripting" description="Wiederkehrende Aufgaben mit Variablen, Argumenten und Schleifen automatisieren und Exit-Codes auswerten." href="/lernen/skripting/" />
+<LinkCard title="Mit vim arbeiten" description="Zwischen den Modi wechseln, Dateien bearbeiten und Text suchen und ersetzen." href="/lernen/vi-editor/" />
+<LinkCard title="Hardware und Linux" description="Prozessor, Arbeitsspeicher und Laufwerke erfassen und einen leisen Linux-PC zusammenstellen." href="/lernen/hardware/" />
+<LinkCard title="Prozesse, Speicher und Logs" description="Laufende Prozesse untersuchen, bei Bedarf beenden und Informationen aus /proc und den Kernel-Logs lesen." href="/lernen/prozesse/" />
+<LinkCard title="Benutzer und Gruppen" description="Konten und Gruppen anlegen und Gruppenmitgliedschaften prüfen und ändern." href="/lernen/benutzer/" />
+<LinkCard title="Rechteverwaltung" description="Dateirechte lesen und ändern und verstehen, wozu setgid und das Sticky-Bit dienen." href="/lernen/rechteverwaltung/" />
+<LinkCard title="Besondere Verzeichnisse und Dateien" description="Sich in der Linux-Verzeichnisstruktur orientieren und /etc, /proc, /sys und /dev einordnen." href="/lernen/besondere-verzeichnisse/" />
+<LinkCard title="Netzwerk-Schnittstellen" description="Netzwerkschnittstellen untersuchen und ein kleines Netz planen." href="/lernen/netzwerk/" />
+<LinkCard title="Probeprüfung" description="In 60 Minuten 40 zufällig ausgewählte Fragen aus allen Einheiten beantworten." href="/probepruefung/" />
 
-## Auch zum Selbstlernen
+## Allein lernen
 
-Alle Einheiten funktionieren allein: Hinweise klappst du bei Bedarf auf, die volle Lösung erst auf bewussten Klick, und am Ende wartet das Quiz. Wähle oben deine Umgebung — Browser-Linux, Raspberry Pi oder eigenes Linux — die Seite zeigt dir nur, was für dich gilt. Dein Fortschritt bleibt in deinem Browser; „Mein Stand" druckst du als Nachweis aus oder nimmst ihn als Sicherungsdatei mit auf ein anderes Gerät.
+Wähle oben auf der Seite deine Umgebung: Browser-Linux, Raspberry Pi oder eigenes Linux. Die Seite zeigt dir dann die Anleitungen, die für deine Umgebung gelten. Probier die Aufgaben erst selbst aus, klapp bei Bedarf einen Hinweis auf und nutze die Lösung zum Vergleichen. Mit dem Quiz am Ende prüfst du, was du verstanden hast.
 
-Mehr zur Herkunft, zu den Autorinnen und Autoren und zu den Lizenzen finden Sie unter [Über das Projekt](/ueber/).
+Du brauchst kein Konto, und die Seite verwendet kein Tracking. Dein Fortschritt bleibt im Browser. Unter „Mein Stand“ kannst du ihn ausdrucken oder als Sicherungsdatei auf ein anderes Gerät mitnehmen.
+
+Wie das Material entstanden ist und unter welchen Lizenzen du es weiterverwenden kannst, steht unter [Über das Projekt](/ueber/).

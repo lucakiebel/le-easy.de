@@ -1,75 +1,78 @@
 ---
 title: Für Lehrkräfte
-description: Warum es dieses Material gibt, wie die Einheiten aufgebaut sind, wo sie im Unterricht und im Lehrplan andocken – und alle Downloads.
+description: "Linux Essentials Easy im Unterricht einsetzen: Ablauf der Einheiten, Vorschläge für die Stundenplanung und Downloads."
 ---
 
 import TeacherOverview from '@components/TeacherOverview.astro';
 
-Diese Seite erklärt zuerst das *Warum* und *Wie* — und verweist dann auf Tabelle und Downloads. Die Seite eignet sich auch zum Selbstlernen, gebaut ist sie aber für den Unterricht: Die Einheiten folgen dem Prinzip der WebQuests, aus denen sie entstanden sind.
+Sie können einzelne Einheiten in Ihren Unterricht einbauen oder den Lernpfad über ein Halbjahr verteilen. Für viele Aufgaben reicht ein Browser. Wo die Lernenden einen Linux-Desktop, echte Hardware oder ein lokales Netz brauchen, steht das in der jeweiligen Einheit.
 
-## Warum es dieses Material gibt
+## Woher das Material kommt
 
-„Linux Essentials Easy" entstand ursprünglich als Sammlung von **WebQuests** — Lernaufgaben in Form realistischer Szenarien, geschrieben von **Kolja Strauss** und **Klaus Suthe** für den Einsatz im Unterricht und in Seminaren. Die Idee war und ist: Linux nicht als Liste von Befehlen zu lehren, sondern als Werkzeug, mit dem man eine konkrete Aufgabe löst — Dateien für eine kranke Mitschülerin packen, einen Vereinslaptop einrichten, einen Netzwerkplan für eine Firma erstellen. Die Inhalte lassen sich in bestehende Lehrpläne integrieren und bereiten integrativ auf die Linux-Essentials-Prüfung des LPI vor, statt einen Zusatzkurs zu erfordern.
+**Kolja Strauss** und **Klaus Suthe** haben „Linux Essentials Easy“ ursprünglich als Sammlung von WebQuests für Unterricht und Seminare entwickelt. Jede WebQuest beginnt mit einer Aufgabe: Dateien für eine erkrankte Mitschülerin zusammenpacken, einen Vereinslaptop einrichten oder den Netzwerkplan für eine kleine Firma erstellen. Die Linux-Befehle lernen die Schülerinnen und Schüler dabei als Werkzeuge kennen, nicht als Liste zum Auswendiglernen. Die Lernziele des LPI helfen Ihnen, passende Aufgaben für Ihren Unterricht auszuwählen und nebenbei auf die Linux-Essentials-Prüfung vorzubereiten.
 
-Die alte Fassung hatte zwei Schwächen, die diese Neufassung behebt:
+In der ursprünglichen Fassung waren die Aufgaben auf die Arbeit im Klassenraum mit Raspberry Pis ausgelegt. Die Neufassung ergänzt ein Terminal im Browser sowie Hinweise und Lösungen, mit denen die Lernenden eine Aufgabe auch allein bearbeiten, nachholen oder zu Hause fertigstellen können. Partnerarbeit und gemeinsame Auswertung bleiben Teil der Unterrichtsvorschläge.
 
-- **Sie war auf die Lehrkraft angewiesen.** Aufgaben, Präsentation und Evaluation setzten die Anwesenheit im Unterricht voraus; Selbstlernen zu Hause war kaum vorgesehen. Jetzt sind Hinweise und Lösungen gestuft eingebaut, sodass jede Einheit auch allein funktioniert — die Unterrichtselemente (Partnerarbeit, Präsentation, Evaluation) bleiben als Angebot erhalten, sind aber nicht mehr Voraussetzung.
-- **Sie setzte funktionierende Linux-Arbeitsplätze voraus** (im Original: Raspberry Pis). Die Neufassung bringt ihr Linux gleich mit: Das Browser-Linux startet per Klick, ganz ohne Installation und Administratorrechte. Wer Pis oder eigene Systeme hat, wechselt die Umgebung und arbeitet dort weiter. Was im Browser nicht geht (Desktop-Oberfläche, echte Hardware, echtes Netz), sagen die Einheiten ehrlich dazu — mit dem Hinweis, welche Umgebung jeweils die beste ist.
+## So ist eine Einheit aufgebaut
 
-Offenheit ist dabei kein Zufallsprodukt, sondern Entscheidung: Lösungen sind bewusst offen zugänglich (gestuft über Hinweise), alle Inhalte stehen unter CC BY-NC-SA 4.0, der Code unter GPL-3.0. Eine Sperre nur für Lehrkräfte ließe sich ohne Konten ohnehin nicht durchsetzen — und die Lizenz erlaubt die freie Weitergabe. Leistungen werden nicht zentral gesammelt: Es gibt keine Konten und kein Tracking, der Fortschritt bleibt lokal bei den Lernenden. Die Druckansicht „Mein Stand" ist ein Lernnachweis, ausdrücklich **nicht fälschungssicher** und nicht zur Benotung gedacht.
+1. **Szenario:** Ein Support-Ticket, ein Werkstattordner oder eine Serverübergabe gibt den Lernenden eine Rolle und eine konkrete Aufgabe.
+2. **Vorbereitung:** Die Anleitung zeigt, was im Browser, auf dem Raspberry Pi oder auf einem eigenen Linux-System zu tun ist. Ein einsehbares Skript richtet den Ausgangszustand für die Übungen ein. Die Befehlsübersicht am Anfang lässt sich auch als Nachschlageblatt ausdrucken.
+3. **Aufgaben:** Wer nicht weiterkommt, kann zunächst einen Hinweis aufklappen. Die vollständige Lösung ist separat zugänglich. Im Unterricht können Sie vereinbaren, dass die Lernenden zuerst ihren eigenen Lösungsweg ausprobieren und ihn erst danach mit der Musterlösung vergleichen.
+4. **„Im Unterricht“:** In diesem Kasten finden Sie Angaben zu Dauer und Sozialform sowie Vorschläge dazu, wie die Lernenden ihre Ergebnisse vorstellen und gemeinsam auswerten können.
+5. **Quiz:** Die Fragen orientieren sich am Prüfungsformat und erklären die Antworten. Unter „Mein Stand“ sehen die Lernenden, welche Aufgaben sie erledigt haben. Den Stand können sie ausdrucken oder als Datei sichern.
 
-## Wie eine Einheit aufgebaut ist
+## Einheiten für den Unterricht auswählen
 
-Jede Einheit folgt demselben Bauplan:
+### Nach Lernziel
 
-1. **Szenario** — eine konkrete Rolle und Aufgabe (Support-Ticket, Werkstatt-Ordner, Server-Übergabe …).
-2. **Umgebung und Vorbereitung** — die passenden Hinweise je Umgebung (Browser-Linux, Raspberry Pi, eigenes Linux); ein einsehbares Vorbereitungsskript richtet den Startzustand ein.
-3. **Aufgaben mit gestuften Hilfen** — erst ein Hinweis zum Weiterdenken, dann die vollständige Lösung auf bewussten Klick. Die Lösungen sind offen, weil Selbstlernen sie braucht; im Unterricht entscheidet die Sozialform, wann sie geöffnet werden.
-4. **Kasten „Im Unterricht"** — Dauer, Sozialform, Präsentationsform und Evaluation der Einheit, dort, wo Sie sie für die Stundenplanung brauchen. Partnerarbeit, Vorstellung der Ergebnisse (z. B. Screenshots) und Evaluation sind wie in den WebQuests vorgesehen.
-5. **Quiz und Fortschritt** — Fragen in Prüfungsform mit Erklärungen zu jeder Antwort; „Mein Stand" fasst Erledigtes zusammen (Drucken und Sicherung möglich).
+Am Anfang jeder Einheit und in der Übersicht weiter unten stehen die zugehörigen LPI-Lernziele. Damit können Sie die Einheiten den Themen in Ihrem Lehrplan zuordnen. Eine ausgearbeitete Zuordnung zu den KMK-Rahmenlehrplänen und einzelnen Landeslehrplänen ist noch nicht enthalten. Die NRW-Zuordnungen aus der Fassung von 2020 wurden nicht übernommen.
 
-Die Befehlsübersicht zu Beginn jeder Einheit dient zugleich als Nachschlageblatt: ausdrucken, an die Wand, fertig.
+### Nach verfügbarer Zeit
 
-## Wo die Einheiten im Unterricht andocken
+Bei etwa zwei Stunden pro Woche lässt sich der Stoff so auf ein Halbjahr verteilen:
 
-**Über die LPI-Lernziele.** Jede Einheit nennt im Kopf die Linux-Essentials-Lernziele, auf die sie ausgerichtet ist; die Tabelle weiter unten listet sie alle. Daran können Sie die Einheiten an Ihren Lehrplan andocken — eine fertige Zuordnung zu den KMK-Rahmenlehrplänen und einzelnen Landeslehrplänen ist als nächster Schritt vorgesehen (die alten NRW-Zuordnungen von 2020 sind veraltet und wurden bewusst nicht übernommen).
+| Abschnitt | Zeit | Einheiten |
+| --- | --- | --- |
+| Einstieg | ca. 4 Stunden | Distributionen und Open Source; Linux-Desktop und Privatsphäre |
+| Shell-Grundlagen | ca. 6 Stunden | Erste Kommandos; Dateien und Verzeichnisse |
+| Werkzeuge | ca. 8 Stunden | Archivierung; Dateien finden; Reguläre Ausdrücke; Skripting; Mit vim arbeiten |
+| System | ca. 8 Stunden | Hardware und Linux; Prozesse, Speicher und Logs; Netzwerk-Schnittstellen |
+| Verwaltung | ca. 6 Stunden | Benutzer und Gruppen; Rechteverwaltung; Besondere Verzeichnisse und Dateien |
 
-**Über die Zeit.** Die Einheiten folgen den Themen der Prüfung und bauen aufeinander auf. Ein Ablauf über ein Halbjahr (bei ca. 2 Stunden pro Woche):
+Wenn nur eine Stunde pro Woche zur Verfügung steht, bietet sich eine kürzere Auswahl an: Distributionen und Open Source, Erste Kommandos, Dateien und Verzeichnisse, Archivierung, Prozesse, Speicher und Logs, Benutzer und Gruppen sowie Rechteverwaltung. Zum Abschluss können die Lernenden die Probeprüfung bearbeiten. Die übrigen Einheiten eignen sich zur Vertiefung oder als Hausaufgabe.
 
-1. **Einstieg (ca. 4 Stunden):** Distributionen und Open Source, Linux-Desktop und Privatsphäre — Orientierung ohne Tiefe, danach direkt an die Shell.
-2. **Shell-Grundlagen (ca. 6 Stunden):** Erste Kommandos, Dateien und Verzeichnisse — das Handwerkszeug, auf dem alles Weitere aufsetzt.
-3. **Werkzeuge (ca. 8 Stunden):** Archivierung, Dateien finden, Reguläre Ausdrücke, Skripting, Mit vim arbeiten — Suchen, Packen, Automatisieren.
-4. **System (ca. 8 Stunden):** Hardware und Linux, Prozesse/Speicher/Logs, Netzwerk-Schnittstellen — das System verstehen, statt nur Befehle zu kennen.
-5. **Verwaltung (ca. 6 Stunden):** Benutzer und Gruppen, Rechteverwaltung, Besondere Verzeichnisse — die letzten Themen vor der Probeprüfung.
+### Ergebnisse besprechen
 
-Bei nur einer Stunde pro Woche empfiehlt sich der Kernpfad: Distributionen, Erste Kommandos, Dateien und Verzeichnisse, Archivierung, Prozesse, Benutzer und Gruppen, Rechteverwaltung, dann die Probeprüfung. Die übrigen Einheiten eignen sich als Vertiefung oder Hausaufgaben.
+Viele Aufgaben eignen sich für Partnerarbeit mit einer kurzen Vorstellung im Anschluss. Ein Paar zeigt zum Beispiel seinen Adressplan, erklärt die gewählte Dateistruktur oder führt sein Skript vor. Der Kasten „Im Unterricht“ gibt dafür einen zeitlichen und methodischen Rahmen. Einen fertigen Auswertungsbogen gibt es nicht. Wenn Sie einen einsetzen möchten, können Sie die Kriterien direkt aus der jeweiligen Aufgabe ableiten.
 
-**Über die Sozialformen.** Der Standard ist Partnerarbeit mit anschließender Präsentation — die Einheiten sind so geschrieben, dass sich Ergebnisse (Dateistruktur, Adressplan, eigenen Skript) vorzeigen und besprechen lassen. Für die Evaluation liefert der Kasten „Im Unterricht" den Rahmen (Präsentationsform, Dauer); einen fertigen Evaluationsbogen müssen Sie selbst ergänzen — die Präsentationsergebnisse der Lernenden sind die natürliche Grundlage dafür.
+## Browser, Raspberry Pi oder eigenes Linux?
 
-## Die drei Umgebungen
-
-- **Browser-Linux (Standard):** Keine Installation nötig. Die Lernenden öffnen die Seite, klicken unten rechts auf „Terminal öffnen" und starten das Linux im Browser. Der erste Start lädt das System (ca. 44 MB, danach aus dem Cache), der Fortschritt und der Systemzustand bleiben lokal im Browser gespeichert. Internet ist nur für den ersten Abruf nötig. Grenzen: emulierte Hardware, kein Desktop, ein nachgebildetes Netz ohne echte Nachbarn — die betroffenen Einheiten sagen das dazu und markieren, wo der Pi die bessere Wahl ist.
-- **Raspberry Pi:** Raspberry Pi OS installieren, Terminal öffnen. Die Vorbereitung jeder Einheit lässt sich per Einzeiler aus der Seite laden (`curl … | sh`) — die Skripte sind auf jeder Einheitenseite einsehbar und verändern nur Dateien im Home-Verzeichnis. Für „Netzwerk-Schnittstellen", „Hardware" und die Desktop-Einheit ist der Pi die beste Umgebung.
-- **Eigenes Linux / VM:** Für Fortgeschrittene und zu Hause. Die Desktop-Einheit braucht eine grafische Oberfläche — in WSL gibt es sie nicht, dort sind die anderen Einheiten uneingeschränkt nutzbar.
+- **Browser-Linux:** Die Lernenden klicken unten rechts auf „Terminal öffnen“. Beim ersten Start lädt der Browser rund 44 MB; bei weiteren Starts kann er das System aus dem Cache laden. Fortschritt und Systemzustand bleiben lokal im Browser. Die Umgebung hat keinen grafischen Desktop, bildet Hardware nur nach und bietet keine echten Nachbargeräte im Netz. Die betroffenen Einheiten weisen darauf hin.
+- **Raspberry Pi:** Auf einem Pi mit Raspberry Pi OS reicht für die Vorbereitung meist das Terminal. Die Einheit verlinkt das Skript und zeigt den passenden Aufruf (`curl … | sh`). Das Skript lässt sich vor dem Start auf der Seite lesen und ändert nur Dateien im Home-Verzeichnis. Ein Pi ist besonders für die Aufgaben zu Desktop, Hardware und Netzwerkschnittstellen geeignet.
+- **Eigenes Linux oder virtuelle Maschine:** Die Aufgaben lassen sich auch auf einem vorhandenen Linux-System bearbeiten. Für die Desktop-Einheit brauchen die Lernenden eine grafische Linux-Oberfläche. Ein reines WSL-Terminal reicht dafür nicht.
 
 ## Die Einheiten im Überblick
 
 <TeacherOverview />
 
-Zu jeder Einheit gibt es eine PDF-Fassung für Arbeitsblätter und Ausdrucke sowie eine **Lösungen-PDF** mit geöffneten Hinweisen und Lösungen — über die Spalten „PDF" und „Lösungen" in der Tabelle.
+In der Spalte „PDF“ finden Sie die Druckfassung jeder Einheit. Die Spalte „Lösungen“ führt zur Fassung, in der Hinweise und Lösungen bereits eingeblendet sind.
 
 ## Downloads
 
-- **Offline-Paket:** Die komplette Seite inklusive Browser-Linux und allen PDFs als ZIP — für Klassenräume ohne Netz oder als Backup. Entpacken, Server starten (eine Anleitung mit fertigem Einzeiler liegt im Paket), im Browser öffnen. Das Browser-Linux braucht einen lokalen Webserver, weil es über `file://` nicht läuft: [`le-easy-offline.zip`](https://s3.kiebel.net/le-easy/releases/le-easy-offline-latest.zip) (ca. 50 MB).
-- **PDFs pro Einheit:** Über die Tabelle oben.
-- **Quelltexte:** Die Seite ist offen: Inhalte (CC BY-NC-SA 4.0) und Code (GPL-3.0) liegen im Repository — wer etwas anpassen möchte, findet dort alle Dateien.
+- **Offline-Paket:** [`le-easy-offline.zip`](https://s3.kiebel.net/le-easy/releases/le-easy-offline-latest.zip) (ca. 50 MB) enthält die vollständige Seite, das Browser-Linux und alle PDFs. Entpacken Sie das Paket, starten Sie den lokalen Webserver wie in der beiliegenden Anleitung beschrieben und öffnen Sie die Seite im Browser. Direkt über `file://` funktioniert das Browser-Linux nicht.
+- **Einzelne Arbeitsblätter und Lösungen:** Die PDFs stehen in der Tabelle oben.
+- **Quelltexte:** Die Inhalte und der Code liegen im Repository. Dort finden Sie die Dateien, wenn Sie Aufgaben anpassen oder eigene ergänzen möchten.
 
-## Zur Probeprüfung
+## Probeprüfung und Lernstand
 
-Die [Probeprüfung](/probepruefung/) zieht 40 zufällige Fragen aus allen Einheiten (60 Minuten, Auswertung mit Erklärungen und Themenaufschlüsselung). Die Ergebnisse werden **nicht** gespeichert und nicht an einen Server geschickt — sie sind reine Übung. Wer eine verbindliche Leistungsmessung braucht, führt die Prüfung unter Aufsicht am Gerät durch und lässt sie sich vor Ort zeigen; die Druckansicht unter „Mein Stand" ist dafür ausdrücklich nicht fälschungssicher und nicht zur Benotung gedacht.
+Die [Probeprüfung](/probepruefung/) stellt 40 Fragen aus den Einheiten zufällig zusammen. Die Bearbeitungszeit beträgt 60 Minuten. Anschließend sehen die Lernenden ihre Ergebnisse nach Themen und erhalten Erklärungen zu den Antworten. Die Prüfung dient der Übung: Ihre Ergebnisse werden weder gespeichert noch an einen Server übertragen.
 
-## Rechtliches und Rückmeldungen
+Es gibt keine Konten und kein Tracking. „Mein Stand“ zeigt den lokal gespeicherten Lernfortschritt und lässt sich ausdrucken. Der Ausdruck kann als Gesprächsgrundlage dienen, ist aber nicht fälschungssicher und nicht zur Benotung gedacht. Wenn Sie eine verbindliche Leistung erfassen möchten, lassen Sie die Aufgaben unter Aufsicht bearbeiten und sich das Ergebnis direkt am Gerät zeigen.
 
-Die Inhalte stehen unter CC BY-NC-SA 4.0 (Namensnennung, keine kommerzielle Nutzung, Weitergabe unter gleichen Bedingungen), der Code unter GPL-3.0-or-later; die vollständigen Texte liegen als `LICENSE`-Dateien im Repository. Bitte nennen Sie bei Weiterverwendung die Autorinnen und Autoren der ursprünglichen WebQuests: **Kolja Strauss** und **Klaus Suthe**. Dies ist kein Angebot des Linux Professional Institute (LPI) und wird nicht von ihm unterstützt.
+## Lizenzen und Rückmeldungen
 
-Fehler gefunden oder eine Einheit im Unterricht eingesetzt? Der Link „Seite bearbeiten" steht auf jeder Seite unten; Rückmeldungen über das Repository sind willkommen.
+Die Inhalte stehen unter **CC BY-NC-SA 4.0**: Sie dürfen das Material mit Namensnennung für nicht kommerzielle Zwecke bearbeiten und unter denselben Bedingungen weitergeben. Bitte nennen Sie bei der Weiterverwendung **Kolja Strauss** und **Klaus Suthe** als Autoren der ursprünglichen WebQuests. Der Code steht unter **GPL-3.0-or-later**. Die vollständigen Lizenztexte finden Sie in den `LICENSE`-Dateien im Repository.
+
+„Linux Essentials Easy“ ist kein Angebot des Linux Professional Institute (LPI) und wird nicht vom LPI unterstützt.
+
+Wenn Ihnen ein Fehler auffällt oder Sie von Ihren Erfahrungen im Unterricht berichten möchten, können Sie das über das Repository tun. Den Link „Seite bearbeiten“ finden Sie unten auf jeder Seite.
