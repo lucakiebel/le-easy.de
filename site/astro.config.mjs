@@ -70,9 +70,9 @@ export default defineConfig({
             { label: 'Netzwerk-Schnittstellen', slug: 'lernen/netzwerk' },
           ],
         },
+        { label: 'Mein Stand', link: '/mein-stand/' },
         { label: 'Probeprüfung', link: '/probepruefung/' },
         { label: 'Für Lehrkräfte', link: '/lehrkraefte/' },
-        { label: 'Mein Stand', link: '/mein-stand/' },
         { label: 'Über das Projekt', slug: 'ueber' },
       ],
       editLink: {
