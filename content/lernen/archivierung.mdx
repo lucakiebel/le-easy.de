@@ -17,7 +17,7 @@ import Quiz from '@components/Quiz.astro';
 import Solution from '@components/Solution.astro';
 import Task from '@components/Task.astro';
 
-Eine E-Mail mit zwanzig Anhängen ist unhandlich, ein USB-Stick mit einem losen Dateienhaufen ebenso. Die Lösung ist zweistufig: **`tar` fasst viele Dateien zu einem Archiv zusammen**, ein Komprimierer wie `gzip` macht daraus eine kleine Datei. In dieser Einheit packst du beides — und packst es wieder aus, ohne etwas zu verlieren.
+Eine E-Mail mit zwanzig Anhängen ist unhandlich, ein USB-Stick mit einem losen Dateienhaufen ebenso. Die Lösung ist zweistufig: **`tar` fasst viele Dateien zu einem Archiv zusammen**, ein Komprimierer wie `gzip` macht daraus eine kleine Datei. In dieser Einheit packst du beides und packst es wieder aus, ohne etwas zu verlieren.
 
 <Classroom
   duration="1 bis 2 Unterrichtsstunden"
@@ -28,7 +28,7 @@ Eine E-Mail mit zwanzig Anhängen ist unhandlich, ein USB-Stick mit einem losen 
 
 ## Szenario
 
-Deine Gruppe ist mit einem Projekt fertig. Die Dateien sollen an eine erkrankte Mitschülerin per E-Mail gehen — und zur Sicherheit auch als Paket auf dem Schulserver liegen. Ein Archiv mit allem in einer Datei ist dafür der richtige Weg: ein Anhang statt vieler, und die Ordnerstruktur bleibt erhalten.
+Deine Gruppe ist mit einem Projekt fertig. Die Dateien sollen an eine erkrankte Mitschülerin per E-Mail gehen und zur Sicherheit auch als Paket auf dem Schulserver liegen. Ein Archiv mit allem in einer Datei ist dafür der richtige Weg: ein Anhang statt vieler, und die Ordnerstruktur bleibt erhalten.
 
 ## Vorbereitung
 
@@ -46,25 +46,25 @@ Deine Gruppe ist mit einem Projekt fertig. Die Dateien sollen an eine erkrankte 
 
 <PrepScript unit="archivierung" />
 
-Das Skript legt den Ordner `~/archiv/projekt` mit drei Dateien an: `notizen.txt` (viele gleiche Zeilen — lässt sich gut komprimieren), `daten.bin` (Zufallsdaten — lässt sich kaum komprimieren) und `readme.txt`.
+Das Skript legt den Ordner `~/archiv/projekt` mit drei Dateien an: `notizen.txt` (viele gleiche Zeilen, lässt sich gut komprimieren), `daten.bin` (Zufallsdaten, lässt sich kaum komprimieren) und `readme.txt`.
 
 ## Die wichtigsten Befehle
 
-`tar` denkt in Buchstabenkombinationen — die Reihenfolge ist fest: erst die Aktion, dann Optionen, dann `-f` mit dem Archivnamen, zuletzt die Dateien.
+`tar` denkt in Buchstabenkombinationen, die Reihenfolge ist fest: erst die Aktion, dann Optionen, dann `-f` mit dem Archivnamen, zuletzt die Dateien. Die Buchstaben sind Abkürzungen englischer Wörter, meist ihr Anfangsbuchstabe (bei list und extract verrät ihn die Position im Wort).
 
-| Befehl | Wofür |
-|---|---|
-| `tar -cf archiv.tar Dateien` | Archiv **er**stellen (`c` = create) |
-| `tar -tf archiv.tar` | Archiv**inhalt auflisten**, ohne zu entpacken (`t` = list) |
-| `tar -xf archiv.tar` | Archiv **entpacken** (`x` = extract) |
-| `tar -czf archiv.tar.gz Dateien` | erstellen und gleich mit gzip komprimieren (`z`) |
-| `tar -cjf archiv.tar.bz2 Dateien` | mit bzip2 komprimieren (`j`) |
-| `tar -Jf archiv.tar.xz Dateien` | mit xz komprimieren (`J`) |
-| `tar -xvf archiv.tar.gz -C Zielordner` | entpacken mit Anzeige (`v`), Zielordner per `-C` |
-| `gzip datei` | eine einzelne Datei komprimieren — Original wird ersetzt! |
+| Befehl | Buchstaben | Wofür |
+|---|---|---|
+| `tar -cf archiv.tar Dateien` | **c**reate + **f**ile | Archiv erstellen. Das **f** kündigt an, dass jetzt der Archivname folgt |
+| `tar -tf archiv.tar` | lis**t** | Archivinhalt auflisten, ohne zu entpacken |
+| `tar -xf archiv.tar` | e**x**tract | Archiv entpacken (extract = herausziehen) |
+| `tar -xvf archiv.tar.gz -C Zielordner` | e**x**tract + **v**erbose + **C** | entpacken mit Anzeige jeder Datei, Zielordner per `-C` |
+| `tar -czf archiv.tar.gz Dateien` | **c**reate + **z** (gzip) + **f**ile | erstellen und gleich mit gzip komprimieren |
+| `tar -cjf archiv.tar.bz2 Dateien` | **c**reate + **j** (bzip2) + **f**ile | mit bzip2 komprimieren |
+| `tar -Jf archiv.tar.xz Dateien` | **J** (xz, Großbuchstabe) + **f**ile | mit xz komprimieren |
+| `gzip datei` | | eine einzelne Datei komprimieren. Original wird ersetzt! |
 
 :::caution
-`tar` selbst komprimiert nicht — es fasst nur zusammen. Komprimieren erledigt das Programm, das du über `z`, `j` oder `J` dazu holst. Und Vorsicht bei `gzip datei` pur: Die Originaldatei wird dabei gelöscht und durch `datei.gz` ersetzt.
+`tar` selbst komprimiert nicht, es fasst nur zusammen. Komprimieren erledigt das Programm, das du über `z`, `j` oder `J` dazu holst. Und Vorsicht bei `gzip datei` pur: Die Originaldatei wird dabei gelöscht und durch `datei.gz` ersetzt.
 :::
 
 ## Aufgaben
@@ -88,13 +88,13 @@ tar -tf projekt.tar        # projekt/, projekt/notizen.txt, projekt/daten.bin, p
 ls -lh                     # projekt.tar und die Einzeldateien im Ordner projekt/
 ```
 
-Ein `.tar`-Archiv ist im Kern eine Aneinanderreihung der Dateien mit ihren Namen und Metadaten (Rechte, Zeitstempel). Es wird durchs Zusammenfassen nicht kleiner — die Kompression kommt im nächsten Schritt. Beim Entpacken stellt `tar` auch Zeitstempel und Rechte wieder her.
+Ein `.tar`-Archiv ist im Kern eine Aneinanderreihung der Dateien mit ihren Namen und Metadaten (Rechte, Zeitstempel). Es wird durchs Zusammenfassen nicht kleiner, die Kompression kommt im nächsten Schritt. Beim Entpacken stellt `tar` auch Zeitstempel und Rechte wieder her.
 
 </Solution>
 
 </Task>
 
-<Task title="Aufgabe 2: Dreimal komprimiert — der Größenvergleich">
+<Task title="Aufgabe 2: Dreimal komprimiert, der Größenvergleich">
 
 Erstelle aus demselben Ordner `projekt` drei komprimierte Archive: eines mit gzip, eines mit bzip2 und eines mit xz. Vergleiche die Dateigrößen.
 
@@ -114,7 +114,7 @@ tar -Jf projekt.tar.xz projekt
 ls -lh *.tar*
 ```
 
-Die Reihenfolge ist fast immer gleich: **xz am kleinsten, gzip am schnellsten, bzip2 dazwischen.** Der Gewinn hängt stark vom Inhalt ab: `notizen.txt` mit seinen vielen gleichen Zeilen schrumpft auf einen Bruchteil, `daten.bin` mit Zufallsdaten bleibt praktisch gleich groß — Zufall lässt sich nicht komprimieren. Darum lohnt sich der Vergleich immer: Kompression spart nur, wo Muster sind.
+Die Reihenfolge ist fast immer gleich: **xz am kleinsten, gzip am schnellsten, bzip2 dazwischen.** Der Gewinn hängt stark vom Inhalt ab: `notizen.txt` mit seinen vielen gleichen Zeilen schrumpft auf einen Bruchteil, `daten.bin` mit Zufallsdaten bleibt praktisch gleich groß. Zufall lässt sich nicht komprimieren. Darum lohnt sich der Vergleich immer: Kompression spart nur, wo Muster sind.
 
 </Solution>
 
@@ -127,7 +127,7 @@ Die Reihenfolge ist fast immer gleich: **xz am kleinsten, gzip am schnellsten, b
 3. Vergleiche die entpackten Inhalte mit dem Original: Sind alle Dateien identisch wiederhergestellt?
 
 <Hint level={1}>
-Mit `-C` gibst du den Zielordner an, `-v` zeigt jede Datei beim Entpacken an. Zum Vergleichen zweier Ordner hilft `diff -r` — ohne Ausgabe sind sie gleich.
+Mit `-C` gibst du den Zielordner an, `-v` zeigt jede Datei beim Entpacken an. Zum Vergleichen zweier Ordner hilft `diff -r`, ohne Ausgabe sind sie gleich.
 </Hint>
 
 <Solution>
@@ -140,7 +140,7 @@ diff -r projekt probe
 diff -r projekt probe2
 ```
 
-`diff -r` meldet keine Unterschiede — die Archive enthalten die Dateien bitgenau, inklusive Ordnerstruktur. Wichtig ist der Zielordner in `-C`: Ohne ihn würde `tar` die Dateien direkt ins aktuelle Verzeichnis schreiben. Möchtest du nur *eine* Datei aus dem Archiv holen, nennst du sie in der Befehlszeile dazu, etwa `tar -xf projekt.tar.xz -C probe projekt/notizen.txt`.
+`diff -r` meldet keine Unterschiede, die Archive enthalten die Dateien bitgenau, inklusive Ordnerstruktur. Wichtig ist der Zielordner in `-C`: Ohne ihn würde `tar` die Dateien direkt ins aktuelle Verzeichnis schreiben. Möchtest du nur *eine* Datei aus dem Archiv holen, nennst du sie in der Befehlszeile dazu, etwa `tar -xf projekt.tar.xz -C probe projekt/notizen.txt`.
 
 </Solution>
 
@@ -150,19 +150,19 @@ diff -r projekt probe2
 
 Deine Mitschülerin nutzt zu Hause Windows, die Schulserver laufen mit Linux. Beantworte:
 
-1. Welches der drei Archive würdest du per E-Mail schicken, wenn es auf *kleinstmögliche* Größe ankommt — und wenn es auf *schnelles* Packen ankommt?
+1. Welches der drei Archive würdest du per E-Mail schicken, wenn es auf *kleinstmögliche* Größe ankommt und wenn es auf *schnelles* Packen ankommt?
 2. Warum nimmst du zum Packen relative Pfade (`projekt/...`) statt absoluter (`/home/deinname/archiv/projekt`)? Was würde `tar` mit führendem `/` beim Erstellen tun?
-3. Das Archiv soll auch unter Windows zu öffnen sein. Was spricht für `zip` als Austauschformat — und was ist im Browser-Linux das Problem damit?
+3. Das Archiv soll auch unter Windows zu öffnen sein. Was spricht für `zip` als Austauschformat und was ist im Browser-Linux das Problem damit?
 
 <Hint level={1}>
-`tar` warnt bei absoluten Pfaden mit „Removing leading `/'" — es schneidet das führende `/` ab, damit beim Entpacken nichts außerhalb des Zielordners landet.
+`tar` warnt bei absoluten Pfaden mit „Removing leading `/'", es schneidet das führende `/` ab, damit beim Entpacken nichts außerhalb des Zielordners landet.
 </Hint>
 
 <Solution>
 
-1. Kleinste Dateigröße: **xz** (`.tar.xz`) — kostet beim Packen die meiste Zeit. Schnell und überall lesbar: **gzip** (`.tar.gz`), der De-facto-Standard unter Linux. bzip2 liegt dazwischen und wird kaum noch neu verwendet.
-2. Relative Pfade erhalten die Struktur *innerhalb* des Archivs: Beim Entpacken entsteht ein Ordner `projekt/` am Zielort. Absolute Pfade würde `tar` beim Erstellen auf relative umschreiben (mit Warnung) — ein Archiv mit `/home/...` als Wurzel würde sonst beim Entpacken versuchen, auf dem fremden Rechner dieselben absoluten Pfade zu überschreiben.
-3. `zip` ist das übliche Austauschformat für Windows und ohne Zusatzprogramme zu öffnen. Im Browser-Linux ist das Programm `zip` nicht installiert (und es gibt kein Netz, um es nachzuinstallieren) — für die Praxis-Einheit bleibt `tar.gz` der Weg; auf Pi und eigenem Linux geht `zip -r projekt.zip projekt`, falls das Paket installiert ist.
+1. Kleinste Dateigröße: **xz** (`.tar.xz`), kostet beim Packen die meiste Zeit. Schnell und überall lesbar: **gzip** (`.tar.gz`), der De-facto-Standard unter Linux. bzip2 liegt dazwischen und wird kaum noch neu verwendet.
+2. Relative Pfade erhalten die Struktur *innerhalb* des Archivs: Beim Entpacken entsteht ein Ordner `projekt/` am Zielort. Absolute Pfade würde `tar` beim Erstellen auf relative umschreiben (mit Warnung), ein Archiv mit `/home/...` als Wurzel würde sonst beim Entpacken versuchen, auf dem fremden Rechner dieselben absoluten Pfade zu überschreiben.
+3. `zip` ist das übliche Austauschformat für Windows und ohne Zusatzprogramme zu öffnen. Im Browser-Linux ist das Programm `zip` nicht installiert (und es gibt kein Netz, um es nachzuinstallieren), für die Praxis-Einheit bleibt `tar.gz` der Weg; auf Pi und eigenem Linux geht `zip -r projekt.zip projekt`, falls das Paket installiert ist.
 
 </Solution>
 

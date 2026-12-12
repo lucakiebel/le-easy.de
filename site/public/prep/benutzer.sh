@@ -9,7 +9,7 @@ base="$HOME/benutzer"
 mkdir -p "$base"
 notiz="$base/notizen.txt"
 [ -e "$notiz" ] || printf '%s\n' \
-  'Firma Holzmann GmbH — neue Konten' \
+  'Firma Holzmann GmbH, neue Konten' \
   '==================================' \
   '' \
   'Gruppen: mitarbeiter (primaer fuer alle), buchhaltung, verwaltung, produktion' \

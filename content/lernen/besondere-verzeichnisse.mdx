@@ -17,27 +17,27 @@ import Quiz from '@components/Quiz.astro';
 import Solution from '@components/Solution.astro';
 import Task from '@components/Task.astro';
 
-Ein Linux-Dateisystem ist kein beliebiger Ordnerhaufen — es ist eine Landkarte mit festen Regeln: Konfiguration liegt in `/etc`, Programme in `/usr`, Protokolle in `/var`, und manche „Dateien" sind gar keine: `/proc` und `/sys` sind Fenster in den laufenden Kernel, `/dev` die Pforten zu den Geräten. Wer diese Karte lesen kann, findet jede Einstellung und jeden Fehler — und löscht garantiert nichts Wichtiges.
+Ein Linux-Dateisystem ist kein beliebiger Ordnerhaufen, es ist eine Landkarte mit festen Regeln: Konfiguration liegt in `/etc`, Programme in `/usr`, Protokolle in `/var`, und manche „Dateien" sind gar keine: `/proc` und `/sys` sind Fenster in den laufenden Kernel, `/dev` die Pforten zu den Geräten. Wer diese Karte lesen kann, findet jede Einstellung und jeden Fehler und löscht garantiert nichts Wichtiges.
 
 <Classroom
   duration="1 bis 2 Unterrichtsstunden"
   groupFormat="Partnerarbeit"
-  presentation="Jedes Paar führt eine fremde Gruppe mithilfe seiner Notizen durch drei Verzeichnisse seiner Wahl — die Gruppe muss danach sagen, was dort liegt und was nicht."
+  presentation="Jedes Paar führt eine fremde Gruppe mithilfe seiner Notizen durch drei Verzeichnisse seiner Wahl, die Gruppe muss danach sagen, was dort liegt und was nicht."
   evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
 />
 
 ## Szenario
 
-Du übernimmst einen Server von einem Kollegen, der in Urlaub gegangen ist. Er hat eine Übergabe-Notiz hinterlassen: „Konfiguration in `/etc` suchen, Logs unter `/var`, nichts unter `/dev` oder `/proc` anfassen — das sind keine echten Dateien." Du machst dich mit der Tour vertraut und füllst die Notizvorlage aus, bis du dich auf dem System auskennst wie der Kollege.
+Du übernimmst einen Server von einem Kollegen, der in Urlaub gegangen ist. Er hat eine Übergabe-Notiz hinterlassen: „Konfiguration in `/etc` suchen, Logs unter `/var`, nichts unter `/dev` oder `/proc` anfassen, das sind keine echten Dateien." Du machst dich mit der Tour vertraut und füllst die Notizvorlage aus, bis du dich auf dem System auskennst wie der Kollege.
 
 ## Vorbereitung
 
 <EnvTabs>
   <Fragment slot="browser">
-    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. `/proc` und `/sys` zeigen dir hier die virtuelle Maschine — die Namen und Rollen der Verzeichnisse sind trotzdem dieselben wie auf jedem Linux.
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. `/proc` und `/sys` zeigen dir hier die virtuelle Maschine, die Namen und Rollen der Verzeichnisse sind trotzdem dieselben wie auf jedem Linux.
   </Fragment>
   <Fragment slot="pi">
-    Öffne auf dem Raspberry Pi das Terminal über das Symbol in der oberen Leiste. Du darfst in dieser Einheit alles *lesen* — Schreiben ist nur in deinem Home nötig.
+    Öffne auf dem Raspberry Pi das Terminal über das Symbol in der oberen Leiste. Du darfst in dieser Einheit alles *lesen*. Schreiben ist nur in deinem Home nötig.
   </Fragment>
   <Fragment slot="own">
     Öffne das Terminal deiner Distribution (oft mit Strg+Alt+T). Auch hier gilt: Tour = lesen, nichts ändern.
@@ -50,34 +50,34 @@ Du übernimmst einen Server von einem Kollegen, der in Urlaub gegangen ist. Er h
 
 | Verzeichnis | Inhalt und Zweck |
 |---|---|
-| `/` | Die Wurzel: Startpunkt aller Pfade. Sie selbst gehört keiner Platte allein — darunter werden Platten und Systeme eingehängt |
+| `/` | Die Wurzel: Startpunkt aller Pfade. Sie selbst gehört keiner Platte allein, darunter werden Platten und Systeme eingehängt |
 | `/home` | Home-Verzeichnisse der normalen Benutzer (`/home/lerner`, `/home/pi`) |
-| `/root` | Home-Verzeichnis von `root` — für normale Benutzer gesperrt |
-| `/etc` | **Konfigurationsdateien des ganzen Systems** (Hostname, Benutzer, Netzwerk, Dienste) — fast nur Textdateien |
-| `/usr` | Programme, Bibliotheken und ihre Daten des Systems („User Space") — vom System verwaltet, nicht für eigene Dateien gedacht |
-| `/bin`, `/sbin` | Ausführbare Programme: `/bin` für alle, `/sbin` für die Verwaltung (heute oft nur noch Verknüpfungen auf `/usr/bin` — sieh dir das mit `ls -la /` an) |
+| `/root` | Home-Verzeichnis von `root`, für normale Benutzer gesperrt |
+| `/etc` | **Konfigurationsdateien des ganzen Systems** (Hostname, Benutzer, Netzwerk, Dienste), fast nur Textdateien |
+| `/usr` | Programme, Bibliotheken und ihre Daten des Systems („User Space"), vom System verwaltet, nicht für eigene Dateien gedacht |
+| `/bin`, `/sbin` | Ausführbare Programme: `/bin` für alle, `/sbin` für die Verwaltung (heute oft nur noch Verknüpfungen auf `/usr/bin`, sieh dir das mit `ls -la /` an) |
 | `/var` | Veränderliche Daten: Logs (`/var/log`), Warteschlangen von Mail/Druckern (`spool`), Cache und Datenbanken |
 | `/boot` | Dateien zum Starten: Kernel und Bootloader-Konfiguration |
-| `/dev` | Gerätedateien: Der Kernel bietet hier pro Gerät eine Datei an (z. B. `null`, `ttyS0`) — Schreiben/Lesen darauf spricht mit dem Gerät |
-| `/proc` | Virtuelles Fenster in den **laufenden Kernel**: pro Prozess ein Ordner, Systemzustände als Dateien (`loadavg`, `meminfo`) — keine echten Plattendateien |
+| `/dev` | Gerätedateien: Der Kernel bietet hier pro Gerät eine Datei an (z. B. `null`, `ttyS0`). Schreiben/Lesen darauf spricht mit dem Gerät |
+| `/proc` | Virtuelles Fenster in den **laufenden Kernel**: pro Prozess ein Ordner, Systemzustände als Dateien (`loadavg`, `meminfo`), keine echten Plattendateien |
 | `/sys` | Ebenso virtuell, aber für Geräte und ihre Einstellungen (z. B. Netzwerkschnittstellen unter `/sys/class/net`) |
 | `/tmp` | Flüchtiger Arbeitsbereich für alle: Dateien werden regelmäßig gelöscht, das Sticky-Bit schützt vor fremden Zugriffen |
 | `/opt`, `/srv` | Platz für Zusatzprogramme (`opt` = optional) bzw. Serverdienste (`srv` = service) |
 
 :::note
-`/proc` und `/sys` erscheinen wie Ordner, sind aber keine. Löschen kannst du darin nichts (die „Dateien" existieren nur als Ansicht des Kernels), und ihr Inhalt ändert sich live mit dem System. Fassen wir es so zusammen: `/etc` liest man, um das System zu **verstehen** — `/proc` liest man, um es beim **Arbeiten** zu beobachten.
+`/proc` und `/sys` erscheinen wie Ordner, sind aber keine. Löschen kannst du darin nichts (die „Dateien" existieren nur als Ansicht des Kernels), und ihr Inhalt ändert sich live mit dem System. Fassen wir es so zusammen: `/etc` liest man, um das System zu **verstehen**, `/proc` liest man, um es beim **Arbeiten** zu beobachten.
 :::
 
 ## Aufgaben
 
 <Task title="Aufgabe 1: Die Karte des Systems lesen">
 
-1. Liste die Wurzel (`ls /`) und trage zu jedem Verzeichnis aus der Landkarte oben in deine Notiz ein, was dort liegt — nur stichwortartig.
+1. Liste die Wurzel (`ls /`) und trage zu jedem Verzeichnis aus der Landkarte oben in deine Notiz ein, was dort liegt, nur stichwortartig.
 2. Prüfe zwei Behauptungen direkt: Sind `bin` und `sbin` in der Wurzel eigene Ordner oder Verknüpfungen? Wohin zeigen sie?
-3. Welcher der gelisteten Ordner dürfte auf einem Server *nicht* fehlen, wenn der Rechner ohne grafische Oberfläche läuft — und warum ist `/home` dort trotzdem nötig?
+3. Welcher der gelisteten Ordner dürfte auf einem Server *nicht* fehlen, wenn der Rechner ohne grafische Oberfläche läuft und warum ist `/home` dort trotzdem nötig?
 
 <Hint level={1}>
-`ls -la /` zeigt hinter den Namen, ob es Verzeichnisse (`d`) oder Verknüpfungen (`l`) sind, und mit dem Pfeil das Ziel. Die Landkarte oben ist dein Spickzettel — die Aufgabe ist das *Wiederfinden*.
+`ls -la /` zeigt hinter den Namen, ob es Verzeichnisse (`d`) oder Verknüpfungen (`l`) sind, und mit dem Pfeil das Ziel. Die Landkarte oben ist dein Spickzettel, die Aufgabe ist das *Wiederfinden*.
 </Hint>
 
 <Solution>
@@ -86,7 +86,7 @@ Du übernimmst einen Server von einem Kollegen, der in Urlaub gegangen ist. Er h
 ls -la /
 ```
 
-Typisch steht in der Wurzel für fast alle Systeme dieselbe Grundmenge: `bin boot dev etc home lib lib64 media mnt opt proc root run sbin srv sys tmp usr var`. Auf modernen Systemen sind `bin → usr/bin` und `sbin → usr/sbin` (und oft auch `lib`) nur noch symbolische Verknüpfungen: Die Trennung („Programme für alle" vs. „für die Verwaltung") ist ein historisches Erbe aus Zeiten knapper Platten — die Programme selbst liegen heute alle unter `/usr`.
+Typisch steht in der Wurzel für fast alle Systeme dieselbe Grundmenge: `bin boot dev etc home lib lib64 media mnt opt proc root run sbin srv sys tmp usr var`. Auf modernen Systemen sind `bin → usr/bin` und `sbin → usr/sbin` (und oft auch `lib`) nur noch symbolische Verknüpfungen: Die Trennung („Programme für alle" vs. „für die Verwaltung") ist ein historisches Erbe aus Zeiten knapper Platten, die Programme selbst liegen heute alle unter `/usr`.
 
 Der Server braucht `/home` auch ohne Desktop: Dort wohnen die Konten der Administratoren und Dienstbenutzer, ihre Konfigurationen (Punktdateien, nächste Aufgabe) und Arbeitsdaten. `/root` bleibt daneben das private Home des Systemverwalters.
 
@@ -96,7 +96,7 @@ Der Server braucht `/home` auch ohne Desktop: Dort wohnen die Konten der Adminis
 
 <Task title="Aufgabe 2: In /etc nachschauen">
 
-Beantworte aus `/etc` — nur lesend:
+Beantworte aus `/etc`, nur lesend:
 
 1. Wie heißt dieser Rechner? In welcher Datei steht das?
 2. Welche Distribution läuft hier, in welcher Version?
@@ -104,7 +104,7 @@ Beantworte aus `/etc` — nur lesend:
 4. Wie viele Benutzerkonten gibt es (Datei zählen genügt)?
 
 <Hint level={1}>
-Drei Dateien in dieser Einheit sind deine Antwortquellen: `hostname`, `os-release` und `shells`. Zählen kannst du mit `grep -c x datei`-artigem Vorgehen — oder die Datei einfach ab Zeile zu Zeile lesen.
+Drei Dateien in dieser Einheit sind deine Antwortquellen: `hostname`, `os-release` und `shells`. Zählen kannst du mit `grep -c x datei`-artigem Vorgehen, oder die Datei einfach ab Zeile zu Zeile lesen.
 </Hint>
 
 <Solution>
@@ -116,20 +116,20 @@ cat /etc/shells          # /bin/sh, /bin/bash, /bin/ash ...
 grep -c . /etc/passwd    # jede nichtleere Zeile = ein Konto
 ```
 
-`/etc` ist fast ein reines Textarchiv: Einstellungen, die ein Mensch lesen und ändern kann (meist mit `sudo` und Editor). Die `passwd`-Datei kennst du aus der Benutzer-Einheit: Namen, UIDs, Homes, Shells — nur die Passwort-Hashes fehlen hier bewusst (sie liegen in `/etc/shadow`, nur für root lesbar).
+`/etc` ist fast ein reines Textarchiv: Einstellungen, die ein Mensch lesen und ändern kann (meist mit `sudo` und Editor). Die `passwd`-Datei kennst du aus der Benutzer-Einheit: Namen, UIDs, Homes, Shells, nur die Passwort-Hashes fehlen hier bewusst (sie liegen in `/etc/shadow`, nur für root lesbar).
 
 </Solution>
 
 </Task>
 
-<Task title="Aufgabe 3: /var durchsuchen — wo wächst was?">
+<Task title="Aufgabe 3: /var durchsuchen, wo wächst was?">
 
 1. Welche Unterordner hat `/var`? Welche sind auf deinem System am größten (`du -sh /var/* | sort -h`)?
 2. Was liegt typischerweise in `/var/log`? Langsam: Was würde passieren, wenn dieser Ordner vollläuft?
-3. Wofür ist `/var/tmp` gedacht — und wie unterscheidet es sich von `/tmp`?
+3. Wofür ist `/var/tmp` gedacht und wie unterscheidet es sich von `/tmp`?
 
 <Hint level={1}>
-`du -sh` fasst die Größe pro Ordner zusammen; `sort -h` ordnet nach Größe lesbar. Die meisten Systeme schreiben hier ihre Tagebücher — alles, was wächst, landet in `/var`.
+`du -sh` fasst die Größe pro Ordner zusammen; `sort -h` ordnet nach Größe lesbar. Die meisten Systeme schreiben hier ihre Tagebücher, alles, was wächst, landet in `/var`.
 </Hint>
 
 <Solution>
@@ -140,9 +140,9 @@ du -sh /var/* 2>/dev/null | sort -h
 ls -la /var/log | head
 ```
 
-Typisch dominieren `log` (Tagebücher der Dienste), `cache` (zwischengespeicherte Pakete) und `lib` (Zustandsdaten von Diensten wie Datenbanken). Läuft `/var/log` voll, weil ein Dienst endlos Meldungen schreibt, ist die volle Platte oft nur die *Folge*: Die Ursache steht in genau den Logs, die Platz fressen — erst lesen (und den Verursacher stoppen), dann aufräumen.
+Typisch dominieren `log` (Tagebücher der Dienste), `cache` (zwischengespeicherte Pakete) und `lib` (Zustandsdaten von Diensten wie Datenbanken). Läuft `/var/log` voll, weil ein Dienst endlos Meldungen schreibt, ist die volle Platte oft nur die *Folge*: Die Ursache steht in genau den Logs, die Platz fressen, erst lesen (und den Verursacher stoppen), dann aufräumen.
 
-`/var/tmp` ist wie `/tmp` ein Arbeitsbereich, wird aber **nicht** bei jedem Neustart geleert und darf länger liegen bleiben — gedacht für Dateien, die ein Programm über Stunden oder Tage braucht. `/tmp` dagegen räumt das System regelmäßig auf (beim Booten oder nach Alter) und trägt deshalb das Sticky-Bit.
+`/var/tmp` ist wie `/tmp` ein Arbeitsbereich, wird aber **nicht** bei jedem Neustart geleert und darf länger liegen bleiben, gedacht für Dateien, die ein Programm über Stunden oder Tage braucht. `/tmp` dagegen räumt das System regelmäßig auf (beim Booten oder nach Alter) und trägt deshalb das Sticky-Bit.
 
 Im Browser-Linux ist `/var` entsprechend klein: Das System lebt aus dem Speicher, Logs entstehen kaum. Die *Rollen* der Ordner sind trotzdem identisch.
 
@@ -150,15 +150,15 @@ Im Browser-Linux ist `/var` entsprechend klein: Das System lebt aus dem Speicher
 
 </Task>
 
-<Task title="Aufgabe 4: Was keine echten Dateien sind — /proc, /sys, /dev">
+<Task title="Aufgabe 4: Was keine echten Dateien sind, /proc, /sys, /dev">
 
 1. Lies den Kernel von `/proc/version` und die Last aus `/proc/loadavg` ab. Wie unterscheiden sich deren Inhalte von einer normalen Textdatei?
 2. Nenne drei Einträge in `/dev` und sag, was ein Programm mit ihnen „spricht" (Tipp: `null` schluckt alles, `zero` liefert Nullbytes).
 3. Liste die Netzwerkschnittstellen auf zwei Wegen: `ls /sys/class/net` und `ip addr`. Woher weiß der Kernel, was es in `/sys/class/net` gibt?
-4. Versuche, eine Datei in `/proc` zu löschen. Was meldet das System — und warum ist das gut so?
+4. Versuche, eine Datei in `/proc` zu löschen. Was meldet das System und warum ist das gut so?
 
 <Hint level={1}>
-`/proc` und `/sys` sind Dateisysteme, die der Kernel aus seinem Inneren erzeugt (procfs/sysfs) — sie stehen in `mount`/`df` als eigene Dateisysteme. `ls /dev` zeigt die Gerätedateien, darunter die serielle Konsole des Browser-Linux (`ttyS0`).
+`/proc` und `/sys` sind Dateisysteme, die der Kernel aus seinem Inneren erzeugt (procfs/sysfs), sie stehen in `mount`/`df` als eigene Dateisysteme. `ls /dev` zeigt die Gerätedateien, darunter die serielle Konsole des Browser-Linux (`ttyS0`).
 </Hint>
 
 <Solution>
@@ -172,9 +172,9 @@ rm /proc/version
 # rm: cannot remove '/proc/version': Operation not permitted (o. ä.)
 ```
 
-`/proc/version` liefert beim Lesen eine vom Kernel frisch gebaute Zeile (Kernel-Version, Compiler, Bauzeit) — die „Datei" belegt keinen Speicherplatz. `/dev/null` ist das berühmte Nichts: alles hineingeschriebene verschwindet; `/dev/zero` liefert endlos Nullbytes. Systemaufrufe wie `echo test > /dev/null` oder `head -c 1000 /dev/zero` nutzen genau das.
+`/proc/version` liefert beim Lesen eine vom Kernel frisch gebaute Zeile (Kernel-Version, Compiler, Bauzeit), die „Datei" belegt keinen Speicherplatz. `/dev/null` ist das berühmte Nichts: alles hineingeschriebene verschwindet; `/dev/zero` liefert endlos Nullbytes. Systemaufrufe wie `echo test > /dev/null` oder `head -c 1000 /dev/zero` nutzen genau das.
 
-`/sys/class/net` spiegelt die Geräteklassen des Kernels: Was `ip addr` als Schnittstellen meldet (oft `lo` und `eth0`), taucht hier als Ordner auf — der Kernel selbst hat diese Ansicht gebaut, nicht irgendeine Anwendung. Löschen in `/proc` schlägt fehl, weil es nichts zu löschen gibt: Die Einträge entstehen beim Lesen on-the-fly und gehören dem Kernel. Schreibzugriffe auf manche `/sys`-Dateien sind dagegen echte *Steuerung* des Kernels (z. B. LED-Helligkeit) — die Admin-Werkzeuge dazu laufen über genau diese Dateien.
+`/sys/class/net` spiegelt die Geräteklassen des Kernels: Was `ip addr` als Schnittstellen meldet (oft `lo` und `eth0`), taucht hier als Ordner auf, der Kernel selbst hat diese Ansicht gebaut, nicht irgendeine Anwendung. Löschen in `/proc` schlägt fehl, weil es nichts zu löschen gibt: Die Einträge entstehen beim Lesen on-the-fly und gehören dem Kernel. Schreibzugriffe auf manche `/sys`-Dateien sind dagegen echte *Steuerung* des Kernels (z. B. LED-Helligkeit), die Admin-Werkzeuge dazu laufen über genau diese Dateien.
 
 </Solution>
 
@@ -184,11 +184,11 @@ rm /proc/version
 
 1. Zeige alle Einträge in deinem Home-Verzeichnis *inklusive* versteckter Dateien (`ls -la ~`).
 2. Finde alle Punktdateien direkt im Home mit `find`.
-3. Öffne deine persönliche Konfiguration der Shell (`~/.bashrc`, falls vorhanden, sonst `~/.profile`): Was steht drin, und für wen gilt es — nur für dich oder für alle Benutzer?
+3. Öffne deine persönliche Konfiguration der Shell (`~/.bashrc`, falls vorhanden, sonst `~/.profile`): Was steht drin, und für wen gilt es, nur für dich oder für alle Benutzer?
 4. Ändere **nichts**. Erkläre nur: Wo würdest du eine Einstellung eintragen, die für *alle* Benutzer dieses Systems gelten soll?
 
 <Hint level={1}>
-Punktdateien beginnen mit einem Punkt und werden von `ls` ohne `-a` versteckt. Systemweite Shell-Konfiguration steht in `/etc/profile` und `/etc/bash.bashrc` — persönliche dagegen in den Punktdateien im eigenen Home.
+Punktdateien beginnen mit einem Punkt und werden von `ls` ohne `-a` versteckt. Systemweite Shell-Konfiguration steht in `/etc/profile` und `/etc/bash.bashrc`, persönliche dagegen in den Punktdateien im eigenen Home.
 </Hint>
 
 <Solution>
@@ -201,7 +201,7 @@ head -20 ~/.bashrc
 
 Typische Funde: `.bashrc` (persönliche Einstellungen der interaktiven Shell: Aliase, Prompt, Pfade), `.profile` (wird beim Anmelden gelesen), `.lesshst` (Verlauf des Pagers aus der Man-Einheit) oder Anwendungskonfiguration wie `.config/…` im modernen XDG-Stil.
 
-Der Unterschied ist der *Geltungsbereich*: Alles in `<home>/.bashrc` gilt nur für diesen Benutzer; Entsprechendes in `/etc` (z. B. `/etc/profile`, `/etc/bash.bashrc`) gilt systemweit. Wer eine Einstellung für alle setzen will, geht nach `/etc` — wer seine Werkzeuge anpassen will, bleibt im eigenen Home. Verändern würdest du hier nichts, bevor du die Zeilen verstehst: Punktdateien werden bei jeder Shell-Sitzung ausgeführt.
+Der Unterschied ist der *Geltungsbereich*: Alles in `<home>/.bashrc` gilt nur für diesen Benutzer; Entsprechendes in `/etc` (z. B. `/etc/profile`, `/etc/bash.bashrc`) gilt systemweit. Wer eine Einstellung für alle setzen will, geht nach `/etc`, wer seine Werkzeuge anpassen will, bleibt im eigenen Home. Verändern würdest du hier nichts, bevor du die Zeilen verstehst: Punktdateien werden bei jeder Shell-Sitzung ausgeführt.
 
 </Solution>
 

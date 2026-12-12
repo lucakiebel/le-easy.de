@@ -11,17 +11,17 @@
     - RAM besteht aus drehenden Platten, die SSD aus Chips
     - Es gibt keinen Unterschied, nur die Größe zählt
   correct: [0]
-  explanation: "Der Arbeitsspeicher hält die Daten der laufenden Programme — ohne Strom sind sie weg. Die SSD behält System und Dateien dauerhaft, ist aber um Größenordnungen langsamer als RAM. Genau deshalb bootet ein System erst von der Platte in den RAM."
+  explanation: "Der Arbeitsspeicher hält die Daten der laufenden Programme, ohne Strom sind sie weg. Die SSD behält System und Dateien dauerhaft, ist aber um Größenordnungen langsamer als RAM. Genau deshalb bootet ein System erst von der Platte in den RAM."
 
 - type: single
   question: Warum muss der Prozessor zum Mainboard-Sockel passen?
   options:
-    - Mechanisch und elektrisch passen nur zueinander passende Sockel zusammen — falsche Kombination lässt sich nicht einbauen
+    - Mechanisch und elektrisch passen nur zueinander passende Sockel zusammen, falsche Kombination lässt sich nicht einbauen
     - Der Sockel entscheidet, welches Betriebssystem läuft
     - Nur aus optischen Gründen (gleiche Herstellerfarbe)
     - Der Sockel bestimmt die Größe der Festplatte
   correct: [0]
-  explanation: "Jede CPU-Generation hat ihren eigenen Sockel (z. B. AM5 bei AMD, LGA1700 bei Intel). Dazu kommen Chipsatz und RAM-Generation (DDR4/DDR5) — „passt schon irgendwie“ gibt es beim Mainboard nicht, erst recht nicht elektrisch."
+  explanation: "Jede CPU-Generation hat ihren eigenen Sockel (z. B. AM5 bei AMD, LGA1700 bei Intel). Dazu kommen Chipsatz und RAM-Generation (DDR4/DDR5), „passt schon irgendwie“ gibt es beim Mainboard nicht, erst recht nicht elektrisch."
 
 - type: multiple
   question: Welche Komponenten machen unter Linux am häufigsten Ärger? (Mehrfachantwort)
@@ -36,7 +36,7 @@
 - type: single
   question: Was bedeutet `ROTA=0` in der Ausgabe von `lsblk`?
   options:
-    - Das Gerät rotiert nicht — SSD, NVMe oder SD-Karte statt Festplatte
+    - Das Gerät rotiert nicht. SSD, NVMe oder SD-Karte statt Festplatte
     - Das Gerät ist schreibgeschützt
     - Das Gerät ist defekt
     - Die Platte ist verschlüsselt

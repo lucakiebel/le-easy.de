@@ -1,7 +1,7 @@
 - type: gap
   question: Wie heißt die erste Zeile eines Bash-Skripts, die festlegt, welche Shell es ausführt? (z. B. für bash)
   accept: ["#!/bin/bash"]
-  explanation: "Die Shebang `#!/bin/bash` sagt dem System, mit welchem Interpreter die Datei laufen soll. Fehlt sie, rät die Shell — oder der Aufruf mit `sh skript.sh` umgeht die Frage ganz."
+  explanation: "Die Shebang `#!/bin/bash` sagt dem System, mit welchem Interpreter die Datei laufen soll. Fehlt sie, rät die Shell, oder der Aufruf mit `sh skript.sh` umgeht die Frage ganz."
 
 - type: single
   question: Was passiert, wenn du ein Skript ohne vorheriges `chmod +x` als `./skript.sh` startest?
@@ -11,7 +11,7 @@
     - Die Datei wird automatisch ausführbar gemacht
     - Der Editor wird gestartet
   correct: [0]
-  explanation: "Eine frisch geschriebene Datei hat kein Ausführungsrecht. `chmod +x skript.sh` setzt es einmalig — danach startet `./skript.sh`. Alternativ geht `sh skript.sh`, dann liest die Shell das Skript selbst ein."
+  explanation: "Eine frisch geschriebene Datei hat kein Ausführungsrecht. `chmod +x skript.sh` setzt es einmalig, danach startet `./skript.sh`. Alternativ geht `sh skript.sh`, dann liest die Shell das Skript selbst ein."
 
 - type: multiple
   question: Was bedeuten die Sondervariablen in einem Skript? (Mehrfachantwort)
@@ -21,7 +21,7 @@
     - "$# ist die Anzahl der Argumente"
     - "$? ist immer der Dateiname des Skripts"
   correct: [0, 1, 2]
-  explanation: "$0 Aufrufname, $1…$9 die Argumente, $@ alle zusammen, $# ihre Anzahl — und $? ist der Exit-Code des letzten Befehls, nicht der Dateiname. $0 zu kennen ist nützlich für Hilfemeldungen wie „Aufruf: $0 NAME\"."
+  explanation: "$0 Aufrufname, $1…$9 die Argumente, $@ alle zusammen, $# ihre Anzahl und $? ist der Exit-Code des letzten Befehls, nicht der Dateiname. $0 zu kennen ist nützlich für Hilfemeldungen wie „Aufruf: $0 NAME\"."
 
 - type: single
   question: Warum schreibst du in Befehlen `mkdir -p "$HOME/projekte/$name"` statt ohne Quotes?
@@ -31,7 +31,7 @@
     - Quotes sind unter Linux für Pfade Pflicht
     - Ohne Quotes würde mkdir langsamer laufen
   correct: [0]
-  explanation: "Die Shell zerlegt unquotierte Variablenwerte an Leerzeichen zu mehreren Wörtern — aus `Mein Projekt` werden zwei mkdir-Ziele. In Quotes bleibt der Wert ein einziges Argument. Diese eine Gewohnheit verhindert die meisten Skriptfehler."
+  explanation: "Die Shell zerlegt unquotierte Variablenwerte an Leerzeichen zu mehreren Wörtern, aus `Mein Projekt` werden zwei mkdir-Ziele. In Quotes bleibt der Wert ein einziges Argument. Diese eine Gewohnheit verhindert die meisten Skriptfehler."
 
 - type: single
   question: Was bewirkt `exit 1` in einem Skript?
@@ -41,7 +41,7 @@
     - Der nächste Befehl wird übersprungen, dann geht es weiter
     - Das Skript wird aus der Datei gelöscht
   correct: [0]
-  explanation: "`exit` beendet das Skript mit dem angegebenen Code — 0 ist Erfolg, alles andere ein Fehler. Ablesen kannst du ihn danach mit `echo $?`. Ein Skript, das bei Fehlern 1 meldet, kann von anderen Skripten und cron zuverlässig beurteilt werden."
+  explanation: "`exit` beendet das Skript mit dem angegebenen Code, 0 ist Erfolg, alles andere ein Fehler. Ablesen kannst du ihn danach mit `echo $?`. Ein Skript, das bei Fehlern 1 meldet, kann von anderen Skripten und cron zuverlässig beurteilt werden."
 
 - type: gap
   question: Welcher Befehl startet eine Endlosschleife-Abfrage, die einen Namen in die Variable `name` liest und mit einem Prompt arbeitet?
@@ -56,4 +56,4 @@
     - Es macht das Skript automatisch ausführbar
     - Es löscht alle Variablen beim Start
   correct: [0]
-  explanation: "Ohne `set -e` läuft ein Skript nach einem Fehler einfach weiter und meldet am Ende oft Erfolg — der Fehler bleibt unsichtbar. Mit `set -e` (oder gezieltem `|| exit 1`) stoppt es an der fehlerhaften Zeile und gibt deren Code weiter."
+  explanation: "Ohne `set -e` läuft ein Skript nach einem Fehler einfach weiter und meldet am Ende oft Erfolg, der Fehler bleibt unsichtbar. Mit `set -e` (oder gezieltem `|| exit 1`) stoppt es an der fehlerhaften Zeile und gibt deren Code weiter."

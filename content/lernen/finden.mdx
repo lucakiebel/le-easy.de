@@ -17,18 +17,18 @@ import Quiz from '@components/Quiz.astro';
 import Solution from '@components/Solution.astro';
 import Task from '@components/Task.astro';
 
-Irgendwo auf der Platte liegt die Datei — aber in welchem Ordner? Linux kennt dafür zwei Antworten: **`find` durchsucht das Dateisystem live** nach Namen und Eigenschaften, und **`grep` durchsucht Dateiinhalte** nach Text. In dieser Einheit jagst du in einem kleinen Quellcode-Projekt erst nach Dateinamen, dann nach einer Funktion im Text.
+Irgendwo auf der Platte liegt die Datei, aber in welchem Ordner? Linux kennt dafür zwei Antworten: **`find` durchsucht das Dateisystem live** nach Namen und Eigenschaften, und **`grep` durchsucht Dateiinhalte** nach Text. In dieser Einheit jagst du in einem kleinen Quellcode-Projekt erst nach Dateinamen, dann nach einer Funktion im Text.
 
 <Classroom
   duration="1 bis 2 Unterrichtsstunden"
   groupFormat="Partnerarbeit"
-  presentation="Jedes Paar präsentiert eine seiner Suchen: Befehl, Trefferzahl und einen Treffer, der es eingestellt hat — inklusive Begründung, warum ein Treffer falscher Alarm ist."
+  presentation="Jedes Paar präsentiert eine seiner Suchen: Befehl, Trefferzahl und einen Treffer, der es eingestellt hat, inklusive Begründung, warum ein Treffer falscher Alarm ist."
   evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
 />
 
 ## Szenario
 
-Du schaust dir den Quellcode eines freien Projekts an, das du erweitern möchtest. Das Projekt liegt in `~/quellcode` — aber statt dich durch jeden Ordner zu klicken, willst du gezielt fragen: *Welche C-Dateien gibt es? Wo steht die `main`-Funktion?* Genau das beantworten `find` und `grep` in Sekunden.
+Du schaust dir den Quellcode eines freien Projekts an, das du erweitern möchtest. Das Projekt liegt in `~/quellcode`, aber statt dich durch jeden Ordner zu klicken, willst du gezielt fragen: *Welche C-Dateien gibt es? Wo steht die `main`-Funktion?* Genau das beantworten `find` und `grep` in Sekunden.
 
 ## Vorbereitung
 
@@ -57,23 +57,23 @@ Du schaust dir den Quellcode eines freien Projekts an, das du erweitern möchtes
 | `find START -mtime -1` | nur Dateien, geändert in den letzten 24 Stunden |
 | `grep -rn 'text' START` | sucht in allen Dateien rekursiv nach Text, zeigt Zeilennummern (`-n`) |
 | `grep -rl 'text' START` | zeigt nur Dateinamen mit Treffern (`-l` statt Zeilen) |
-| `grep -rnw 'text' START` | nur ganze Wörter (`-w`) — keine Teiltreffer in anderen Wörtern |
+| `grep -rnw 'text' START` | nur ganze Wörter (`-w`), keine Teiltreffer in anderen Wörtern |
 | `grep -rni 'text' START` | ohne Rücksicht auf Groß-/Kleinschreibung (`-i`) |
 
 :::caution
-`find` braucht einen Startpunkt. Ohne Angabe sucht es ab dem aktuellen Verzeichnis (`.`) — das ist oft mehr, als du willst, und auf dem eigenen System kann es lange dauern. Nenne den Start gleich mit, etwa `find ~/quellcode`.
+`find` braucht einen Startpunkt. Ohne Angabe sucht es ab dem aktuellen Verzeichnis (`.`), das ist oft mehr, als du willst, und auf dem eigenen System kann es lange dauern. Nenne den Start gleich mit, etwa `find ~/quellcode`.
 :::
 
 ## Aufgaben
 
 <Task title="Aufgabe 1: Nach Namen suchen">
 
-1. Wie viele C-Dateien (Endung `.c`) gibt es im Projekt? Liste sie auf — sortiert.
+1. Wie viele C-Dateien (Endung `.c`) gibt es im Projekt? Liste sie auf, sortiert.
 2. Welche Dateien heißen irgendwo im Projekt `*.h`?
 3. Zähle alle Dateien im Projekt (ohne Verzeichnisse) in einer Zahl.
 
 <Hint level={1}>
-Das Muster in Anführungszeichen gehört zur `-name`-Option: `find ~/quellcode -name '*.c'`. Ohne die Quotes würde die Shell die `*.c` selbst expandieren — im aktuellen Verzeichnis. Sortieren kannst du die Ausgabe mit `| sort` dahinter, zählen mit `| wc -l`.
+Das Muster in Anführungszeichen gehört zur `-name`-Option: `find ~/quellcode -name '*.c'`. Ohne die Quotes würde die Shell die `*.c` selbst expandieren, im aktuellen Verzeichnis. Sortieren kannst du die Ausgabe mit `| sort` dahinter, zählen mit `| wc -l`.
 </Hint>
 
 <Solution>
@@ -84,7 +84,7 @@ find ~/quellcode -name '*.h'            # include/config.h, include/helper.h
 find ~/quellcode -type f | wc -l        # alle Dateien zählen, Verzeichnisse ausgeschlossen
 ```
 
-`find` gibt die Treffer in der Reihenfolge aus, wie es das Verzeichnis abarbeitet — deshalb das `| sort` für eine ruhige Liste. Der Joker `*` im `-name`-Muster steht für „beliebig viele Zeichen". Wichtig sind die Anführungszeichen: Ohne sie würde die Shell `*.c` noch vor dem Aufruf von `find` durch die Dateinamen des *aktuellen* Verzeichnisses ersetzen — ein Klassiker, der Suchen still verfälscht.
+`find` gibt die Treffer in der Reihenfolge aus, wie es das Verzeichnis abarbeitet, deshalb das `| sort` für eine ruhige Liste. Der Joker `*` im `-name`-Muster steht für „beliebig viele Zeichen". Wichtig sind die Anführungszeichen: Ohne sie würde die Shell `*.c` noch vor dem Aufruf von `find` durch die Dateinamen des *aktuellen* Verzeichnisses ersetzen, ein Klassiker, der Suchen still verfälscht.
 
 </Solution>
 
@@ -92,7 +92,7 @@ find ~/quellcode -type f | wc -l        # alle Dateien zählen, Verzeichnisse au
 
 <Task title="Aufgabe 2: Nach Kriterien suchen">
 
-1. Finde alle Header-Dateien, deren Name `helper` enthält — egal ob groß oder klein geschrieben.
+1. Finde alle Header-Dateien, deren Name `helper` enthält, egal ob groß oder klein geschrieben.
 2. Finde alle Dateien im Projekt, die größer als 200 Byte sind.
 3. Kombiniere: Finde alle *Textdateien* (`.txt`), die heute geändert wurden.
 
@@ -108,7 +108,7 @@ find ~/quellcode -type f -size +200c
 find ~/quellcode -name '*.txt' -mtime -1
 ```
 
-Bei `-size` zählt die Einheit: Ohne Buchstabe sind es 512-Byte-Blöcke, `c` sind Bytes, `k` KiB. `-mtime -1` heißt „geändert vor weniger als einem Tag" — unsere frisch angelegten Dateien erfüllen das. Die Kombination `-name '*.txt' -mtime -1` liefert nur Treffer, die *beide* Bedingungen erfüllen. Ein ODER geht mit `-o`, ist in der Praxis selten nötig — Übung macht den Unterschied bewusst: Vergleiche kurz, wie viele Treffer `-o` statt der UND-Verknüpfung ergäbe.
+Bei `-size` zählt die Einheit: Ohne Buchstabe sind es 512-Byte-Blöcke, `c` sind Bytes, `k` KiB. `-mtime -1` heißt „geändert vor weniger als einem Tag", unsere frisch angelegten Dateien erfüllen das. Die Kombination `-name '*.txt' -mtime -1` liefert nur Treffer, die *beide* Bedingungen erfüllen. Ein ODER geht mit `-o`, ist in der Praxis selten nötig. Übung macht den Unterschied bewusst: Vergleiche kurz, wie viele Treffer `-o` statt der UND-Verknüpfung ergäbe.
 
 </Solution>
 
@@ -119,11 +119,11 @@ Bei `-size` zählt die Einheit: Ohne Buchstabe sind es 512-Byte-Blöcke, `c` sin
 Im Projekt steht irgendwo der Einstieg. Finde ihn:
 
 1. Suche in allen Dateien nach dem Text `main`. Wie viele Treffer gibt es, in welchen Dateien?
-2. Suche nur nach dem *ganzen Wort* `main` — und erkläre den Unterschied zu Aufgabe 3.1 an einem konkreten Treffer.
+2. Suche nur nach dem *ganzen Wort* `main` und erkläre den Unterschied zu Aufgabe 3.1 an einem konkreten Treffer.
 3. Suche ohne Rücksicht auf Groß-/Kleinschreibung nach `main` und zähle die Dateien (nicht Zeilen), die mindestens einen Treffer haben.
 
 <Hint level={1}>
-`grep -rn 'main' ~/quellcode` zeigt die Zeilen mit Treffern an. Die Option `-w` verlangt Wortgrenzen — in `domain` steckt `main` nur als Teil, das ist ein Fehlalarm.
+`grep -rn 'main' ~/quellcode` zeigt die Zeilen mit Treffern an. Die Option `-w` verlangt Wortgrenzen, in `domain` steckt `main` nur als Teil, das ist ein Fehlalarm.
 </Hint>
 
 <Solution>
@@ -136,7 +136,7 @@ grep -rn 'main' ~/quellcode
 # docs/readme.txt: ... der main-Zweig ist stabil.
 
 grep -rnw 'main' ~/quellcode
-# Nur: int main(void), def main() und der main-Zweig — "domain" faellt weg
+# Nur: int main(void), def main() und der main-Zweig, "domain" faellt weg
 
 grep -rni 'main' ~/quellcode
 # Zusaetzlich src/helper.c mit "Main-Class" (Großschreibung)
@@ -144,7 +144,7 @@ grep -rni 'main' ~/quellcode
 grep -rl 'main' ~/quellcode    # nur Dateinamen statt Zeilen
 ```
 
-Drei Lektionen stecken in den Treffern: **`domain` enthält `main`** — wer blind sucht, findet Netzwerk-Code statt der Einsprungsstelle; `-w` räumt das auf. **Großschreibung schützt nicht vor Verwechslung**: `Main-Class` im Kommentar ist ein Treffer für `grep -i`, aber kein Code. Und **die Trefferdatei ist nicht der Trefferinhalt**: `-l` listet nur Namen — praktisch für Folgeschritte wie `grep -rl ... | xargs ...`.
+Drei Lektionen stecken in den Treffern: **`domain` enthält `main`**, wer blind sucht, findet Netzwerk-Code statt der Einsprungsstelle; `-w` räumt das auf. **Großschreibung schützt nicht vor Verwechslung**: `Main-Class` im Kommentar ist ein Treffer für `grep -i`, aber kein Code. Und **die Trefferdatei ist nicht der Trefferinhalt**: `-l` listet nur Namen, praktisch für Folgeschritte wie `grep -rl ... | xargs ...`.
 
 </Solution>
 
@@ -154,21 +154,21 @@ Drei Lektionen stecken in den Treffern: **`domain` enthält `main`** — wer bli
 
 Auf vielen Systemen gibt es zusätzlich `locate`. Prüfe auf deinem System mit `command -v locate`, ob es vorhanden ist, und beantworte:
 
-1. Wie arbeitet `locate` anders als `find` — und warum ist es deutlich schneller?
+1. Wie arbeitet `locate` anders als `find` und warum ist es deutlich schneller?
 2. Welchen Nachteil erkauft man sich dafür? Welche Datei fehlt bei einer Suche nach einer gerade erst angelegten Datei?
 3. Wann nimmst du welches Werkzeug?
 
 <Hint level={1}>
-`locate` durchsucht keine Ordner — es fragt eine vorberechnete Datenbank ab, die ein Dienst regelmäßig (typisch nachts) neu aufbaut.
+`locate` durchsucht keine Ordner, es fragt eine vorberechnete Datenbank ab, die ein Dienst regelmäßig (typisch nachts) neu aufbaut.
 </Hint>
 
 <Solution>
 
-`locate` arbeitet gegen eine Index-Datenbank (`/var/lib/mlocate/mlocate.db` bzw. bei plocate die eigene Datenbank), die ein Hintergrunddienst regelmäßig aus dem Dateisystem erzeugt. Die Suche ist deshalb fast augenblicklich — sie muss nur noch im Index nachschlagen statt jeden Ordner zu durchlaufen.
+`locate` arbeitet gegen eine Index-Datenbank (`/var/lib/mlocate/mlocate.db` bzw. bei plocate die eigene Datenbank), die ein Hintergrunddienst regelmäßig aus dem Dateisystem erzeugt. Die Suche ist deshalb fast augenblicklich, sie muss nur noch im Index nachschlagen statt jeden Ordner zu durchlaufen.
 
-Der Preis: **Die Datenbank kennt nur, was beim letzten Aufbau existierte.** Eine eben erzeugte Datei findet `locate` nicht, eine eben gelöschte zeigt er noch als Treffer. Mit `sudo updatedb` kannst du den Index von Hand neu aufbauen lassen — das kostet wieder Zeit. `find` dagegen fragt das Dateisystem live: immer aktuell, dafür langsamer bei großen Bäumen.
+Der Preis: **Die Datenbank kennt nur, was beim letzten Aufbau existierte.** Eine eben erzeugte Datei findet `locate` nicht, eine eben gelöschte zeigt er noch als Treffer. Mit `sudo updatedb` kannst du den Index von Hand neu aufbauen lassen, das kostet wieder Zeit. `find` dagegen fragt das Dateisystem live: immer aktuell, dafür langsamer bei großen Bäumen.
 
-Merksatz: `find` für Verlässlichkeit und Kriterien (Größe, Zeit, Typ), `locate` für die blitzschnelle Namenssuche zwischendurch. Im Browser-Linux ist `locate` nicht installiert — dort bleibt `find` das Werkzeug der Wahl.
+Merksatz: `find` für Verlässlichkeit und Kriterien (Größe, Zeit, Typ), `locate` für die blitzschnelle Namenssuche zwischendurch. Im Browser-Linux ist `locate` nicht installiert, dort bleibt `find` das Werkzeug der Wahl.
 
 </Solution>
 

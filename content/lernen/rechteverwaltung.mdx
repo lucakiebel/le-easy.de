@@ -17,12 +17,12 @@ import Quiz from '@components/Quiz.astro';
 import Solution from '@components/Solution.astro';
 import Task from '@components/Task.astro';
 
-Jede Datei und jeder Ordner unter Linux gehört einem Benutzer und einer Gruppe — und trägt neun Rechtebits: Lesen, Schreiben, Ausführen, je einmal für Besitzer, Gruppe und alle anderen. Wer diese Bits lesen und setzen kann, baut Ordnerstrukturen, in denen jede Abteilung nur sieht, was sie braucht. Diese Einheit richtet genau das für eine Autowerkstatt ein.
+Jede Datei und jeder Ordner unter Linux gehört einem Benutzer und einer Gruppe und trägt neun Rechtebits: Lesen, Schreiben, Ausführen, je einmal für Besitzer, Gruppe und alle anderen. Wer diese Bits lesen und setzen kann, baut Ordnerstrukturen, in denen jede Abteilung nur sieht, was sie braucht. Diese Einheit richtet genau das für eine Autowerkstatt ein.
 
 <Classroom
   duration="2 Unterrichtsstunden"
   groupFormat="Partnerarbeit"
-  presentation="Jedes Paar zeigt seine Ordnerrechte mit ls -ld und demonstriert Zugriff als Bob und als Susan — erlaubt und verweigert."
+  presentation="Jedes Paar zeigt seine Ordnerrechte mit ls -ld und demonstriert Zugriff als Bob und als Susan, erlaubt und verweigert."
   evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
 />
 
@@ -34,13 +34,13 @@ Die Autowerkstatt Carfix GmbH bekommt einen Linux-Server. Vier Mitarbeiter: Bob 
 
 <EnvTabs>
   <Fragment slot="browser">
-    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. Du brauchst `sudo` für Gruppen, Benutzer und die Ordner unter `/srv` — im Browser-Linux läuft es ohne Passwortabfrage. **Zurücksetzen** im Terminal-Panel stellt den Anfangszustand wieder her.
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. Du brauchst `sudo` für Gruppen, Benutzer und die Ordner unter `/srv`, im Browser-Linux läuft es ohne Passwortabfrage. **Zurücksetzen** im Terminal-Panel stellt den Anfangszustand wieder her.
   </Fragment>
   <Fragment slot="pi">
     Öffne auf dem Raspberry Pi das Terminal. `sudo` fragt nach deinem Passwort. Richte die Struktur nur auf einem Testsystem ein, nicht im Schulproduktivsystem.
   </Fragment>
   <Fragment slot="own">
-    Öffne das Terminal deiner Distribution. Bitte nur in einer VM oder auf einem Testsystem üben — die angelegten Benutzer und Rechte unter `/srv/firma` sind zum Üben gedacht.
+    Öffne das Terminal deiner Distribution. Bitte nur in einer VM oder auf einem Testsystem üben, die angelegten Benutzer und Rechte unter `/srv/firma` sind zum Üben gedacht.
   </Fragment>
 </EnvTabs>
 
@@ -55,8 +55,8 @@ Die Autowerkstatt Carfix GmbH bekommt einen Linux-Server. Vier Mitarbeiter: Bob 
 ```
 
 - Zeichen 1: Dateityp (`-` Datei, `d` Verzeichnis, `l` Verknüpfung)
-- Dann drei Dreiergruppen für **Besitzer**, **Gruppe** und **Andere**, je `r` (lesen), `w` (schreiben), `x` (ausführen — bei Verzeichnissen: hineinwechseln und auflisten)
-- In der Ausführungs-Spalte der Gruppe bzw. Anderen kann statt `x` ein `s` bzw. `t` stehen: **Sonderbits**. Das `s` in der Gruppen-Position (setgid) heißt: Neue Dateien im Ordner erben die Gruppe des Ordners. Das `t` in der Anderen-Position (Sticky-Bit) heißt: Im Ordner darf jeder seine *eigenen* Dateien löschen — fremde nicht, auch wenn er Schreibrecht auf den Ordner hat.
+- Dann drei Dreiergruppen für **Besitzer**, **Gruppe** und **Andere**, je `r` (lesen), `w` (schreiben), `x` (ausführen, bei Verzeichnissen: hineinwechseln und auflisten)
+- In der Ausführungs-Spalte der Gruppe bzw. Anderen kann statt `x` ein `s` bzw. `t` stehen: **Sonderbits**. Das `s` in der Gruppen-Position (setgid) heißt: Neue Dateien im Ordner erben die Gruppe des Ordners. Das `t` in der Anderen-Position (Sticky-Bit) heißt: Im Ordner darf jeder seine *eigenen* Dateien löschen, fremde nicht, auch wenn er Schreibrecht auf den Ordner hat.
 
 Zahlenkodierung: `r`=4, `w`=2, `x`=1, je Stelle summiert. Die Kurzschreibweise:
 
@@ -66,7 +66,7 @@ Zahlenkodierung: `r`=4, `w`=2, `x`=1, je Stelle summiert. Die Kurzschreibweise:
 | `664` | Besitzer rw-, Gruppe rw-, Andere r-- |
 | `770` | Besitzer und Gruppe alles, Andere nichts |
 | `2770` | wie 770, plus setgid (Gruppe vererbt sich) |
-| `1777` | alle alles, plus Sticky-Bit — wie bei `/tmp` |
+| `1777` | alle alles, plus Sticky-Bit, wie bei `/tmp` |
 
 ## Die wichtigsten Befehle
 
@@ -78,13 +78,13 @@ Zahlenkodierung: `r`=4, `w`=2, `x`=1, je Stelle summiert. Die Kurzschreibweise:
 | `chmod g+s ordner` / `chmod +t ordner` | setgid- bzw. Sticky-Bit setzen |
 | `sudo chgrp gruppe pfad` | Gruppe des Pfads ändern |
 | `sudo chown benutzer:gruppe pfad` | Besitzer und Gruppe in einem Schritt ändern |
-| `sudo -u bob befehl` | Befehl als Benutzer `bob` ausführen — der Härtetest für Rechte |
+| `sudo -u bob befehl` | Befehl als Benutzer `bob` ausführen, der Härtetest für Rechte |
 
 ## Aufgaben
 
 <Task title="Aufgabe 1: Gruppen, Benutzer und die Ordnerstruktur">
 
-1. Lege die Gruppen `mitarbeiter`, `werkstatt` und `verwaltung` an. Lege die Benutzer `bob`, `peter` (Werkstatt) sowie `alice` und `susan` (Verwaltung) an — alle mit Primärgruppe `mitarbeiter`, dazu als Sekundärgruppe ihre Abteilung.
+1. Lege die Gruppen `mitarbeiter`, `werkstatt` und `verwaltung` an. Lege die Benutzer `bob`, `peter` (Werkstatt) sowie `alice` und `susan` (Verwaltung) an, alle mit Primärgruppe `mitarbeiter`, dazu als Sekundärgruppe ihre Abteilung.
 2. Lege die Ordner `/srv/firma` mit den Unterordnern `mitarbeiter`, `werkstatt` und `verwaltung` an.
 3. Setze die Rechte so, dass
    - die Abteilungsordner nur von ihrer Gruppe (und dem Besitzer root) betreten und beschrieben werden können, inkl. setgid,
@@ -92,10 +92,10 @@ Zahlenkodierung: `r`=4, `w`=2, `x`=1, je Stelle summiert. Die Kurzschreibweise:
 4. Prüfe das Ergebnis mit `ls -ld /srv/firma/*`.
 
 <Hint level={1}>
-Für einen Ordner, den nur Besitzer und Gruppe voll nutzen dürfen, ist das Zahlentripel `770`, mit setgid davor `2770`. Der gemeinsame Ordner braucht für „alle anderen" ebenfalls Lese- und Schreibrecht — also `2775` oder gleich ganz offen für die Gruppe mitarbeiter als Besitzer-Gruppe: `2770` mit Gruppenbesitz `mitarbeiter` tut es auch.
+Für einen Ordner, den nur Besitzer und Gruppe voll nutzen dürfen, ist das Zahlentripel `770`, mit setgid davor `2770`. Der gemeinsame Ordner braucht für „alle anderen" ebenfalls Lese- und Schreibrecht, also `2775` oder gleich ganz offen für die Gruppe mitarbeiter als Besitzer-Gruppe: `2770` mit Gruppenbesitz `mitarbeiter` tut es auch.
 </Hint>
 <Hint level={2}>
-Reihenfolge je Ordner: erst `sudo chgrp gruppe pfad`, dann `sudo chmod 2770 pfad` (bzw. 2775). Umgekehrt ginge auch — aber wer chmod vergisst, hat einen Ordner, den nur root betreten kann.
+Reihenfolge je Ordner: erst `sudo chgrp gruppe pfad`, dann `sudo chmod 2770 pfad` (bzw. 2775). Umgekehrt ginge auch, aber wer chmod vergisst, hat einen Ordner, den nur root betreten kann.
 </Hint>
 
 <Solution>
@@ -125,7 +125,7 @@ ls -ld /srv/firma/*
 # drwxrws--- 2 root verwaltung ... /srv/firma/verwaltung
 ```
 
-Das `s` in der Gruppen-Position von `rws` ist das setgid-Bit: Legt Bob jetzt eine Datei im Werkstatt-Ordner an, gehört sie automatisch der Gruppe `werkstatt` — auch wenn Bobs Primärgruppe `mitarbeiter` ist. Ohne setgid würde sie als Bobs Primärgruppe angelegt und wäre für die Kollegen unauffindbar falsch zugeordnet. Der Besitzer bleibt jeweils `root` (der Ordner wurde mit sudo angelegt) — das ist Absicht: Die Mitarbeiter *nutzen* die Ordner über ihre Gruppenrechte, verwalten sie aber nicht selbst.
+Das `s` in der Gruppen-Position von `rws` ist das setgid-Bit: Legt Bob jetzt eine Datei im Werkstatt-Ordner an, gehört sie automatisch der Gruppe `werkstatt`, auch wenn Bobs Primärgruppe `mitarbeiter` ist. Ohne setgid würde sie als Bobs Primärgruppe angelegt und wäre für die Kollegen unauffindbar falsch zugeordnet. Der Besitzer bleibt jeweils `root` (der Ordner wurde mit sudo angelegt), das ist Absicht: Die Mitarbeiter *nutzen* die Ordner über ihre Gruppenrechte, verwalten sie aber nicht selbst.
 
 </Solution>
 
@@ -140,7 +140,7 @@ Prüfe die Einrichtung so, wie die Mitarbeiter sie erleben würden:
 3. Lege als `alice` eine Datei im gemeinsamen Ordner an und prüfe mit `ls -l`, welcher Gruppe sie gehört (setgid wirkt?).
 
 <Hint level={1}>
-`sudo -u bob touch /srv/firma/werkstatt/probe.txt` führt den Befehl als Bob aus. Erwartete Fehler wie „Permission denied" sind in dieser Aufgabe *Erfolg* — sie beweisen, dass die Rechte greifen.
+`sudo -u bob touch /srv/firma/werkstatt/probe.txt` führt den Befehl als Bob aus. Erwartete Fehler wie „Permission denied" sind in dieser Aufgabe *Erfolg*, sie beweisen, dass die Rechte greifen.
 </Hint>
 
 <Solution>
@@ -149,29 +149,29 @@ Prüfe die Einrichtung so, wie die Mitarbeiter sie erleben würden:
 sudo -u bob touch /srv/firma/werkstatt/probe.txt
 # läuft durch: bob ist in der Gruppe werkstatt (2770: Gruppe darf alles)
 sudo -u bob touch /srv/firma/verwaltung/probe.txt
-# touch: cannot touch ...: Permission denied — bob gehört nicht zur Verwaltung
+# touch: cannot touch ...: Permission denied, bob gehört nicht zur Verwaltung
 
 sudo -u alice touch /srv/firma/mitarbeiter/notiz.txt
 ls -l /srv/firma/mitarbeiter/
 # -rw-r--r-- 1 alice mitarbeiter ... notiz.txt
 ```
 
-Die Datei gehört `alice`, aber der Gruppe `mitarbeiter` — das setgid-Bit des Ordners hat Bobs... Alices Primärgruppe (ebenfalls `mitarbeiter`) hier zwar zufällig dasselbe Ergebnis geliefert; im Werkstatt-Ordner siehst du den Effekt klarer: Bobs Datei trägt die Gruppe `werkstatt`, nicht seine Primärgruppe. Genau dafür ist setgid da: Die Zuordnung folgt dem *Ort*, nicht dem *Erzeuger*.
+Die Datei gehört `alice`, aber der Gruppe `mitarbeiter`, das setgid-Bit des Ordners hat Bobs... Alices Primärgruppe (ebenfalls `mitarbeiter`) hier zwar zufällig dasselbe Ergebnis geliefert; im Werkstatt-Ordner siehst du den Effekt klarer: Bobs Datei trägt die Gruppe `werkstatt`, nicht seine Primärgruppe. Genau dafür ist setgid da: Die Zuordnung folgt dem *Ort*, nicht dem *Erzeuger*.
 
 </Solution>
 
 </Task>
 
-<Task title="Aufgabe 3: Der Schichtplan — Verwaltung schreibt, Werkstatt liest">
+<Task title="Aufgabe 3: Der Schichtplan. Verwaltung schreibt, Werkstatt liest">
 
 Alice legt im gemeinsamen Ordner die Datei `Schichteinteilung.txt` an. Anforderungen: Alice und die Verwaltung dürfen lesen *und schreiben*, die Werkstatt (und alle anderen Mitarbeiter) nur lesen.
 
 1. Erzeuge die Datei als `alice` mit einer ersten Zeile Inhalt.
-2. Stelle die Rechte so ein, dass die Anforderungen erfüllt sind — ohne die Datei für außen sichtbar zu machen, die Besitzerin bleibt `alice`.
+2. Stelle die Rechte so ein, dass die Anforderungen erfüllt sind, ohne die Datei für außen sichtbar zu machen, die Besitzerin bleibt `alice`.
 3. Teste als `susan` (Verwaltung: anhängen sollte gehen) und als `bob` (Werkstatt: lesen ja, anhängen nein).
 
 <Hint level={1}>
-Die Datei bekommt als Gruppe die `verwaltung` — dann entscheidet die Gruppen-Spalte über Schreibrecht für Susan, und die „Andere"-Spalte über das Leserecht für alle übrigen Mitarbeiter (inklusive Bob).
+Die Datei bekommt als Gruppe die `verwaltung`, dann entscheidet die Gruppen-Spalte über Schreibrecht für Susan, und die „Andere"-Spalte über das Leserecht für alle übrigen Mitarbeiter (inklusive Bob).
 </Hint>
 
 <Solution>
@@ -190,15 +190,15 @@ sudo -u bob sh -c 'echo hack >> /srv/firma/mitarbeiter/Schichteinteilung.txt'
 # ... Permission denied
 ```
 
-Der Trick ist die Gruppenzuordnung: Da `alice` selbst Besitzerin ist, zählen für sie die Besitzer-Bits (rw). Susan erreicht die Datei über die Gruppe `verwaltung` (ebenfalls rw durch die 664). Bob gehört weder als Besitzer noch zur Gruppe `verwaltung` — für ihn gilt die „Andere"-Spalte: nur lesen. Ein einziges `chmod 664` plus `chgrp` erfüllt die ganze Anforderungsliste.
+Der Trick ist die Gruppenzuordnung: Da `alice` selbst Besitzerin ist, zählen für sie die Besitzer-Bits (rw). Susan erreicht die Datei über die Gruppe `verwaltung` (ebenfalls rw durch die 664). Bob gehört weder als Besitzer noch zur Gruppe `verwaltung`, für ihn gilt die „Andere"-Spalte: nur lesen. Ein einziges `chmod 664` plus `chgrp` erfüllt die ganze Anforderungsliste.
 
 </Solution>
 
 </Task>
 
-<Task title="Aufgabe 4: Dateien verschwinden — das Sticky-Bit">
+<Task title="Aufgabe 4: Dateien verschwinden, das Sticky-Bit">
 
-Im gemeinsamen Ordner beschweren sich Mitarbeiter: Ihre Dateien sind weg. Ein Blick ins Verfahren: Wer in einem Ordner Schreibrecht hat, darf darin *alle* Dateien löschen — auch fremde.
+Im gemeinsamen Ordner beschweren sich Mitarbeiter: Ihre Dateien sind weg. Ein Blick ins Verfahren: Wer in einem Ordner Schreibrecht hat, darf darin *alle* Dateien löschen, auch fremde.
 
 1. Reproduziere das: Lege als `bob` eine Datei im gemeinsamen Ordner an und lösche als `alice` Bobs Datei. (Auf dem Übungssystem erlaubt.)
 2. Setze das Sticky-Bit auf den gemeinsamen Ordner.
@@ -217,7 +217,7 @@ ls -ld /srv/firma/mitarbeiter
 # drwxrws--t 2 root mitarbeiter ...
 ```
 
-Danach verweigert das Löschen fremder Dateien mit „Operation not permitted" — jeder Mitarbeiter kann im gemeinsamen Ordner lesen, schreiben und *seine eigenen* Dateien löschen, aber niemand die fremden. Das ist exakt das Verhalten von `/tmp`, dem systemweit geteilten Ordner, der deshalb das Sticky-Bit trägt.
+Danach verweigert das Löschen fremder Dateien mit „Operation not permitted", jeder Mitarbeiter kann im gemeinsamen Ordner lesen, schreiben und *seine eigenen* Dateien löschen, aber niemand die fremden. Das ist exakt das Verhalten von `/tmp`, dem systemweit geteilten Ordner, der deshalb das Sticky-Bit trägt.
 
 </Solution>
 

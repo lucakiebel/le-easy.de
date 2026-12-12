@@ -11,7 +11,7 @@
     - Eine Zahl
     - Das Zeilenende
   correct: [0]
-  explanation: "`.` ist der Joker für ein beliebiges Zeichen. Wer einen wörtlichen Punkt sucht — etwa in einer IPv4-Adresse — muss `\\.` schreiben."
+  explanation: "`.` ist der Joker für ein beliebiges Zeichen. Wer einen wörtlichen Punkt sucht, etwa in einer IPv4-Adresse, muss `\\.` schreiben."
 
 - type: single
   question: Was bedeutet `^` am Anfang eines Musters wie `^192.168`?
@@ -21,7 +21,7 @@
     - Das Muster wird invertiert
     - Es folgen genau so viele Zeichen wie angegeben
   correct: [0]
-  explanation: "`^` verankert das Muster am Zeilenanfang, `$` am Zeilenende. Ohne Anker darf das Muster überall in der Zeile stehen — mit `^192` findest du nur Zeilen, die mit `192` beginnen."
+  explanation: "`^` verankert das Muster am Zeilenanfang, `$` am Zeilenende. Ohne Anker darf das Muster überall in der Zeile stehen, mit `^192` findest du nur Zeilen, die mit `192` beginnen."
 
 - type: single
   question: Wie extrahierst du nur den gemusterten Teil jeder Trefferzeile statt der ganzen Zeile?
@@ -31,7 +31,7 @@
     - "Mit -v (invert)"
     - "Mit -c (count)"
   correct: [0]
-  explanation: "`-o` gibt nur die Teile aus, die dem Muster entsprechen — ideal, um Zahlen aus Logzeilen zu ziehen und weiter zu verarbeiten. `-l` listet nur Dateinamen, `-v` kehrt die Auswahl um, `-c` zählt nur."
+  explanation: "`-o` gibt nur die Teile aus, die dem Muster entsprechen, ideal, um Zahlen aus Logzeilen zu ziehen und weiter zu verarbeiten. `-l` listet nur Dateinamen, `-v` kehrt die Auswahl um, `-c` zählt nur."
 
 - type: multiple
   question: Welche Schalter und Zeichen gehören zu den erweiterten regulären Ausdrücken (grep -E)? (Mehrfachantwort)
@@ -56,4 +56,4 @@
     - Genau die Ziffernfolge 45 gefolgt von einer Ziffer
     - Eine Zahl zwischen 45 und 99
   correct: [0]
-  explanation: "Jede eckige Klammer steht für eine einzelne Stelle: `[45]` erlaubt 4 oder 5, die beiden `[0-9]` je eine beliebige Ziffer. Zusammen: 400–599 — genau die Fehlerbereiche der HTTP-Statuscodes."
+  explanation: "Jede eckige Klammer steht für eine einzelne Stelle: `[45]` erlaubt 4 oder 5, die beiden `[0-9]` je eine beliebige Ziffer. Zusammen: 400 bis 599, genau die Fehlerbereiche der HTTP-Statuscodes."

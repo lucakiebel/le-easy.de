@@ -9,7 +9,7 @@ base="$HOME/rechte"
 mkdir -p "$base"
 notiz="$base/notizen.txt"
 [ -e "$notiz" ] || printf '%s\n' \
-  'Autowerkstatt Carfix GmbH — Ordnerplan' \
+  'Autowerkstatt Carfix GmbH. Ordnerplan' \
   '=======================================' \
   '' \
   'Gruppen:   mitarbeiter (alle), werkstatt (Bob, Peter), verwaltung (Alice, Susan)' \

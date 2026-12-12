@@ -1,6 +1,6 @@
 ---
 title: Mit vim arbeiten
-description: Mit vim Dateien erstellen, bearbeiten, suchen und ersetzen – die wichtigsten Modi und Befehle.
+description: Mit vim Dateien erstellen, bearbeiten, suchen und ersetzen, die wichtigsten Modi und Befehle.
 unit: vi-editor
 objectives: ['3.3']
 environments: [browser, pi, own]
@@ -17,7 +17,7 @@ import Quiz from '@components/Quiz.astro';
 import Solution from '@components/Solution.astro';
 import Task from '@components/Task.astro';
 
-`vim` („vi improved") ist der Editor, der auf fast jedem Linux-System installiert ist — auch dort, wo es keine grafische Oberfläche gibt und kein anderer Editor bereitsteht. Er stammt von `vi` aus den 1970ern und wirkt auf den ersten Blick sperrig, weil er **zwischen Modi wechselt** statt einfach zu tippen. Wer die Modi einmal verstanden hat, arbeitet damit schneller als mit jedem Maus-Editor: Befehle für Zeilen, Wörter und Suchen statt Klicken und Markieren.
+`vim` („vi improved") ist der Editor, der auf fast jedem Linux-System installiert ist, auch dort, wo es keine grafische Oberfläche gibt und kein anderer Editor bereitsteht. Er stammt von `vi` aus den 1970ern und wirkt auf den ersten Blick sperrig, weil er **zwischen Modi wechselt** statt einfach zu tippen. Wer die Modi einmal verstanden hat, arbeitet damit schneller als mit jedem Maus-Editor: Befehle für Zeilen, Wörter und Suchen statt Klicken und Markieren.
 
 <Classroom
   duration="1 Unterrichtsstunde"
@@ -28,19 +28,19 @@ import Task from '@components/Task.astro';
 
 ## Szenario
 
-Die Website deines Vereins bekommt einen internen Bereich für das Team. Der Webserver davor schützt ihn mit einer Konfigurationsdatei namens `.htaccess` — du hast nur Terminalzugriff und damit `vim`. Der Admin hat dir die Werte noch nicht gegeben, also erstellst du erst eine Vorlage mit Platzhaltern. Später triffst du die echten Werte ein und ersetzt sie in einem Durchgang.
+Die Website deines Vereins bekommt einen internen Bereich für das Team. Der Webserver davor schützt ihn mit einer Konfigurationsdatei namens `.htaccess`, du hast nur Terminalzugriff und damit `vim`. Der Admin hat dir die Werte noch nicht gegeben, also erstellst du erst eine Vorlage mit Platzhaltern. Später triffst du die echten Werte ein und ersetzt sie in einem Durchgang.
 
 ## Vorbereitung
 
 <EnvTabs>
   <Fragment slot="browser">
-    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. `vim` ist im Browser-Linux installiert. Wichtig: Dein Terminal im Browser fängt Tastatureingaben ab — `Esc` und `Strg+C` erreichen `vim` unverändert.
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. `vim` ist im Browser-Linux installiert. Wichtig: Dein Terminal im Browser fängt Tastatureingaben ab, `Esc` und `Strg+C` erreichen `vim` unverändert.
   </Fragment>
   <Fragment slot="pi">
     Öffne auf dem Raspberry Pi das Terminal über das Symbol in der oberen Leiste. `vim` ist auf Raspberry Pi OS vorinstalliert.
   </Fragment>
   <Fragment slot="own">
-    Öffne das Terminal deiner Distribution. Falls `vim` fehlt, installiert es `sudo apt install vim` (Debian/Ubuntu) — dort läuft sonst nur `vi`, was bei den Grundbefehlen dieser Einheit gleich funktioniert.
+    Öffne das Terminal deiner Distribution. Falls `vim` fehlt, installiert es `sudo apt install vim` (Debian/Ubuntu), dort läuft sonst nur `vi`, was bei den Grundbefehlen dieser Einheit gleich funktioniert.
   </Fragment>
 </EnvTabs>
 
@@ -73,7 +73,7 @@ Dazu die täglichen Handgriffe im Normalmodus:
 | `:s/alt/neu/` | in der aktuellen Zeile ersetzen; `:%s/alt/neu/g` überall in der Datei |
 
 :::caution
-Im Normalmodus tippen Buchstaben **Befehle**, keinen Text — ein versehentliches `dd` löscht die Zeile. Keine Panik: `u` macht es rückgängig, und ohne `:w` ist auf der Platte noch nichts passiert. Erst `:w` schreibt die Änderungen in die Datei.
+Im Normalmodus tippen Buchstaben **Befehle**, keinen Text, ein versehentliches `dd` löscht die Zeile. Keine Panik: `u` macht es rückgängig, und ohne `:w` ist auf der Platte noch nichts passiert. Erst `:w` schreibt die Änderungen in die Datei.
 :::
 
 ## Aufgaben
@@ -95,7 +95,7 @@ Require User admin
 4. Zeige die Datei mit `cat` an. Was passiert, wenn du zwischendurch statt `i` einfach losgetippt hättest?
 
 <Hint level={1}>
-Eine neue Datei entsteht einfach dadurch, dass der Name noch nicht existiert: `vim ~/webseite/.htaccess`. Am unteren Rand siehst du `INSERT`, solange du tippst — die Anzeige ist dein Modus-Kompass.
+Eine neue Datei entsteht einfach dadurch, dass der Name noch nicht existiert: `vim ~/webseite/.htaccess`. Am unteren Rand siehst du `INSERT`, solange du tippst, die Anzeige ist dein Modus-Kompass.
 </Hint>
 
 <Solution>
@@ -106,7 +106,7 @@ vim ~/webseite/.htaccess
 
 Tastenfolge: `i` (Einfügemodus), die fünf Zeilen tippen, `Esc`, dann `:wq` und `Enter`.
 
-Ohne `i` wären die Buchstaben als Befehle gelaufen: `A` springt ans Zeilenende, `u` würde die letzte Änderung rückgängig machen, `d` wartet auf einen zweiten Buchstaben — aus dem Text wäre ein unbeabsichtigter Befehl geworden. Deshalb gilt: Erst Modus wechseln, dann tippen. Und erst `Esc` bringt dich aus dem Einfügetext heraus, bevor `:wq` als Befehlzeile funktioniert.
+Ohne `i` wären die Buchstaben als Befehle gelaufen: `A` springt ans Zeilenende, `u` würde die letzte Änderung rückgängig machen, `d` wartet auf einen zweiten Buchstaben, aus dem Text wäre ein unbeabsichtigter Befehl geworden. Deshalb gilt: Erst Modus wechseln, dann tippen. Und erst `Esc` bringt dich aus dem Einfügetext heraus, bevor `:wq` als Befehlzeile funktioniert.
 
 </Solution>
 
@@ -114,13 +114,13 @@ Ohne `i` wären die Buchstaben als Befehle gelaufen: `A` springt ans Zeilenende,
 
 <Task title="Aufgabe 2: Navigieren, kopieren, löschen, bereuen">
 
-Öffne die Vorlage erneut mit `vim` und übe die Alltagsbefehle — alles nur zum Ausprobieren, gespeichert wird erst am Ende:
+Öffne die Vorlage erneut mit `vim` und übe die Alltagsbefehle, alles nur zum Ausprobieren, gespeichert wird erst am Ende:
 
 1. Springe mit `G` ans Dateiende und mit `gg` an den Anfang. Wie kommst du zu Zeile 3?
 2. Lösche die Zeile `Require User admin` mit `dd`. Mache das mit `u` rückgängig.
 3. Kopiere die Zeile `AuthType Basic` mit `yy` und füge sie mit `p` darunter ein. Lösche die Kopie wieder mit `dd`.
 4. Suche mit `/Auth` nach allen Stellen mit `Auth`. Wie springst du zum nächsten Treffer?
-5. Beende `vim` nun *ohne* zu speichern. Welche Meldung zeigt `vim`, wenn noch ungespeicherte Änderungen offen sind — und mit welcher Variante wirfst du sie bewusst weg?
+5. Beende `vim` nun *ohne* zu speichern. Welche Meldung zeigt `vim`, wenn noch ungespeicherte Änderungen offen sind und mit welcher Variante wirfst du sie bewusst weg?
 
 <Hint level={1}>
 Zahlen vor `G` sind Zeilennummern. `n` wiederholt die Suche. Und merke dir die Anzeige unten: `vim` warnt dich beim Beenden, statt Änderungen still zu verlieren.
@@ -129,10 +129,10 @@ Zahlen vor `G` sind Zeilennummern. `n` wiederholt die Suche. Und merke dir die A
 <Solution>
 
 - `G` = letzte Zeile, `gg` = erste Zeile, `3G` = Zeile 3
-- `dd` löscht die Zeile, `u` stellt sie wieder her — auch zusammengetippte Änderungen lassen sich mehrfach rückgängig machen
+- `dd` löscht die Zeile, `u` stellt sie wieder her, auch zusammengetippte Änderungen lassen sich mehrfach rückgängig machen
 - `yy` kopiert die Zeile in ein Register, `p` fügt sie unter der aktuellen Zeile ein; mit erneutem `dd` ist die Kopie wieder weg
 - `/Auth` springt zur ersten Fundstelle, `n` zur nächsten (mit `N` zurück)
-- `:q` bei ungespeicherten Änderungen meldet `E37: No write since last change` und bleibt im Editor. `:q!` verwirft die Änderungen bewusst — für genau die Situation hier: ausprobiert, nicht gespeichert, Datei auf Platte unverändert.
+- `:q` bei ungespeicherten Änderungen meldet `E37: No write since last change` und bleibt im Editor. `:q!` verwirft die Änderungen bewusst, für genau die Situation hier: ausprobiert, nicht gespeichert, Datei auf Platte unverändert.
 
 </Solution>
 
@@ -142,9 +142,9 @@ Zahlen vor `G` sind Zeilennummern. `n` wiederholt die Suche. Und merke dir die A
 
 Der Admin meldet sich zurück: Die echten Werte stehen unten. Gehe so vor:
 
-1. Öffne die Vorlage, speichere eine Sicherungskopie als `~/webseite/.htaccess.vorlage` — ohne den Editor zu verlassen.
+1. Öffne die Vorlage, speichere eine Sicherungskopie als `~/webseite/.htaccess.vorlage`, ohne den Editor zu verlassen.
 2. Ersetze in der geöffneten Datei: `Password Required` → `Service-Bereich`, `/www/passwords/password.file` → `/usr/verwaltung/.htusers`, und ergänze eine Zeile `AuthGroupFile /usr/verwaltung/.htgroups` sowie `Require Group Servicetechniker` (die Zeile `Require User admin` fliegt raus).
-3. Speichere, beende und prüfe das Ergebnis mit `cat` — und die Sicherungskopie mit einem zweiten `cat`.
+3. Speichere, beende und prüfe das Ergebnis mit `cat` und die Sicherungskopie mit einem zweiten `cat`.
 
 <Hint level={1}>
 Speichern *unter anderem Namen* geht mit `:w dateiname`, ohne dass sich die bearbeitete Datei im Editor ändert. Ersetzen in der aktuellen Zeile: `:s/alt/neu/`. Nach dem Suchen mit `/` steht der Cursor schon auf der Zeile, die du ändern willst.
@@ -161,7 +161,7 @@ Speichern *unter anderem Namen* geht mit `:w dateiname`, ohne dass sich die bear
 
 Für die Pfad-Ersetzung lohnt sich ein anderes Trennzeichen (`|` statt `/`), damit die Schrägstriche im Pfad nicht mit den Ersetzungsgrenzen kollidieren.
 
-Zusätzliche Zeilen fügst du im Einfügemodus an passender Stelle ein (`o` öffnet eine neue Zeile unter der aktuellen), die `Require User admin`-Zeile löschst du mit `dd`. Am Ende speichern mit `:wq` — die Datei enthält dann:
+Zusätzliche Zeilen fügst du im Einfügemodus an passender Stelle ein (`o` öffnet eine neue Zeile unter der aktuellen), die `Require User admin`-Zeile löschst du mit `dd`. Am Ende speichern mit `:wq`, die Datei enthält dann:
 
 ```text
 # .htaccess-Vorlage: interner Bereich
@@ -172,7 +172,7 @@ AuthGroupFile /usr/verwaltung/.htgroups
 Require Group Servicetechniker
 ```
 
-Die Sicherungskopie `.htaccess.vorlage` bleibt unverändert bei den Platzhalterwerten — genau der Zweck einer Kopie, bevor man ein Original umschreibt.
+Die Sicherungskopie `.htaccess.vorlage` bleibt unverändert bei den Platzhalterwerten, genau der Zweck einer Kopie, bevor man ein Original umschreibt.
 
 </Solution>
 
@@ -182,9 +182,9 @@ Die Sicherungskopie `.htaccess.vorlage` bleibt unverändert bei den Platzhalterw
 
 Die Vereinsdomain wechselt: Aus allen Dateien im Ordner muss der alte Servername verschwinden.
 
-1. Ersetze in der `.htaccess` die Zeichenkette `example` durch `internal.example` — in *allen* Zeilen auf einmal.
+1. Ersetze in der `.htaccess` die Zeichenkette `example` durch `internal.example`, in *allen* Zeilen auf einmal.
 2. Suche danach mit `/example`, ob noch Stellen offen sind.
-3. Führe dieselbe Ersetzung in der Sicherungskopie `.htaccess.vorlage` aus, indem du sie öffnest — und prüfe mit `grep -rn 'example' ~/webseite`, dass tatsächlich überall ersetzt wurde.
+3. Führe dieselbe Ersetzung in der Sicherungskopie `.htaccess.vorlage` aus, indem du sie öffnest und prüfe mit `grep -rn 'example' ~/webseite`, dass tatsächlich überall ersetzt wurde.
 
 <Hint level={1}>
 Das `%` vor `s` heißt „alle Zeilen", das `g` dahinter „jede Stelle pro Zeile". Fürs Prüfen danach ist `grep -rn` außerhalb von `vim` dein Freund.
@@ -196,7 +196,7 @@ Das `%` vor `s` heißt „alle Zeilen", das `g` dahinter „jede Stelle pro Zeil
 :%s/example/internal.example/g
 ```
 
-Auch wenn die aktuelle `.htaccess` (noch) kein `example` enthält, ist der Befehl in der Praxis der wichtigste: Er ersetzt einen Platzhalter in der ganzen Datei in einem Schritt, statt Zeile für Zeile zu suchen. Die anschließende Kontrolle mit `grep` bestätigt, dass nichts übersehen wurde — Vertrauen ist gut, `grep` ist besser.
+Auch wenn die aktuelle `.htaccess` (noch) kein `example` enthält, ist der Befehl in der Praxis der wichtigste: Er ersetzt einen Platzhalter in der ganzen Datei in einem Schritt, statt Zeile für Zeile zu suchen. Die anschließende Kontrolle mit `grep` bestätigt, dass nichts übersehen wurde. Vertrauen ist gut, `grep` ist besser.
 
 Beachte: `:s` ersetzt nur in der aktuellen Zeile, `:%s` im ganzen Puffer. Wer das Prozent vergisst, sucht danach vergeblich nach der „fehlenden" Ersetzung in den anderen Zeilen.
 

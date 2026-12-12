@@ -1,6 +1,6 @@
 ---
 title: Prozesse, Speicher und Logs
-description: Laufende Prozesse finden, ihren Speicher und ihre Herkunft prüfen, Störer beenden – plus /proc und Kernel-Logs.
+description: Laufende Prozesse finden, ihren Speicher und ihre Herkunft prüfen, Störer beenden, plus /proc und Kernel-Logs.
 unit: prozesse
 objectives: ['4.3']
 environments: [browser, pi, own]
@@ -17,7 +17,7 @@ import Quiz from '@components/Quiz.astro';
 import Solution from '@components/Solution.astro';
 import Task from '@components/Task.astro';
 
-Linux ist ein Multitasking-System: Dutzende Prozesse laufen gleichzeitig — Programme, Hintergrunddienste, der Kernel selbst. Ein **Prozess** ist ein Programm in Ausführung, mit PID (Prozess-ID), Speicherbereich und Elternprozess. Wer Prozesse lesen kann, findet heraus, was der Rechner gerade tut — und wer ihn stört.
+Linux ist ein Multitasking-System: Dutzende Prozesse laufen gleichzeitig. Programme, Hintergrunddienste, der Kernel selbst. Ein **Prozess** ist ein Programm in Ausführung, mit PID (Prozess-ID), Speicherbereich und Elternprozess. Wer Prozesse lesen kann, findet heraus, was der Rechner gerade tut und wer ihn stört.
 
 <Classroom
   duration="2 Unterrichtsstunden"
@@ -28,7 +28,7 @@ Linux ist ein Multitasking-System: Dutzende Prozesse laufen gleichzeitig — Pro
 
 ## Szenario
 
-Ein Programm auf dem Schulrechner „spielt verrückt": Der Lüfter dreht hoch, das System wirkt träge — und Strg+C hilft nicht, weil das Programm im Hintergrund läuft. Deine Aufgabe als Support: Finde den Prozess, lies seine Daten aus, beende ihn ordentlich. Dafür übst du an einem zahmen Übungs-Störer, der nur alle zwei Sekunden eine Zeile in eine Logdatei schreibt.
+Ein Programm auf dem Schulrechner „spielt verrückt": Der Lüfter dreht hoch, das System wirkt träge und Strg+C hilft nicht, weil das Programm im Hintergrund läuft. Deine Aufgabe als Support: Finde den Prozess, lies seine Daten aus, beende ihn ordentlich. Dafür übst du an einem zahmen Übungs-Störer, der nur alle zwei Sekunden eine Zeile in eine Logdatei schreibt.
 
 ## Vorbereitung
 
@@ -52,11 +52,11 @@ Ein Programm auf dem Schulrechner „spielt verrückt": Der Lüfter dreht hoch, 
 |---|---|
 | `ps aux` | alle Prozesse mit Besitzer, PID, CPU-/Speicheranteil, Befehl |
 | `ps -o user,pid,ppid,%mem,etime,cmd -p PID` | gezielt Felder eines Prozesses, inkl. Laufzeit (`etime`) |
-| `pstree -p` | Prozessbaum mit PIDs — wer ist der Elternprozess? |
+| `pstree -p` | Prozessbaum mit PIDs, wer ist der Elternprozess? |
 | `pgrep -a name` | PID(s) zu einem Prozessnamen finden |
 | `jobs` | Hintergrundjobs dieser Shell (mit Jobnummern) |
-| `kill PID` | Signal senden — ohne Option: höflich beenden (SIGTERM) |
-| `kill -9 PID` | sofort hart beenden (SIGKILL) — letzter Ausweg |
+| `kill PID` | Signal senden, ohne Option: höflich beenden (SIGTERM) |
+| `kill -9 PID` | sofort hart beenden (SIGKILL), letzter Ausweg |
 | `free -h` | RAM und Swap im Überblick |
 | `top` | Live-Ansicht aller Prozesse (Beenden mit `q`) |
 | `cat /proc/loadavg` | Auslastung der letzten 1, 5 und 15 Minuten |
@@ -65,7 +65,7 @@ Ein Programm auf dem Schulrechner „spielt verrückt": Der Lüfter dreht hoch, 
 | `journalctl` | Systemjournal (nur mit systemd: Pi und die meisten Distributionen) |
 
 :::caution
-`kill` tötet nicht „ab Werk" — es sendet ein **Signal**. Erst das Standard-Signal SIGTERM bittet ein Programm höflich zu beenden; es kann noch aufräumen. SIGKILL (`-9`) lässt sich nicht abfangen oder ignorieren — das Programm ist sofort weg, ohne Chance zu speichern. Erst wenn SIGTERM nicht wirkt. Und: Eigene Prozesse darfst du beenden, fremde (root oder andere Benutzer) nur mit `sudo`.
+`kill` tötet nicht „ab Werk", es sendet ein **Signal**. Erst das Standard-Signal SIGTERM bittet ein Programm höflich zu beenden; es kann noch aufräumen. SIGKILL (`-9`) lässt sich nicht abfangen oder ignorieren, das Programm ist sofort weg, ohne Chance zu speichern. Erst wenn SIGTERM nicht wirkt. Und: Eigene Prozesse darfst du beenden, fremde (root oder andere Benutzer) nur mit `sudo`.
 :::
 
 ## Aufgaben
@@ -77,7 +77,7 @@ Ein Programm auf dem Schulrechner „spielt verrückt": Der Lüfter dreht hoch, 
 3. Wie viel RAM ist verbaut, wie viel frei, wie viel nur im Cache (`free -h`)? Was bedeutet die Spalte `available`?
 
 <Hint level={1}>
-Der Prozess mit PID 1 ist der erste nach dem Booten („init"). Das `%MEM` bezieht sich auf den gesamten RAM — eine kleine Zahl ist normal, die Shell braucht nur wenige Prozent.
+Der Prozess mit PID 1 ist der erste nach dem Booten („init"). Das `%MEM` bezieht sich auf den gesamten RAM, eine kleine Zahl ist normal, die Shell braucht nur wenige Prozent.
 </Hint>
 
 <Solution>
@@ -88,9 +88,9 @@ pstree -p
 free -h
 ```
 
-Im Browser-Linux liest sich das so: PID 1 ist `/init`, die Wurzel des Baums. Darunter hängt der Login-Prozess, der deine Shell gestartet hat — `pstree -p` zeigt die Kette mit PIDs. Der Großteil der Einträge in `ps aux` sind Kernel-Threads (`[kworker…]`, `[kthreadd]`), die zu `root` gehören und im Kernel selbst laufen.
+Im Browser-Linux liest sich das so: PID 1 ist `/init`, die Wurzel des Baums. Darunter hängt der Login-Prozess, der deine Shell gestartet hat, `pstree -p` zeigt die Kette mit PIDs. Der Großteil der Einträge in `ps aux` sind Kernel-Threads (`[kworker…]`, `[kthreadd]`), die zu `root` gehören und im Kernel selbst laufen.
 
-`free -h` zeigt im Browser-Linux etwas über 340 MiB RAM (die 384-MB-VM abzüglich Kernel-Reserve). Entscheidend ist weniger die Spalte `free` (unbenutzt) als **`available`**: nicht benutzter *plus* freigebbarer Cache — der reale Spielraum für neue Programme. Dass beinahe der ganze Cache als verfügbar zählt, ist normal und gut: Linux nutzt freien RAM lieber als Puffer, als ihn brach liegen zu lassen.
+`free -h` zeigt im Browser-Linux etwas über 340 MiB RAM (die 384-MB-VM abzüglich Kernel-Reserve). Entscheidend ist weniger die Spalte `free` (unbenutzt) als **`available`**: nicht benutzter *plus* freigebbarer Cache, der reale Spielraum für neue Programme. Dass beinahe der ganze Cache als verfügbar zählt, ist normal und gut: Linux nutzt freien RAM lieber als Puffer, als ihn brach liegen zu lassen.
 
 </Solution>
 
@@ -105,7 +105,7 @@ Starte jetzt den Übungs-Störer aus der Vorbereitung **im Hintergrund** und mac
 3. Lies aus `ps` ab: Wie viel CPU und RAM belegt er, wie lange läuft er schon (`etime`)? Und was steht in `/proc/<pid>/cmdline`?
 
 <Hint level={1}>
-Hintergrund-Jobs siehst du mit `jobs` — aber VM-weit (auch für andere) suchst du mit `pgrep`. Die Eltern-PID steht in der Spalte `PPID` von `ps -o ppid= -p <PID>`. In `/proc` ist `<pid>/cmdline` der volle Aufruf, NUL-getrennt — mit `tr '\0' ' '` lesbar machen.
+Hintergrund-Jobs siehst du mit `jobs`, aber VM-weit (auch für andere) suchst du mit `pgrep`. Die Eltern-PID steht in der Spalte `PPID` von `ps -o ppid= -p <PID>`. In `/proc` ist `<pid>/cmdline` der volle Aufruf, NUL-getrennt, mit `tr '\0' ' '` lesbar machen.
 </Hint>
 
 <Solution>
@@ -119,34 +119,34 @@ tr '\0' ' ' < /proc/812/cmdline; echo
 cat ~/prozesse/stoerung.log   # die Ticks wachsen weiter
 ```
 
-Der Störer frisst mit seiner `sleep`-Schleife kaum CPU — das soll er auch: Übung zuerst, echte CPU-Fresser sind `top`/`ps`-sortiert nach `%CPU` zu sehen (`ps aux --sort=-%cpu | head`). Lehrreich ist die Elternschaft: Der Vater des Störers ist deine Shell — beendet er sich, übernimmt Init die Waisen. In `/proc/812/status` stehen außerdem `Name`, `State` und `VmRSS` (der tatsächlich belegte RAM in KiB) des Prozesses.
+Der Störer frisst mit seiner `sleep`-Schleife kaum CPU, das soll er auch: Übung zuerst, echte CPU-Fresser sind `top`/`ps`-sortiert nach `%CPU` zu sehen (`ps aux --sort=-%cpu | head`). Lehrreich ist die Elternschaft: Der Vater des Störers ist deine Shell, beendet er sich, übernimmt Init die Waisen. In `/proc/812/status` stehen außerdem `Name`, `State` und `VmRSS` (der tatsächlich belegte RAM in KiB) des Prozesses.
 
 </Solution>
 
 </Task>
 
-<Task title="Aufgabe 3: Ordentlich beenden — und was, wenn nicht?">
+<Task title="Aufgabe 3: Ordentlich beenden und was, wenn nicht?">
 
 1. Beende den Störer über `kill <PID>` (ohne sudo, es ist deiner). Prüfe mit `pgrep stoerung` und einem Blick in die Logdatei, ob er wirklich steht.
 2. Starte ihn erneut im Hintergrund. Beende ihn nun mit `kill -9 <PID>`. Worin unterscheidet sich das?
 3. Erkläre, warum Strg+C den Hintergrund-Job nicht gestoppt hat, wohl aber ein Programm im Vordergrund stoppen würde.
 
 <Hint level={1}>
-Ohne Option sendet `kill` SIGTERM — das Programm darf sich noch ordentlich verabschieden. `jobs` und `%1` sind die Kurzschreibweise für Jobnummern statt PIDs.
+Ohne Option sendet `kill` SIGTERM, das Programm darf sich noch ordentlich verabschieden. `jobs` und `%1` sind die Kurzschreibweise für Jobnummern statt PIDs.
 </Hint>
 
 <Solution>
 
 ```bash
 kill 812            # SIGTERM: der Störer beendet sich selbst
-pgrep -a stoerung   # keine Ausgabe mehr — er ist weg
+pgrep -a stoerung   # keine Ausgabe mehr, er ist weg
 tail ~/prozesse/stoerung.log   # Zeitstempel bleiben stehen
 
 ~/prozesse/stoerung.sh &
 kill -9 %1          # SIGKILL: sofortiges Ende, kein Aufräumen
 ```
 
-Strg+C sendet SIGINT an die **Vordergrund-Prozessgruppe** — also an das, was gerade deine Tastatur „besitzt". Ein Hintergrund-Job sitzt nicht im Vordergrund, deshalb kommt das Signal bei ihm nie an. Wer ihn in den Vordergrund holen will, nutzt `fg %1` — dann geht Strg+C wieder. Umgekehrt gilt: Ein Vordergrund-Programm, das Strg+C ignoriert (es hat SIGINT abgefangen oder blockiert), beendet man mit `kill` über die PID — erst SIGTERM, erst dann, wenn das nicht wirkt, SIGKILL.
+Strg+C sendet SIGINT an die **Vordergrund-Prozessgruppe**, also an das, was gerade deine Tastatur „besitzt". Ein Hintergrund-Job sitzt nicht im Vordergrund, deshalb kommt das Signal bei ihm nie an. Wer ihn in den Vordergrund holen will, nutzt `fg %1`, dann geht Strg+C wieder. Umgekehrt gilt: Ein Vordergrund-Programm, das Strg+C ignoriert (es hat SIGINT abgefangen oder blockiert), beendet man mit `kill` über die PID, erst SIGTERM, erst dann, wenn das nicht wirkt, SIGKILL.
 
 </Solution>
 
@@ -159,24 +159,24 @@ Strg+C sendet SIGINT an die **Vordergrund-Prozessgruppe** — also an das, was g
 3. Auf dem Pi/eigenem Linux: Womit liest du das Systemjournal (`journalctl -b -p err` zeigt Fehler der aktuellen Sitzung)? Was ist der Unterschied zu `/var/log`?
 
 <Hint level={1}>
-Die Last ist die Zahl wartender Prozesse — geteilt durch die Kernanzahl entscheidet, ob der Rechner ausgelastet ist. `dmesg` liest den Ringpuffer des Kernels; aus Sicherheitsgründen darf ihn nur root lesen (Kernel-Einstellung `dmesg_restrict`).
+Die Last ist die Zahl wartender Prozesse, geteilt durch die Kernanzahl entscheidet, ob der Rechner ausgelastet ist. `dmesg` liest den Ringpuffer des Kernels; aus Sicherheitsgründen darf ihn nur root lesen (Kernel-Einstellung `dmesg_restrict`).
 </Hint>
 
 <Solution>
 
 ```bash
-cat /proc/loadavg        # z. B. 0.08 0.02 0.01 1/56 454 — Last 1/5/15 min
+cat /proc/loadavg        # z. B. 0.08 0.02 0.01 1/56 454. Last 1/5/15 min
 nproc                    # Kerne zum Vergleichen
 sudo dmesg | tail -20    # juengste Kernel-Meldungen
 ```
 
 Die drei Werte sind Durchschnitte der letzten 1, 5 und 15 Minuten: Wie viele Prozesse im Mittel *gewartet* haben. Als Daumenregel: Last kleiner als die Kernzahl = Luft nach oben; dauerhaft *über* der Kernzahl = der Rechner hat zu tun (oder hängt). Im Browser-Linux mit einem Kern ist `0.08` entsprechend entspannt.
 
-`dmesg` zeigt den Ringpuffer des Kernels: Bootsequenz, Gerätetreiber, Speicher- und Fehlerereignisse („out of memory" steht da als Zeuge eines SIGKILL durch den OOM-Killer). Das Lesen ist auf moderne Kernel nur root erlaubt — `dmesg` des normalen Benutzers meldet im Browser-Linux „Operation not permitted", `sudo dmesg` funktioniert.
+`dmesg` zeigt den Ringpuffer des Kernels: Bootsequenz, Gerätetreiber, Speicher- und Fehlerereignisse („out of memory" steht da als Zeuge eines SIGKILL durch den OOM-Killer). Das Lesen ist auf moderne Kernel nur root erlaubt, `dmesg` des normalen Benutzers meldet im Browser-Linux „Operation not permitted", `sudo dmesg` funktioniert.
 
 <EnvTabs>
   <Fragment slot="browser">
-    Journal gibt es hier nicht (kein systemd): Der Kernel-Ringpuffer per `sudo dmesg` ist dein Log. Anwendungen schreiben ins Log, wohin sie wollen — unsere `stoerung.log` ist dafür das Beispiel.
+    Journal gibt es hier nicht (kein systemd): Der Kernel-Ringpuffer per `sudo dmesg` ist dein Log. Anwendungen schreiben ins Log, wohin sie wollen, unsere `stoerung.log` ist dafür das Beispiel.
   </Fragment>
   <Fragment slot="pi">
     `journalctl -b -p err` zeigt alle Fehler seit dem letzten Boot, `journalctl --since today` den heutigen Tag. Daneben liegen klassische Logdateien unter `/var/log` (z. B. `syslog`/`messages`).

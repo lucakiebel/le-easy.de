@@ -16,7 +16,7 @@ import Quiz from '@components/Quiz.astro';
 import Solution from '@components/Solution.astro';
 import Task from '@components/Task.astro';
 
-Neben der Kommandozeile hat Linux vollwertige Desktop-Umgebungen mit Fenstern, Menüs und Maus. Diese Einheit richtet einen solchen Desktop für einen praktischen Zweck ein — und denkt bei jedem Schritt mit, was für einen **geteilten** Rechner wichtig ist: Was darf gespeichert werden, wer kommt ohne Passwort hinein, was sehen die nächsten Benutzer?
+Neben der Kommandozeile hat Linux vollwertige Desktop-Umgebungen mit Fenstern, Menüs und Maus. Diese Einheit richtet einen solchen Desktop für einen praktischen Zweck ein und denkt bei jedem Schritt mit, was für einen **geteilten** Rechner wichtig ist: Was darf gespeichert werden, wer kommt ohne Passwort hinein, was sehen die nächsten Benutzer?
 
 :::note[Kein Desktop im Browser-Linux]
 Das Browser-Linux dieser Seite ist eine reine Textkonsole ohne grafische Oberfläche. Diese Einheit machst du deshalb auf dem Raspberry Pi oder einem eigenen Linux (Ubuntu, VM, WSL ist hier nicht passend, weil es keinen Desktop hat). Das Quiz unten funktioniert in jeder Umgebung.
@@ -25,19 +25,19 @@ Das Browser-Linux dieser Seite ist eine reine Textkonsole ohne grafische Oberfl�
 <Classroom
   duration="1 bis 2 Unterrichtsstunden"
   groupFormat="Partnerarbeit"
-  presentation="Jedes Paar zeigt seine fertige Einrichtung mit Screenshots: Favoriten, Startseite, Lesezeichen — und erklärt seine Entscheidung zu Anmeldung und Privatsphäre."
+  presentation="Jedes Paar zeigt seine fertige Einrichtung mit Screenshots: Favoriten, Startseite, Lesezeichen und erklärt seine Entscheidung zu Anmeldung und Privatsphäre."
   evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
 />
 
 ## Szenario
 
-Dein Fußballverein bekommt einen alten Laptop geschenkt. Er soll im Vereinsheim stehen und den Mitgliedern dienen: im Internet surfen, E-Mails abrufen, Einladungen und Spielberichte schreiben. Ubuntu ist bereits installiert. Du richtest den Rechner so ein, dass auch weniger erfahrene Mitglieder ihn ohne Hilfe benutzen können — und dass dabei keine privaten Daten der Vorbesucher liegen bleiben.
+Dein Fußballverein bekommt einen alten Laptop geschenkt. Er soll im Vereinsheim stehen und den Mitgliedern dienen: im Internet surfen, E-Mails abrufen, Einladungen und Spielberichte schreiben. Ubuntu ist bereits installiert. Du richtest den Rechner so ein, dass auch weniger erfahrene Mitglieder ihn ohne Hilfe benutzen können und dass dabei keine privaten Daten der Vorbesucher liegen bleiben.
 
 ## Vorbereitung
 
 <EnvTabs>
   <Fragment slot="browser">
-    Für diese Einheit brauchst du einen echten Desktop: Nimm den Raspberry Pi oder ein eigenes Linux. Das Browser-Linux hat keine grafische Oberfläche — die Aufgaben hier sind Maus- und Einstellungsarbeit. Quiz und die Überlegungen zu Privatsphäre und Anmeldung kannst du trotzdem hier lesen und beantworten.
+    Für diese Einheit brauchst du einen echten Desktop: Nimm den Raspberry Pi oder ein eigenes Linux. Das Browser-Linux hat keine grafische Oberfläche, die Aufgaben hier sind Maus- und Einstellungsarbeit. Quiz und die Überlegungen zu Privatsphäre und Anmeldung kannst du trotzdem hier lesen und beantworten.
   </Fragment>
   <Fragment slot="pi">
     Starte den Raspberry Pi bis zum Desktop durch. Darauf läuft meist Raspberry Pi OS mit der PIXEL-Oberfläche. Firefox findest du im Anwendungsmenü unter Internet.
@@ -67,7 +67,7 @@ Die Mitglieder sollen Firefox, Thunderbird (E-Mail) und LibreOffice ohne Suchen 
 
 1. Lege die drei Programme als Favoriten ans Dock oder ans Startmenü, sodass sie immer sichtbar sind.
 2. Prüfe, ob die Programme überhaupt installiert sind, und notiere, welche Versionen du gefunden hast.
-3. Überlege: Verknüpfte Icons auf dem Desktop selbst oder Favoriten im Dock — was ist für ungeübte Benutzer leichter?
+3. Überlege: Verknüpfte Icons auf dem Desktop selbst oder Favoriten im Dock, was ist für ungeübte Benutzer leichter?
 
 <Hint level={1}>
 In GNOME klickst du in der Aktivitäten-Übersicht mit der rechten Maustaste auf ein Programmsymbol: Dort gibt es „Zu Favoriten hinzufügen". Unter KDE Plasma ziehst du das Symbol einfach an den unteren Panel-Rand (die „Anwendungstarter"-Leiste).
@@ -77,7 +77,7 @@ In GNOME klickst du in der Aktivitäten-Übersicht mit der rechten Maustaste auf
 
 Favoriten im Dock sind die robustere Wahl: Sie sind immer an derselben Stelle (untere oder linke Bildschirmkante), statt mit jeder neuen Desktop-Datei zu wandern. Desktop-Icons dagegen lassen sich versehentlich verschieben oder mit Löschen verwechseln.
 
-Fehlen Programme, installierst du sie über die Softwareverwaltung der Distribution oder im Terminal mit dem Paketmanager (`sudo apt install` auf Debian/Ubuntu). Merke dir für Aufgabe 3: Auf einem geteilten Rechner erscheinen die Favoriten aller Benutzer gleich — die Auswahl sollte deshalb klein und eindeutig bleiben.
+Fehlen Programme, installierst du sie über die Softwareverwaltung der Distribution oder im Terminal mit dem Paketmanager (`sudo apt install` auf Debian/Ubuntu). Merke dir für Aufgabe 3: Auf einem geteilten Rechner erscheinen die Favoriten aller Benutzer gleich, die Auswahl sollte deshalb klein und eindeutig bleiben.
 
 </Solution>
 
@@ -90,7 +90,7 @@ Fehlen Programme, installierst du sie über die Softwareverwaltung der Distribut
 3. Ordne die Lesezeichen in einem eigenen Ordner an, z. B. „Verein".
 
 <Hint level={1}>
-In Firefox findest du die Startseite unter *Einstellungen → Startseite*. Ein Lesezeichen legst du über das Sternsymbol in der Adressleiste an — oder noch schneller mit Strg+D.
+In Firefox findest du die Startseite unter *Einstellungen → Startseite*. Ein Lesezeichen legst du über das Sternsymbol in der Adressleiste an, oder noch schneller mit Strg+D.
 </Hint>
 
 <Solution>
@@ -101,7 +101,7 @@ Firefox: Menü → Einstellungen → Startseite
 Lesezeichen: Seite öffnen → Sternsymbol (oder Strg+D) → Ordner wählen/„Verein" anlegen
 ```
 
-Startseite und Lesezeichen einer Vereinsmaschine sind öffentlich und unkritisch — sie dürfen für alle sichtbar sein. Anders ist das bei der *nächsten* Aufgabe: Der Verlauf und gespeicherte Passwörter erzählen jedem Nachfolger, wer was gesucht und sich wo angemeldet hat.
+Startseite und Lesezeichen einer Vereinsmaschine sind öffentlich und unkritisch, sie dürfen für alle sichtbar sein. Anders ist das bei der *nächsten* Aufgabe: Der Verlauf und gespeicherte Passwörter erzählen jedem Nachfolger, wer was gesucht und sich wo angemeldet hat.
 
 </Solution>
 
@@ -113,20 +113,20 @@ Stelle den Browser so ein, dass auf dem Vereinslaptop keine Chronik und keine Pa
 
 1. Deaktiviere das Speichern des Verlaufs (Firefox: *Einstellungen → Datenschutz und Sicherheit → Chronik* → Häkchen bei „Chronik speichern" entfernen bzw. „niemals speichern" wählen).
 2. Schalte das Speichern von Passworten aus („Passwörter speichern vorschlagen" deaktivieren). Wer ein Vereinskonto braucht, benutzt einen eigenen Passwort-Manager oder meldet sich jedes Mal neu an.
-3. Prüfe, was der private Modus zusätzlich leistet — und was nicht. Wo bleibt trotzdem eine Spur (z. B. beim Internetanbieter, im Router-Protokoll oder beim Verein-Postfach)?
+3. Prüfe, was der private Modus zusätzlich leistet und was nicht. Wo bleibt trotzdem eine Spur (z. B. beim Internetanbieter, im Router-Protokoll oder beim Verein-Postfach)?
 
 <Hint level={1}>
 Der Verlauf ist das Tagebuch des vorherigen Benutzers. Auf einem *privaten* Rechner ist das praktisch; auf einem geteilten gehört er abgeschaltet. Cookies für die Vereinsseiten dürfen trotzdem erlaubt bleiben, sonst meldet sich die Seite bei jedem Besuch neu an.
 </Hint>
 <Hint level={2}>
-Im privaten Modus (Strg+Umschalt+P) speichert Firefox nach dem Schließen keine Chronik dieser Sitzung — aber Zugangsdaten, die du *in* der Sitzung eingibst, landen trotzdem beim jeweiligen Dienst, und der Netzbetreiber sieht, welche Server kontaktiert wurden.
+Im privaten Modus (Strg+Umschalt+P) speichert Firefox nach dem Schließen keine Chronik dieser Sitzung, aber Zugangsdaten, die du *in* der Sitzung eingibst, landen trotzdem beim jeweiligen Dienst, und der Netzbetreiber sieht, welche Server kontaktiert wurden.
 </Hint>
 
 <Solution>
 
-Erledigt ist die Aufgabe, wenn nach einem Testbesuch in der Chronik (Strg+H) keine neue Seite auftaucht und Firefox beim Anmelden auf einer Testseite kein Speichern anbietet. Typischer Fehler: Nur den privaten Modus zu benutzen, aber im normalen Modus surfen zu lassen — dann protokolliert der Browser fröhlich weiter.
+Erledigt ist die Aufgabe, wenn nach einem Testbesuch in der Chronik (Strg+H) keine neue Seite auftaucht und Firefox beim Anmelden auf einer Testseite kein Speichern anbietet. Typischer Fehler: Nur den privaten Modus zu benutzen, aber im normalen Modus surfen zu lassen, dann protokolliert der Browser fröhlich weiter.
 
-Faustregel für geteilte Rechner: **Nichts Persönliches speichern.** Keine Chronik, keine Passwörter, keine Autoausfülldaten. Wer sich im Vereinspostfach anmeldet, meldet sich danach auch wieder ab — die Sitzungs-Cookies sind sonst für den Nächsten noch gültig.
+Faustregel für geteilte Rechner: **Nichts Persönliches speichern.** Keine Chronik, keine Passwörter, keine Autoausfülldaten. Wer sich im Vereinspostfach anmeldet, meldet sich danach auch wieder ab, die Sitzungs-Cookies sind sonst für den Nächsten noch gültig.
 
 </Solution>
 
@@ -134,21 +134,21 @@ Faustregel für geteilte Rechner: **Nichts Persönliches speichern.** Keine Chro
 
 <Task title="Aufgabe 4: Anmeldung und Bildschirmsperre">
 
-Ein Pi/Ubuntu startet nach dem Einschalten mit einer Passwortabfrage. Fürs Vereinsheim wäre Bequemlichkeit gefragt — aber zu welchem Preis?
+Ein Pi/Ubuntu startet nach dem Einschalten mit einer Passwortabfrage. Fürs Vereinsheim wäre Bequemlichkeit gefragt, aber zu welchem Preis?
 
-1. Finde die Einstellung für die **automatische Anmeldung** heraus (GNOME: *Einstellungen → Benutzer*; Raspberry Pi OS: *Raspberry-Pi-Konfiguration → Boot → Auto-Login*). Schalte sie **nicht** einfach ein — notiere zuerst, was sie bedeutet.
+1. Finde die Einstellung für die **automatische Anmeldung** heraus (GNOME: *Einstellungen → Benutzer*; Raspberry Pi OS: *Raspberry-Pi-Konfiguration → Boot → Auto-Login*). Schalte sie **nicht** einfach ein, notiere zuerst, was sie bedeutet.
 2. Stelle die **automatische Bildschirmsperre** nach kurzer Leerlaufzeit ein (z. B. 5 Minuten) und prüfe die Sperrung einmal mit der Tastenkombination für „Bildschirm sperren".
 3. Formuliere eine Empfehlung für den Vereinslaptop: automatische Anmeldung ja oder nein? Begründe mit Blick auf Aufgabe 3.
 
 <Hint level={1}>
-Automatische Anmeldung heißt: Jeder, der den Laptop aufklappt, ist sofort *in Ihrem Benutzerkonto* — mit Zugriff auf E-Mail-Programm, Dateien und alles, was Aufgabe 3 schützen sollte. Die Bildschirmsperre schützt dagegen einen bereits laufenden, angemeldeten Desktop.
+Automatische Anmeldung heißt: Jeder, der den Laptop aufklappt, ist sofort *in Ihrem Benutzerkonto*, mit Zugriff auf E-Mail-Programm, Dateien und alles, was Aufgabe 3 schützen sollte. Die Bildschirmsperre schützt dagegen einen bereits laufenden, angemeldeten Desktop.
 </Hint>
 
 <Solution>
 
-Empfehlung für diesen Fall: **keine automatische Anmeldung**, dafür ein einfaches Vereinskonto mit Bildschirmsperre nach wenigen Minuten. Die Mitglieder tippen beim Start einmal das Passwort ein; wer den Laptop kurz allein lässt, findet ihn gesperrt vor. Die automatische Anmeldung ist dagegen nur auf Geräten sinnvoll, auf denen es nichts zu schützen gibt — etwa einem Info-Terminal ohne Konten und Dateien.
+Empfehlung für diesen Fall: **keine automatische Anmeldung**, dafür ein einfaches Vereinskonto mit Bildschirmsperre nach wenigen Minuten. Die Mitglieder tippen beim Start einmal das Passwort ein; wer den Laptop kurz allein lässt, findet ihn gesperrt vor. Die automatische Anmeldung ist dagegen nur auf Geräten sinnvoll, auf denen es nichts zu schützen gibt, etwa einem Info-Terminal ohne Konten und Dateien.
 
-Wichtige Unterscheidung: Die Bildschirmsperre ist kein Ausloggen. Programme (und offene Browser-Sitzungen) laufen weiter, nur Eingaben sind erst nach dem Entsperren möglich. Wer den Vereinslaptop wirklich „sauber" übergeben will, meldet sich am Ende ab — dann ist auch die Browser-Sitzung beendet.
+Wichtige Unterscheidung: Die Bildschirmsperre ist kein Ausloggen. Programme (und offene Browser-Sitzungen) laufen weiter, nur Eingaben sind erst nach dem Entsperren möglich. Wer den Vereinslaptop wirklich „sauber" übergeben will, meldet sich am Ende ab, dann ist auch die Browser-Sitzung beendet.
 
 </Solution>
 

@@ -31,7 +31,7 @@
     - Es zeigt die Seite `shut` in Abschnitt k.
     - Es installiert das Paket `shut`.
   correct: [0]
-  explanation: "`man -k` (wie `apropos`) durchsucht die Kurzbeschreibungen aller Handbuchseiten. So findest du `shutdown` aus Abschnitt 8, ohne den genauen Namen zu kennen. Im Browser-Linux fehlt der Suchindex — dort hilft Abschnitt 8 bzw. `ls /sbin`."
+  explanation: "`man -k` (wie `apropos`) durchsucht die Kurzbeschreibungen aller Handbuchseiten. So findest du `shutdown` aus Abschnitt 8, ohne den genauen Namen zu kennen. Im Browser-Linux fehlt der Suchindex, dort hilft Abschnitt 8 bzw. `ls /sbin`."
 
 - type: multiple
   question: Welche Befehle zeigen auf einem typischen Linux-System die angemeldeten Benutzer?
@@ -51,14 +51,14 @@
     - Der Befehl ist fehlgeschlagen.
     - Die UID deines Benutzers ist 0.
   correct: [0]
-  explanation: "`sudo` führt den Befehl als root aus, deshalb meldet `id -u` die UID von root. Dein eigener Benutzer behält seine UID ab 1000 — `id -u` ohne sudo zeigt sie."
+  explanation: "`sudo` führt den Befehl als root aus, deshalb meldet `id -u` die UID von root. Dein eigener Benutzer behält seine UID ab 1000, `id -u` ohne sudo zeigt sie."
 
 - type: single
-  question: "`man shutdown` zeigt die Seite „shutdown(2) — shut down part of a full-duplex connection\". Was ist der richtige Weg zum Handbuch des Herunterfahren-Befehls?"
+  question: "`man shutdown` zeigt die Seite „shutdown(2), shut down part of a full-duplex connection\". Was ist der richtige Weg zum Handbuch des Herunterfahren-Befehls?"
   options:
     - "`man 8 shutdown` (Abschnitt 8: Systemverwaltung) bzw. die Suche mit `man -k shut`"
     - "`man 1 shutdown` (Abschnitt 1: Benutzerbefehle)"
     - Es gibt kein Handbuch dazu.
     - Abschnitt 2 ist der richtige, shutdown(2) fährt das System herunter.
   correct: [0]
-  explanation: "Abschnitt 2 enthält Systemaufrufe — shutdown(2) betrifft Netzwerk-Sockets, nicht das Ausschalten des Rechners. Der Befehl zum Herunterfahren steht in Abschnitt 8. Die Abschnittsnummer im Handbuch schützt vor solchen Verwechslungen."
+  explanation: "Abschnitt 2 enthält Systemaufrufe, shutdown(2) betrifft Netzwerk-Sockets, nicht das Ausschalten des Rechners. Der Befehl zum Herunterfahren steht in Abschnitt 8. Die Abschnittsnummer im Handbuch schützt vor solchen Verwechslungen."

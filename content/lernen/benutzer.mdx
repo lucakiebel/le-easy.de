@@ -17,7 +17,7 @@ import Quiz from '@components/Quiz.astro';
 import Solution from '@components/Solution.astro';
 import Task from '@components/Task.astro';
 
-Linux ist ein Mehrbenutzer-System: Jede Person bekommt ein eigenes Konto mit eigener UID und eigenem Home-Verzeichnis — und darüber hinaus **Gruppen**, um Rechte teamweise zu vergeben, statt jedem Konto einzeln. In dieser Einheit richtest du eine kleine Firma ein: Gruppen, sechs Konten und die Mitgliedschaften dazu.
+Linux ist ein Mehrbenutzer-System: Jede Person bekommt ein eigenes Konto mit eigener UID und eigenem Home-Verzeichnis und darüber hinaus **Gruppen**, um Rechte teamweise zu vergeben, statt jedem Konto einzeln. In dieser Einheit richtest du eine kleine Firma ein: Gruppen, sechs Konten und die Mitgliedschaften dazu.
 
 <Classroom
   duration="2 Unterrichtsstunden"
@@ -27,21 +27,21 @@ Linux ist ein Mehrbenutzer-System: Jede Person bekommt ein eigenes Konto mit eig
 />
 
 :::caution
-Diese Einheit verändert das Benutzerverzeichnis des Systems (`/etc/passwd`, `/etc/group`). Übe im Browser-Linux oder auf einem Test-/VM-System — **nie auf einem Produktivsystem** mit echten Konten. Mit **Zurücksetzen** im Terminal-Panel beginnst du im Browser jederzeit frisch.
+Diese Einheit verändert das Benutzerverzeichnis des Systems (`/etc/passwd`, `/etc/group`). Übe im Browser-Linux oder auf einem Test-/VM-System, **nie auf einem Produktivsystem** mit echten Konten. Mit **Zurücksetzen** im Terminal-Panel beginnst du im Browser jederzeit frisch.
 :::
 
 ## Szenario
 
-Die Holzmann GmbH bekommt einen neuen Server (Abteilungen: Produktion, Buchhaltung, Verwaltung). Der Geschäftsführer beauftragt dich, die Gruppen und Benutzerkonten der sechs Angestellten einzurichten — nach der Tabelle, die das Vorbereitungsskript in deine Notizdatei geschrieben hat. Alle bekommen die Primärgruppe `mitarbeiter`, dazu die Sekundärgruppen ihrer Abteilung(en), ein eigenes Home-Verzeichnis unter `/home/<abteilung>/<name>` und die Bash als Login-Shell.
+Die Holzmann GmbH bekommt einen neuen Server (Abteilungen: Produktion, Buchhaltung, Verwaltung). Der Geschäftsführer beauftragt dich, die Gruppen und Benutzerkonten der sechs Angestellten einzurichten, nach der Tabelle, die das Vorbereitungsskript in deine Notizdatei geschrieben hat. Alle bekommen die Primärgruppe `mitarbeiter`, dazu die Sekundärgruppen ihrer Abteilung(en), ein eigenes Home-Verzeichnis unter `/home/<abteilung>/<name>` und die Bash als Login-Shell.
 
 ## Vorbereitung
 
 <EnvTabs>
   <Fragment slot="browser">
-    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. Du brauchst für alles `sudo` — im Browser-Linux läuft es ohne Passwortabfrage durch. Angelegte Benutzer überleben im Snapshot, bis du **Zurücksetzen** klickst.
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. Du brauchst für alles `sudo`, im Browser-Linux läuft es ohne Passwortabfrage durch. Angelegte Benutzer überleben im Snapshot, bis du **Zurücksetzen** klickst.
   </Fragment>
   <Fragment slot="pi">
-    Öffne auf dem Raspberry Pi das Terminal. `sudo` fragt hier nach *deinem* Passwort — das ist der normale Weg, Konten zu verwalten.
+    Öffne auf dem Raspberry Pi das Terminal. `sudo` fragt hier nach *deinem* Passwort, das ist der normale Weg, Konten zu verwalten.
   </Fragment>
   <Fragment slot="own">
     Öffne das Terminal deiner Distribution. Bitte nur auf einem Testsystem oder einer VM üben, nicht auf dem Rechner, den du täglich benutzt.
@@ -78,10 +78,10 @@ Das sind die Felder von `/etc/passwd`: Benutzername, Platzhalter `x` (das Passwo
 
 1. Lege die vier Gruppen `mitarbeiter`, `buchhaltung`, `verwaltung` und `produktion` an.
 2. Prüfe mit `getent group`, ob alle vier mit eigenen GIDs eingetragen sind.
-3. Warum reicht es nicht, nur die Abteilungen als Gruppen anzulegen — wozu die gemeinsame Primärgruppe `mitarbeiter`?
+3. Warum reicht es nicht, nur die Abteilungen als Gruppen anzulegen, wozu die gemeinsame Primärgruppe `mitarbeiter`?
 
 <Hint level={1}>
-`groupadd` ohne Optionen genügt für eine reine Gruppe. Existiert der Name schon, meldet `groupadd` einen Fehler — auf einem System, auf dem du die Gruppe schon angelegt hast, ist das kein Drama.
+`groupadd` ohne Optionen genügt für eine reine Gruppe. Existiert der Name schon, meldet `groupadd` einen Fehler, auf einem System, auf dem du die Gruppe schon angelegt hast, ist das kein Drama.
 </Hint>
 
 <Solution>
@@ -94,7 +94,7 @@ sudo groupadd produktion
 getent group mitarbeiter buchhaltung verwaltung produktion
 ```
 
-Jede Gruppe bekommt eine eigene GID. Die gemeinsame Primärgruppe ist die *Identität* aller Angestellten: Rechte auf gemeinsame Ablagen (die nächste Einheit behandelt Dateirechte) lassen sich damit an „alle Mitarbeiter" vergeben, ohne die Abteilungsstruktur zu kennen. Die Abteilung ist die fachliche Zugehörigkeit — sie kommt als Sekundärgruppe dazu.
+Jede Gruppe bekommt eine eigene GID. Die gemeinsame Primärgruppe ist die *Identität* aller Angestellten: Rechte auf gemeinsame Ablagen (die nächste Einheit behandelt Dateirechte) lassen sich damit an „alle Mitarbeiter" vergeben, ohne die Abteilungsstruktur zu kennen. Die Abteilung ist die fachliche Zugehörigkeit, sie kommt als Sekundärgruppe dazu.
 
 </Solution>
 
@@ -109,11 +109,11 @@ sudo useradd -m -d /home/buchhaltung/schmidt -g mitarbeiter -G buchhaltung,verwa
 ```
 
 1. Lege alle sechs Benutzer mit passendem Home, Primärgruppe, Sekundärgruppen und Bash-Shell an.
-2. Setze für jeden ein Anfangspasswort mit `chpasswd` (im Training genügen erkennbare Muster-Passwörter wie `Start2026!`, in echt gilt: lang und einzigartig — und beim ersten Login sofort ändern lassen, etwa mit `sudo chage -d 0 name`).
+2. Setze für jeden ein Anfangspasswort mit `chpasswd` (im Training genügen erkennbare Muster-Passwörter wie `Start2026!`, in echt gilt: lang und einzigartig und beim ersten Login sofort ändern lassen, etwa mit `sudo chage -d 0 name`).
 3. Prüfe eines der Konten: Zeige die `id`-Ausgabe und die Zeile aus `getent passwd`.
 
 <Hint level={1}>
-`useradd -m` erstellt das Home-Verzeichnis gleich mit — auch wenn der Pfad verschachtelt ist (`/home/buchhaltung/schmidt`). Fehlt `-m`, existiert das Konto zwar, aber ohne Home. Für Passwörter per `chpasswd` schickst du Zeilen der Form `name:passwort` über eine Pipe hinein.
+`useradd -m` erstellt das Home-Verzeichnis gleich mit, auch wenn der Pfad verschachtelt ist (`/home/buchhaltung/schmidt`). Fehlt `-m`, existiert das Konto zwar, aber ohne Home. Für Passwörter per `chpasswd` schickst du Zeilen der Form `name:passwort` über eine Pipe hinein.
 </Hint>
 
 <Solution>
@@ -139,7 +139,7 @@ getent passwd schmidt
 # schmidt:x:1001:1002::/home/buchhaltung/schmidt:/bin/bash
 ```
 
-Die GIDs hängen von der Reihenfolge ab, in der die Gruppen angelegt wurden — die Namen zählen. Wichtig ist die Aufteilung der Arbeit: `useradd` erledigt Konto, Home, Primär- und Sekundärgruppen in einem Rutsch; `chpasswd` setzt die Passwörter gebündelt, ohne dass jedes Passwort einzeln an der `passwd`-Rückfrage landet (die im Training niemandem etwas nützt, im Ernstfall aber diebssicherer ist).
+Die GIDs hängen von der Reihenfolge ab, in der die Gruppen angelegt wurden, die Namen zählen. Wichtig ist die Aufteilung der Arbeit: `useradd` erledigt Konto, Home, Primär- und Sekundärgruppen in einem Rutsch; `chpasswd` setzt die Passwörter gebündelt, ohne dass jedes Passwort einzeln an der `passwd`-Rückfrage landet (die im Training niemandem etwas nützt, im Ernstfall aber diebssicherer ist).
 
 </Solution>
 
@@ -151,7 +151,7 @@ Die Firma wächst und tauscht sich aus:
 
 1. Herr Kowalsky soll zusätzlich in der Verwaltung aushelfen: Nimm ihn in die Gruppe `verwaltung` auf, ohne seine Produktions-Gruppe zu verlieren. Prüfe mit `id kowalsky`.
 2. Frau Schmidt wechselt komplett in die Buchhaltung und verlässt die Verwaltung: Entferne sie dort wieder. Prüfe mit `groups schmidt`.
-3. Erkläre, warum für Schritt 1 das `-a` in `usermod -aG` so wichtig ist — was würde ohne `a` passieren?
+3. Erkläre, warum für Schritt 1 das `-a` in `usermod -aG` so wichtig ist, was würde ohne `a` passieren?
 
 <Hint level={1}>
 `usermod -G gruppe user` *setzt* die Sekundärgruppen neu auf genau diese Liste. Wer die Produktionsgruppe behalten will, braucht das Anhängen.
@@ -169,13 +169,13 @@ groups schmidt
 # schmidt : mitarbeiter buchhaltung
 ```
 
-Ohne das `-a` hätte Schritt 1 die Sekundärgruppen von Kowalsky komplett ersetzt: Aus `(produktion)` wäre `(verwaltung)` geworden — ein Fehler, der erst auffällt, wenn der Zugriff auf die Produktionsablage fehlt. Das `-a` (append) ist der Unterschied zwischen „hinzufügen" und „ersetzen". Wer Gruppen gezielt *setzen* will (etwa nach einem Abteilungswechsel), nimmt bewusst `usermod -G` ohne `-a` — dann aber mit der vollständigen neuen Liste.
+Ohne das `-a` hätte Schritt 1 die Sekundärgruppen von Kowalsky komplett ersetzt: Aus `(produktion)` wäre `(verwaltung)` geworden, ein Fehler, der erst auffällt, wenn der Zugriff auf die Produktionsablage fehlt. Das `-a` (append) ist der Unterschied zwischen „hinzufügen" und „ersetzen". Wer Gruppen gezielt *setzen* will (etwa nach einem Abteilungswechsel), nimmt bewusst `usermod -G` ohne `-a`, dann aber mit der vollständigen neuen Liste.
 
 </Solution>
 
 </Task>
 
-<Task title="Aufgabe 4: Konto löschen — mit Vorsicht">
+<Task title="Aufgabe 4: Konto löschen, mit Vorsicht">
 
 Herr Thomas verlässt die Firma. Beseitige sein Konto **auf diesem Übungssystem**:
 
@@ -184,7 +184,7 @@ Herr Thomas verlässt die Firma. Beseitige sein Konto **auf diesem Übungssystem
 3. Wann würdest du ein Konto *nicht* sofort löschen, sondern nur sperren?
 
 <Hint level={1}>
-`userdel` allein löscht nur den Kontoeintrag, das Home-Verzeichnis mit allen Dateien bleibt als Waise zurück. Für alles zusammen gibt es eine Option — und fürs bloße Sperren eine andere.
+`userdel` allein löscht nur den Kontoeintrag, das Home-Verzeichnis mit allen Dateien bleibt als Waise zurück. Für alles zusammen gibt es eine Option und fürs bloße Sperren eine andere.
 </Hint>
 
 <Solution>
@@ -195,7 +195,7 @@ id thomas                  # kein solches Konto mehr
 ls /home/produktion       # thomas ist aus der Ablage verschwunden
 ```
 
-Das `-r` in `userdel -r` entfernt das Home-Verzeichnis gleich mit — auf einem echten Server heißt das: Daten weg, unwiderruflich, falls du kein Backup hast. Bevor man löscht, gehören Fragen dazu: Sind die Dateien noch gebraucht? Ist das Konto vielleicht nur ruhend (Elternzeit, Auslandsjahr)? Werden Zugriffe auf das Konto noch für Auswertungen gebraucht (Logs nennen UIDs)?
+Das `-r` in `userdel -r` entfernt das Home-Verzeichnis gleich mit, auf einem echten Server heißt das: Daten weg, unwiderruflich, falls du kein Backup hast. Bevor man löscht, gehören Fragen dazu: Sind die Dateien noch gebraucht? Ist das Konto vielleicht nur ruhend (Elternzeit, Auslandsjahr)? Werden Zugriffe auf das Konto noch für Auswertungen gebraucht (Logs nennen UIDs)?
 
 Die schonendere Alternative ist das **Sperren**: `sudo passwd -l thomas` (oder `usermod -L`) sperrt das Passwort, das Konto bleibt mit allen Zuordnungen erhalten und kann jederzeit wieder entsperrt werden (`-u`). Löschen ist der letzte Schritt, nicht der erste.
 

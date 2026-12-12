@@ -38,7 +38,7 @@ Du bist neu im IT-Team einer Firma. Ein Kollege meldet sich: Sein Rechner „spi
 
 <EnvTabs>
   <Fragment slot="browser">
-    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. Das Terminal bleibt offen, wenn du die Seite wechselst. Du bist automatisch als Benutzer `lerner` angemeldet — die Shell meldet sich mit `lerner@le-linux:~$`.
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. Das Terminal bleibt offen, wenn du die Seite wechselst. Du bist automatisch als Benutzer `lerner` angemeldet, die Shell meldet sich mit `lerner@le-linux:~$`.
   </Fragment>
   <Fragment slot="pi">
     Öffne auf dem Raspberry Pi das Terminal über das Symbol in der oberen Leiste. Du bist mit deinem normalen Benutzerkonto angemeldet (meist `pi`), nicht als `root`.
@@ -50,7 +50,7 @@ Du bist neu im IT-Team einer Firma. Ein Kollege meldet sich: Sein Rechner „spi
 
 <PrepScript unit="erste-kommandos" />
 
-Die Zeile vor deiner Eingabe heißt **Prompt**. Lies ihn so: `lerner@le-linux:~$` — Benutzer `lerner` auf Rechner `le-linux`, aktuelles Verzeichnis `~` (dein Home-Verzeichnis). Das Zeichen am Ende sagt, wer du bist: `$` ist ein normaler Benutzer, `#` ist `root`, der Administrator.
+Die Zeile vor deiner Eingabe heißt **Prompt**. Lies ihn so: `lerner@le-linux:~$`. Benutzer `lerner` auf Rechner `le-linux`, aktuelles Verzeichnis `~` (dein Home-Verzeichnis). Das Zeichen am Ende sagt, wer du bist: `$` ist ein normaler Benutzer, `#` ist `root`, der Administrator.
 
 ## Die wichtigsten Befehle
 
@@ -89,7 +89,7 @@ hostname    # le-linux im Browser-Linux, sonst der Name deines Systems
 id          # uid=1000(lerner) gid=1000(lerner) Gruppen=1000(lerner)
 ```
 
-`id` zeigt die **UID** (User-ID) des Benutzers — sie ist eindeutig, der Name ist nur die lesbare Fassung. Dazu kommen die Gruppen, denen der Benutzer angehört. Dein normaler Benutzer arbeitet mit einer UID ab 1000. Die UID `0` gehört immer `root`.
+`id` zeigt die **UID** (User-ID) des Benutzers, sie ist eindeutig, der Name ist nur die lesbare Fassung. Dazu kommen die Gruppen, denen der Benutzer angehört. Dein normaler Benutzer arbeitet mit einer UID ab 1000. Die UID `0` gehört immer `root`.
 
 </Solution>
 
@@ -99,7 +99,7 @@ id          # uid=1000(lerner) gid=1000(lerner) Gruppen=1000(lerner)
 
 1. Wie lange ist das System schon an? Finde es mit einem Befehl heraus.
 2. Wann genau war der letzte Systemstart?
-3. Versuche zusätzlich `who` und `w`. Was steht da — und was ist im Browser-Linux anders?
+3. Versuche zusätzlich `who` und `w`. Was steht da und was ist im Browser-Linux anders?
 
 <Hint level={1}>
 Ein Befehl zeigt die Laufzeit und die Systemlast in einer Zeile. Für den exakten Startzeitpunkt gibt es eine Option von `who`.
@@ -114,7 +114,7 @@ who -b     # system boot  Dec 11 14:02  (exakter Startzeitpunkt)
 
 `uptime` zeigt die Uhrzeit, die Laufzeit (hier 23 Minuten), die Zahl der angemeldeten Benutzer und die Last („load average").
 
-Im Browser-Linux zeigen `who` und `w` dagegen **niemanden** an, auch nicht dich. Das liegt daran, dass die automatische Anmeldung an der seriellen Konsole nicht wie eine normale Anmeldung protokolliert wird — die Liste der angemeldeten Benutzer (in der Datenbank *utmp*) bleibt leer. Auf dem Raspberry Pi und auf eigenem Linux siehst du dich dort mit Terminal und Anmeldezeit. Der Boot-Zeitpunkt mit `who -b` funktioniert in allen Umgebungen.
+Im Browser-Linux zeigen `who` und `w` dagegen **niemanden** an, auch nicht dich. Das liegt daran, dass die automatische Anmeldung an der seriellen Konsole nicht wie eine normale Anmeldung protokolliert wird, die Liste der angemeldeten Benutzer (in der Datenbank *utmp*) bleibt leer. Auf dem Raspberry Pi und auf eigenem Linux siehst du dich dort mit Terminal und Anmeldezeit. Der Boot-Zeitpunkt mit `who -b` funktioniert in allen Umgebungen.
 
 </Solution>
 
@@ -127,14 +127,14 @@ Ins Ticket gehört auch die Frage, wie man den Rechner sauber herunterfährt. **
 1. Öffne das Handbuch zu `ls` mit `man ls`. Wie blätterst du darin? Wie beendest du die Anzeige wieder? Was steht unter `NAME` und `SYNOPSIS`?
 2. Suche nach dem Stichwort `shut` in den Handbüchern. Probiere:
    - auf dem Pi und auf eigenem Linux: `man -k shut` (sucht in den Kurzbeschreibungen aller Handbuchseiten)
-   - im Browser-Linux: `man -k shut` findet dort *nichts* — die minimale Alpine-Umgebung hat keinen Suchindex gebaut. Was geht stattdessen?
+   - im Browser-Linux: `man -k shut` findet dort *nichts*, die minimale Alpine-Umgebung hat keinen Suchindex gebaut. Was geht stattdessen?
 3. Wie heißt der Befehl zum Herunterfahren auf deinem System? Woran erkennst du in der Handbuchliste, dass du die richtige Seite gefunden hast?
 
 <Hint level={1}>
-In der Handbuchanzeige blätterst du mit der Leertaste (oder Pfeiltasten) und beendest sie mit `q`. Handbuchseiten sind nach Abschnitten sortiert — Abschnitt 8 ist für Systemverwaltung gedacht. `ls /sbin` zeigt die Verwaltungsbefehle.
+In der Handbuchanzeige blätterst du mit der Leertaste (oder Pfeiltasten) und beendest sie mit `q`. Handbuchseiten sind nach Abschnitten sortiert. Abschnitt 8 ist für Systemverwaltung gedacht. `ls /sbin` zeigt die Verwaltungsbefehle.
 </Hint>
 <Hint level={2}>
-Im Browser-Linux gibt es keinen `shutdown`-Befehl, wohl aber `poweroff`. Und Vorsicht: `man shutdown` ohne Abschnitt zeigt Abschnitt 2 — das ist der Netzwerk-Systemaufruf für Sockets, *nicht* der Befehl zum Herunterfahren.
+Im Browser-Linux gibt es keinen `shutdown`-Befehl, wohl aber `poweroff`. Und Vorsicht: `man shutdown` ohne Abschnitt zeigt Abschnitt 2, das ist der Netzwerk-Systemaufruf für Sockets, *nicht* der Befehl zum Herunterfahren.
 </Hint>
 
 <Solution>
@@ -144,9 +144,9 @@ man ls        # Handbuch öffnen; mit q beenden, Leertaste blättert weiter
 man -k shut   # Pi/eigenes Linux: findet u. a. shutdown(8)
 ```
 
-Auf dem Pi und auf eigenem Linux listet `man -k shut` die Seiten mit „shut" in der Kurzbeschreibung, darunter `shutdown` aus Abschnitt 8 (Systemverwaltung). Das Handbuch dazu (`man shutdown`) erklärt die Optionen, etwa `-h` (halt) und Zeitangaben wie `now` oder `+15` (in 15 Minuten). Beenden statt herunterfahren wäre `shutdown -r` — Vorsicht, damit startest du neu.
+Auf dem Pi und auf eigenem Linux listet `man -k shut` die Seiten mit „shut" in der Kurzbeschreibung, darunter `shutdown` aus Abschnitt 8 (Systemverwaltung). Das Handbuch dazu (`man shutdown`) erklärt die Optionen, etwa `-h` (halt) und Zeitangaben wie `now` oder `+15` (in 15 Minuten). Beenden statt herunterfahren wäre `shutdown -r`. Vorsicht, damit startest du neu.
 
-Im Browser-Linux ist das anders: `man -k shut` meldet „nothing appropriate", weil kein Suchindex (`apropos`-Datenbank) erzeugt wurde, und einen `shutdown`-Befehl gibt es nicht — die minimalen Werkzeuge heißen `poweroff`, `halt`, `reboot` in `/sbin`. Findbar sind sie zum Beispiel mit `command -v poweroff` oder über `ls /sbin`. Die Seite `man shutdown` zeigt hier Abschnitt 2: den Systemaufruf, mit dem ein Programm eine Netzverbindung halb schließt. Gleiche Namensgebung, völlig andere Bedeutung — die Abschnittsnummer im Handbuch schützt vor Verwechslungen.
+Im Browser-Linux ist das anders: `man -k shut` meldet „nothing appropriate", weil kein Suchindex (`apropos`-Datenbank) erzeugt wurde, und einen `shutdown`-Befehl gibt es nicht, die minimalen Werkzeuge heißen `poweroff`, `halt`, `reboot` in `/sbin`. Findbar sind sie zum Beispiel mit `command -v poweroff` oder über `ls /sbin`. Die Seite `man shutdown` zeigt hier Abschnitt 2: den Systemaufruf, mit dem ein Programm eine Netzverbindung halb schließt. Gleiche Namensgebung, völlig andere Bedeutung, die Abschnittsnummer im Handbuch schützt vor Verwechslungen.
 
 **Führe den Befehl in dieser Einheit nicht aus:** Im Browser-Linux beendet er die virtuelle Maschine (mit **Zurücksetzen** in der Terminal-Leiste startest du frisch), auf dem Pi trennt er allen die Verbindung. In einer eigenen VM darfst du es später ausprobieren.
 
@@ -154,28 +154,28 @@ Im Browser-Linux ist das anders: `man -k shut` meldet „nothing appropriate", w
 
 </Task>
 
-<Task title="Aufgabe 4: Adminrechte — sudo und su">
+<Task title="Aufgabe 4: Adminrechte, sudo und su">
 
 1. Führe `sudo id -u` aus. Was kommt heraus, und warum?
 2. Wechsle mit `sudo -i` in eine root-Shell. Wie sieht der Prompt jetzt aus? Kehre mit `exit` zu deinem Benutzer zurück.
 3. Worin unterscheiden sich `sudo` und `su` grundsätzlich? Wann würdest du welchen Weg nehmen?
 
 <Hint level={1}>
-`sudo` führt *einen* Befehl als root aus, danach bist du wieder du selbst. Für eine ganze root-Sitzung gibt es eine Option davon — und ein zweites, klassisches Programm.
+`sudo` führt *einen* Befehl als root aus, danach bist du wieder du selbst. Für eine ganze root-Sitzung gibt es eine Option davon und ein zweites, klassisches Programm.
 </Hint>
 
 <Solution>
 
 ```bash
-sudo id -u    # 0 — die UID von root
+sudo id -u    # 0, die UID von root
 sudo -i       # root-Shell öffnen, Prompt endet jetzt auf #
 whoami        # root
 exit          # zurück zu deinem Benutzer
 ```
 
-`sudo` lässt einen normalen Benutzer einzelne Befehle als `root` ausführen — nach einer kurzen Bestätigung (im Browser-Linux ist sie voreingestellt, auf dem Pi und auf eigenem Linux gibst du dein eigenes Passwort ein, das du dabei nicht siehst). `sudo -i` öffnet gleich eine komplette root-Shell, erkennbar am `#` im Prompt.
+`sudo` lässt einen normalen Benutzer einzelne Befehle als `root` ausführen, nach einer kurzen Bestätigung (im Browser-Linux ist sie voreingestellt, auf dem Pi und auf eigenem Linux gibst du dein eigenes Passwort ein, das du dabei nicht siehst). `sudo -i` öffnet gleich eine komplette root-Shell, erkennbar am `#` im Prompt.
 
-Das klassische Gegenstück ist `su` („switch user"): Ohne Angabe meldest du dich damit als `root` an — dafür brauchst du das **root-Passwort**, nicht dein eigenes. Moderne Systeme richten `sudo` ein und lassen das root-Konto gesperrt; dann ist `su` ohne Root-Passwort nicht möglich, `sudo` aber sehr wohl. Merksatz: `sudo` beantwortet die Frage „darf *dieser Benutzer* das?", `su` fragt „wer bist du jetzt?".
+Das klassische Gegenstück ist `su` („switch user"): Ohne Angabe meldest du dich damit als `root` an, dafür brauchst du das **root-Passwort**, nicht dein eigenes. Moderne Systeme richten `sudo` ein und lassen das root-Konto gesperrt; dann ist `su` ohne Root-Passwort nicht möglich, `sudo` aber sehr wohl. Merksatz: `sudo` beantwortet die Frage „darf *dieser Benutzer* das?", `su` fragt „wer bist du jetzt?".
 
 </Solution>
 

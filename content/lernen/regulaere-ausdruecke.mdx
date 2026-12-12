@@ -1,6 +1,6 @@
 ---
 title: Reguläre Ausdrücke
-description: "In Webserver-Logs Muster erkennen, filtern, zählen und anonymisieren – reguläre Ausdrücke mit grep und sed."
+description: "In Webserver-Logs Muster erkennen, filtern, zählen und anonymisieren, reguläre Ausdrücke mit grep und sed."
 unit: regulaere-ausdruecke
 objectives: ['3.2']
 environments: [browser, pi, own]
@@ -17,12 +17,12 @@ import Quiz from '@components/Quiz.astro';
 import Solution from '@components/Solution.astro';
 import Task from '@components/Task.astro';
 
-Wer in einer großen Textdatei immer dieselbe Art von Zeile sucht, formuliert das Muster einmal als **regulären Ausdruck** — und lässt den Computer den Rest machen. Ein Webserver-Log ist dafür das perfekte Spielfeld: Jede Zeile folgt demselben Bauplan, und die Fragen sind immer dieselben: Wie viele Zugriffe? Welche waren Fehler? Was wurde übertragen?
+Wer in einer großen Textdatei immer dieselbe Art von Zeile sucht, formuliert das Muster einmal als **regulären Ausdruck** und lässt den Computer den Rest machen. Ein Webserver-Log ist dafür das perfekte Spielfeld: Jede Zeile folgt demselben Bauplan, und die Fragen sind immer dieselben: Wie viele Zugriffe? Welche waren Fehler? Was wurde übertragen?
 
 <Classroom
   duration="2 Unterrichtsstunden"
   groupFormat="Partnerarbeit"
-  presentation="Jedes Paar zeigt einen seiner Befehle und erklärt das Muster darin — welche Zeichen Klasse, Anker und Joker sind."
+  presentation="Jedes Paar zeigt einen seiner Befehle und erklärt das Muster darin, welche Zeichen Klasse, Anker und Joker sind."
   evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
 />
 
@@ -78,7 +78,7 @@ Zwei Schalter von `grep` wirst du ständig brauchen: `-E` schaltet die erweitert
 3. Wie viele Zeilen beginnen mit der internen Adresse `192.168.10.21`?
 
 <Hint level={1}>
-Fürs Zählen aller Zeilen genügt `wc -l`. Für die Datumsfrage wird aus dem `grep` von eben eine `grep -c`-Zählung — das Datum steht unverändert in jeder Zeile. Für den Zeilenanfang gibt es einen Anker: `^` direkt vor dem Muster.
+Fürs Zählen aller Zeilen genügt `wc -l`. Für die Datumsfrage wird aus dem `grep` von eben eine `grep -c`-Zählung, das Datum steht unverändert in jeder Zeile. Für den Zeilenanfang gibt es einen Anker: `^` direkt vor dem Muster.
 </Hint>
 
 <Solution>
@@ -89,7 +89,7 @@ grep -c '12/Dec/2026' ~/logs/access.log # 15 am 12.12.2026
 grep -c '^192.168.10.21' ~/logs/access.log  # 4 Zeilen von der internen Adresse
 ```
 
-Das `^` ist der Unterschied zwischen „irgendwo in der Zeile" und „am Zeilenanfang": Ohne `^` würde `grep '192.168.10.21'` auch Zeilen treffen, in denen die Adresse irgendwo später auftaucht. Die interne Adresse des Vereinsnetzes steht hier an erster Stelle jeder ihrer Zeilen — genau dafür ist der Anker da.
+Das `^` ist der Unterschied zwischen „irgendwo in der Zeile" und „am Zeilenanfang": Ohne `^` würde `grep '192.168.10.21'` auch Zeilen treffen, in denen die Adresse irgendwo später auftaucht. Die interne Adresse des Vereinsnetzes steht hier an erster Stelle jeder ihrer Zeilen, genau dafür ist der Anker da.
 
 </Solution>
 
@@ -98,7 +98,7 @@ Das `^` ist der Unterschied zwischen „irgendwo in der Zeile" und „am Zeilena
 <Task title="Aufgabe 2: Muster mit Klassen und Quantoren bauen">
 
 1. Schreibe ein Muster, das den Anfang jeder Zeile prüft: eine IPv4-Adresse (`Zahl.Zahl.Zahl.Zahl`) gefolgt von einem Leerzeichen. Zähle die Treffer.
-2. Wie viele Zugriffe waren Fehler — Statuscodes von 400 bis 599? Der Statuscode steht in Anführungszeichen-Zeile nach dem Pfad, also etwa `" 404 `.
+2. Wie viele Zugriffe waren Fehler. Statuscodes von 400 bis 599? Der Statuscode steht in Anführungszeichen-Zeile nach dem Pfad, also etwa `" 404 `.
 3. Erkläre einem Partner, warum du für den Punkt im Muster ein `\.` brauchst und nicht nur den Punkt.
 
 <Hint level={1}>
@@ -108,11 +108,11 @@ Für „eine oder mehr Ziffern" brauchst du Klasse plus Quantor: `[0-9]+`, und d
 <Solution>
 
 ```bash
-grep -cE '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+ ' ~/logs/access.log   # 20 — jede Zeile beginnt mit einer IPv4-Adresse
+grep -cE '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+ ' ~/logs/access.log   # 20, jede Zeile beginnt mit einer IPv4-Adresse
 grep -cE '" [45][0-9][0-9] ' ~/logs/access.log                  # 5 Fehler: 3× 404, 1× 403, 1× 500
 ```
 
-`[0-9]+` heißt: ein Zeichen aus der Klasse Ziffern, ein- oder mehrmals. Vier solcher Gruppen, durch Punkte verbunden, beschreiben genau eine IPv4-Adresse. Das `\.` ist Pflichtprogramm: Der bloße Punkt wäre „irgendein Zeichen" — das Muster `203x0y113z10` würde dann als Adresse durchgehen. Erst `\.` verlangt an dieser Stelle einen echten Punkt.
+`[0-9]+` heißt: ein Zeichen aus der Klasse Ziffern, ein- oder mehrmals. Vier solcher Gruppen, durch Punkte verbunden, beschreiben genau eine IPv4-Adresse. Das `\.` ist Pflichtprogramm: Der bloße Punkt wäre „irgendein Zeichen", das Muster `203x0y113z10` würde dann als Adresse durchgehen. Erst `\.` verlangt an dieser Stelle einen echten Punkt.
 
 Die Fehlerzeilen erkennst du am Muster `" [45][0-9][0-9] `: Anführungszeichen und Leerzeichen davor (das trennt den Status sauber vom Pfad), dann `4` oder `5`, dann zwei Ziffern. Treffer sind die 404-Seiten, der Tippfehler-Zugriff mit 403 und der gescheiterte Login-Versuch mit 500.
 
@@ -126,7 +126,7 @@ Die Fehlerzeilen erkennst du am Muster `" [45][0-9][0-9] `: Anführungszeichen u
 2. Extrahiere nur die übertragenen Bytes aus jeder Zeile (sie stehen am Zeilenende) und liste die drei größten Downloads absteigend.
 
 <Hint level={1}>
-Zum Weglassen kehrt `-v` die Auswahl um. Zum Extrahieren nur des Musters brauchst du `-o` — und das Muster muss auf das Zeilenende zeigen: `[0-9]+$`.
+Zum Weglassen kehrt `-v` die Auswahl um. Zum Extrahieren nur des Musters brauchst du `-o` und das Muster muss auf das Zeilenende zeigen: `[0-9]+$`.
 </Hint>
 
 <Solution>
@@ -139,7 +139,7 @@ grep -oE '[0-9]+$' ~/logs/access.log | sort -nr | head -3
 # 22140
 ```
 
-Die größte Übertragung ist das Rootfs-Paket des Browser-Linux mit knapp 35 MB — ein einzelner Download, der mehr Bytes bewegt als alle Seitenaufrufe des Tages zusammen. Genau solche Spitzen findet man mit der Kombination aus Extraktion (`-oE '…$'`), numerischem Sortieren (`sort -nr`) und `head`. Merke: `grep` findet, `sort` ordnet — die Pipe macht aus beiden einen Arbeitsablauf.
+Die größte Übertragung ist das Rootfs-Paket des Browser-Linux mit knapp 35 MB, ein einzelner Download, der mehr Bytes bewegt als alle Seitenaufrufe des Tages zusammen. Genau solche Spitzen findet man mit der Kombination aus Extraktion (`-oE '…$'`), numerischem Sortieren (`sort -nr`) und `head`. Merke: `grep` findet, `sort` ordnet, die Pipe macht aus beiden einen Arbeitsablauf.
 
 </Solution>
 
@@ -153,19 +153,19 @@ Bevor du die Logdatei in der Gruppe teilst, sollen alle IP-Adressen durch `XXX.X
 2. Prüfe: Wie viele Zeilen enthalten jetzt `XXX`? Findet das Muster von Aufgabe 2 noch eine echte Adresse?
 
 <Hint level={1}>
-`sed` arbeitet zeilenweise mit demselben Muster wie `grep`. Die Ersetzung schreibt man als `s/altes/neues/g` — das `g` am Ende ersetzt *alle* Vorkommen pro Zeile. Mit `>` in eine neue Datei umleiten statt die Originaldatei anzufassen.
+`sed` arbeitet zeilenweise mit demselben Muster wie `grep`. Die Ersetzung schreibt man als `s/altes/neues/g`, das `g` am Ende ersetzt *alle* Vorkommen pro Zeile. Mit `>` in eine neue Datei umleiten statt die Originaldatei anzufassen.
 </Hint>
 
 <Solution>
 
 ```bash
 sed 's/[0-9]*\.[0-9]*\.[0-9]*\.[0-9]*/XXX.XXX.XXX.XXX/g' ~/logs/access.log > ~/logs/access-anonym.log
-grep -c 'XXX' ~/logs/access-anonym.log   # 20 — jede Zeile hatte eine Adresse
+grep -c 'XXX' ~/logs/access-anonym.log   # 20, jede Zeile hatte eine Adresse
 ```
 
-Im Standard-`grep`/`sed` ohne `-E` heißt „ein- oder mehrmal" übrigens `\+` — wer's ohne `-E` mit `+` versucht, sucht ein wörtliches Pluszeichen. Hier genügt `*` („kein- bis beliebig oft"), weil die Adressen immer mit Ziffern beginnen.
+Im Standard-`grep`/`sed` ohne `-E` heißt „ein- oder mehrmal" übrigens `\+`, wer's ohne `-E` mit `+` versucht, sucht ein wörtliches Pluszeichen. Hier genügt `*` („kein- bis beliebig oft"), weil die Adressen immer mit Ziffern beginnen.
 
-Ein Hinweis in eigener Sache: IP-Adressen gelten als personenbezogene Daten. Anonymisierte Logs sind genau das Werkzeug, mit dem man Serverstatistiken auswertet, ohne Besucheradressen weiterzugeben — diese Seite selbst verzichtet auf Tracking und wertet nur anonymisierte Server-Logs aus.
+Ein Hinweis in eigener Sache: IP-Adressen gelten als personenbezogene Daten. Anonymisierte Logs sind genau das Werkzeug, mit dem man Serverstatistiken auswertet, ohne Besucheradressen weiterzugeben, diese Seite selbst verzichtet auf Tracking und wertet nur anonymisierte Server-Logs aus.
 
 </Solution>
 

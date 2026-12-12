@@ -1,10 +1,11 @@
 ---
 /**
- * Print/plain rendering of a unit: the MDX content with plain (static)
- * component substitutions — no Starlight chrome, no terminal panel,
- * no interactive controls. Two variants:
- *   student   – hints visible, solutions omitted, quiz as a worksheet
- *   solutions – everything opened, quiz answers marked (teacher version)
+ * Print/plain rendering of a unit: the MDX content on a bare page (no
+ * Starlight chrome, no terminal panel). The unit components detect the
+ * /plain/ route themselves and render statically (see e.g. Quiz.astro),
+ * so no component mapping is needed here.
+ *   student: hints visible, solutions omitted, quiz as a worksheet
+ *   solutions, everything opened, quiz answers marked (teacher version)
  */
 import { getEntry, render, type CollectionEntry } from 'astro:content';
 import { ENV_LABELS, type Env } from '../../lib/store';
@@ -44,7 +45,7 @@ const prereqs = prerequisites.filter(Boolean);
 </nav>
 
 <main class="plain-main">
-  <h1>{data.title}{solutions && ' – Lösungen'}</h1>
+  <h1>{data.title}{solutions && ', Lösungen'}</h1>
   <p class="plain-meta">
     {data.objectives?.length ? <span>LPI-Lernziele: {data.objectives.join(', ')} · </span> : null}
     {data.duration ? <span>Dauer: {data.duration} · </span> : null}

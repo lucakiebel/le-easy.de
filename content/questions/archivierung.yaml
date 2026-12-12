@@ -1,10 +1,10 @@
 - type: gap
   question: Mit welchem Befehl erstellst du das Archiv `projekt.tar` aus dem Ordner `projekt`? (ohne Kompression)
   accept: ["tar -cf projekt.tar projekt"]
-  explanation: "`tar -cf projekt.tar projekt` — `c` erstellt das Archiv, `f` sagt: Der Archivname folgt direkt danach, dann die Dateien. Die Reihenfolge `cf` ist Konvention und wird von tar erzwungen."
+  explanation: "`tar -cf projekt.tar projekt`, `c` erstellt das Archiv, `f` sagt: Der Archivname folgt direkt danach, dann die Dateien. Die Reihenfolge `cf` ist Konvention und wird von tar erzwungen."
 
 - type: single
-  question: Was macht `tar` allein — ohne `z`, `j` oder `J`?
+  question: Was macht `tar` allein, ohne `z`, `j` oder `J`?
   options:
     - Es fasst Dateien zu einem Archiv zusammen, komprimiert aber nicht
     - Es komprimiert Dateien mit gzip
@@ -21,7 +21,7 @@
     - "`gzip -l projekt.tar.gz`"
     - "`cat projekt.tar.gz`"
   correct: [0]
-  explanation: "Das `t` in `tar -tf` steht für *list* und zeigt die Dateinamen im Archiv. Das Archiv muss dafür gar nicht erst ausgepackt werden — die Kompression merkt tar an der Endung bzw. am `z` in der Option."
+  explanation: "Das `t` in `tar -tf` steht für *list* und zeigt die Dateinamen im Archiv. Das Archiv muss dafür gar nicht erst ausgepackt werden, die Kompression merkt tar an der Endung bzw. am `z` in der Option."
 
 - type: single
   question: Du führst `gzip notizen.txt` aus. Was passiert?
@@ -31,7 +31,7 @@
     - Es entsteht ein Ordner `notizen.txt` mit der komprimierten Datei darin
     - Es passiert nichts, gzip braucht ein Archiv
   correct: [0]
-  explanation: "`gzip datei` komprimiert die Datei und löscht danach das Original — es bleibt nur `datei.gz`. Wer das Original behalten will, nimmt `gzip -k` oder packt gleich mit `tar -czf`."
+  explanation: "`gzip datei` komprimiert die Datei und löscht danach das Original, es bleibt nur `datei.gz`. Wer das Original behalten will, nimmt `gzip -k` oder packt gleich mit `tar -czf`."
 
 - type: multiple
   question: Welche Aussagen zum Komprimieren stimmen? (Mehrfachantwort)
@@ -41,7 +41,7 @@
     - xz erzeugt meist die kleinsten, gzip die schnellsten Archive
     - Komprimieren verändert den Inhalt der Dateien beim Entpacken
   correct: [0, 1, 2]
-  explanation: "Kompressoren ersetzen Muster durch Verweise — Wiederholungstext schrumpft stark, Zufallsdaten haben keine Muster und bleiben gleich groß. Das Entpacken stellt die Dateien bitgenau wieder her, deshalb ist `diff -r` die Prüfung der Wahl."
+  explanation: "Kompressoren ersetzen Muster durch Verweise. Wiederholungstext schrumpft stark, Zufallsdaten haben keine Muster und bleiben gleich groß. Das Entpacken stellt die Dateien bitgenau wieder her, deshalb ist `diff -r` die Prüfung der Wahl."
 
 - type: single
   question: Mit welcher Option entpackst du in einen anderen Ordner, ohne dein Arbeitsverzeichnis zu verändern?

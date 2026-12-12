@@ -25,7 +25,7 @@ try {
     if (!wrapper?.dataset.unit || !button) return;
     const done = Boolean(getState().units[wrapper.dataset.unit]?.done);
     button.setAttribute('aria-pressed', String(done));
-    button.textContent = done ? 'Erledigt – wieder öffnen' : 'Einheit als erledigt markieren';
+    button.textContent = done ? 'Erledigt, wieder öffnen' : 'Einheit als erledigt markieren';
   }
 
   document.addEventListener('click', (event) => {

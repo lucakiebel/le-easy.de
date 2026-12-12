@@ -67,7 +67,7 @@ const plain = Astro.url.pathname.startsWith('/plain/');
   document.addEventListener('astro:page-load', fillOneLiners);
 
   // Plain/print views: replace the <adresse-dieser-seite> placeholder with the
-  // real origin — per ?host= query param (used by the PDF generation), else
+  // real origin, per ?host= query param (used by the PDF generation), else
   // PUBLIC_SITE_URL from the build environment, else this page's origin.
   function fillPlainOrigins() {
     const params = new URLSearchParams(location.search);

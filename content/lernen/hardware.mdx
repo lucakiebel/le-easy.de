@@ -18,10 +18,10 @@ import Quiz from '@components/Quiz.astro';
 import Solution from '@components/Solution.astro';
 import Task from '@components/Task.astro';
 
-Linux läuft auf allem Möglichen — aber nicht jede Hardware ist gleich gut dafür geeignet. In dieser Einheit schaust du dir zuerst an, welche Hardware *dein* System wirklich hat, und stellst dann für einen Freund einen neuen Rechner zusammen: schnell im Start, leise genug fürs Wohnzimmer und ohne Linux-Überraschungen.
+Linux läuft auf allem Möglichen, aber nicht jede Hardware ist gleich gut dafür geeignet. In dieser Einheit schaust du dir zuerst an, welche Hardware *dein* System wirklich hat, und stellst dann für einen Freund einen neuen Rechner zusammen: schnell im Start, leise genug fürs Wohnzimmer und ohne Linux-Überraschungen.
 
 :::note[Am besten auf dem Raspberry Pi]
-Das Browser-Linux zeigt dir emulierte Hardware — die Befehle funktionieren, aber was sie melden, ist eine virtuelle Maschine (Details in Aufgabe 1). Für echte Bestandsaufnahme ist der Pi oder dein eigenes Linux die bessere Bühne.
+Das Browser-Linux zeigt dir emulierte Hardware, die Befehle funktionieren, aber was sie melden, ist eine virtuelle Maschine (Details in Aufgabe 1). Für echte Bestandsaufnahme ist der Pi oder dein eigenes Linux die bessere Bühne.
 :::
 
 <Classroom
@@ -33,19 +33,19 @@ Das Browser-Linux zeigt dir emulierte Hardware — die Befehle funktionieren, ab
 
 ## Szenario
 
-Ein Freund möchte sich einen neuen Computer selbst zusammenbauen, um Geld zu sparen. Er braucht den Rechner für Büroarbeit, Surfen und gelegentliche Videobearbeitung, er soll **leise** sein, **schnell booten** (Budget etwa 600 €) — und es kommt Linux darauf. Du bist als Berater gefragt: welche Teile, und worauf ist bei Linux zu achten?
+Ein Freund möchte sich einen neuen Computer selbst zusammenbauen, um Geld zu sparen. Er braucht den Rechner für Büroarbeit, Surfen und gelegentliche Videobearbeitung, er soll **leise** sein, **schnell booten** (Budget etwa 600 €) und es kommt Linux darauf. Du bist als Berater gefragt: welche Teile, und worauf ist bei Linux zu achten?
 
 ## Vorbereitung
 
 <EnvTabs>
   <Fragment slot="browser">
-    Starte das Terminal über **Terminal öffnen → Linux starten**. Die Hardware-Befehle dieser Einheit laufen dort auch — sie zeigen dir die virtuelle Maschine (dazu gleich mehr in Aufgabe 1).
+    Starte das Terminal über **Terminal öffnen → Linux starten**. Die Hardware-Befehle dieser Einheit laufen dort auch, sie zeigen dir die virtuelle Maschine (dazu gleich mehr in Aufgabe 1).
   </Fragment>
   <Fragment slot="pi">
     Öffne auf dem Raspberry Pi das Terminal. Hier siehst du die echte Hardware: ARM-Prozessor, SD-Karte als Speicher, USB-Tastatur und -Maus.
   </Fragment>
   <Fragment slot="own">
-    Öffne das Terminal deiner Distribution. Hier siehst du die Hardware deines Geräts — auf einem Laptop unter Umständen mit Akku-Warnungen bei Akku-Tests ausdrücklich nicht unterwegs testen.
+    Öffne das Terminal deiner Distribution. Hier siehst du die Hardware deines Geräts, auf einem Laptop unter Umständen mit Akku-Warnungen bei Akku-Tests ausdrücklich nicht unterwegs testen.
   </Fragment>
 </EnvTabs>
 
@@ -72,10 +72,10 @@ Fülle die Tabelle in deiner Notizdatei aus: Prozessor, RAM, Speichergeräte, PC
 1. Was meldet `lscpu` zu Architektur, Kernen und Modellnamen?
 2. Wie viel RAM ist verbaut, wie viel ist frei?
 3. Welche Speichergeräte listet `lsblk`? Und was meldet `lspci`, was `lsusb`?
-4. **Vergleich:** Was davon ist im Browser-Linux anders als auf dem Pi/eigenen Linux — und warum?
+4. **Vergleich:** Was davon ist im Browser-Linux anders als auf dem Pi/eigenen Linux und warum?
 
 <Hint level={1}>
-`lscpu` ist die Kurzfassung, `grep 'model name' /proc/cpuinfo` der Rohtext dazu. Trage in die Notizdatei ein, was die Befehle *wirklich* ausgeben — auch wenn es „nichts" ist.
+`lscpu` ist die Kurzfassung, `grep 'model name' /proc/cpuinfo` der Rohtext dazu. Trage in die Notizdatei ein, was die Befehle *wirklich* ausgeben, auch wenn es „nichts" ist.
 </Hint>
 
 <Solution>
@@ -86,9 +86,9 @@ Typische Antworten der drei Umgebungen:
 
 **Raspberry Pi:** `lscpu` zeigt eine ARM-CPU (Cortex-A72 o. ä., Architektur `aarch64`), `lsblk` die SD-Karte (`mmcblk0`), `lsusb` die angeschlossenen USB-Geräte des Desktops.
 
-**Browser-Linux:** Das System meldet sich als Zeitreise — `lscpu` sagt `i686`, 32-bit, **1 CPU, Pentium III (Katmai)** mit Hypervisor-Vermerk, `free -h` rund 344 MiB RAM. `lspci` findet einen emulierten 440FX-Chipsatz, eine Realtek-Netzwerkkarte und eine QEMU-Grafikkarte. `lsblk` ist **leer** (das Browser-Linux läuft komplett aus dem Arbeitsspeicher, es gibt keine Platte) und `lsusb` scheitert, weil die virtuelle Maschine keinen USB-Controller hat.
+**Browser-Linux:** Das System meldet sich als Zeitreise, `lscpu` sagt `i686`, 32-bit, **1 CPU, Pentium III (Katmai)** mit Hypervisor-Vermerk, `free -h` rund 344 MiB RAM. `lspci` findet einen emulierten 440FX-Chipsatz, eine Realtek-Netzwerkkarte und eine QEMU-Grafikkarte. `lsblk` ist **leer** (das Browser-Linux läuft komplett aus dem Arbeitsspeicher, es gibt keine Platte) und `lsusb` scheitert, weil die virtuelle Maschine keinen USB-Controller hat.
 
-Merksatz: Die Befehle sind ehrlich — sie zeigen, was der Kernel sieht. Im Browser ist das eben emulierte Hardware von ca. 1999. Wer Bestände für echte Beratung braucht, nimmt Pi oder eigenes Linux.
+Merksatz: Die Befehle sind ehrlich, sie zeigen, was der Kernel sieht. Im Browser ist das eben emulierte Hardware von ca. 1999. Wer Bestände für echte Beratung braucht, nimmt Pi oder eigenes Linux.
 
 </Solution>
 
@@ -96,7 +96,7 @@ Merksatz: Die Befehle sind ehrlich — sie zeigen, was der Kernel sieht. Im Brow
 
 <Task title="Aufgabe 2: Die Teileliste">
 
-Stelle die Einkaufsliste für den Freund zusammen (Budget ~600 €, Büro/Video, leise, schneller Start, Linux). Trage sie in die Notizdatei ein: **Bauteil — Aufgabe — worauf achten**.
+Stelle die Einkaufsliste für den Freund zusammen (Budget ~600 €, Büro/Video, leise, schneller Start, Linux). Trage sie in die Notizdatei ein: **Bauteil. Aufgabe, worauf achten**.
 
 Mindestens: Prozessor, Hauptplatine (Mainboard), RAM, Speichergerät, Grafik, Netzteil, Gehäuse mit Kühlern.
 
@@ -114,7 +114,7 @@ Eine tragfähige Liste für den Anwendungsfall (Preise schwanken, Architektur bl
 | Hauptplatine | verbindet alles, trägt CPU/RAM/Platten | zum CPU-Sockel passend; genug Anschlüsse (M.2 für NVMe, USB); LAN-Chip mit Linux-Treiber |
 | Arbeitsspeicher (RAM) | flüchtiger Arbeitsplatz: laufende Programme und ihre Daten | Kapazität nach Aufgabe (16 GB gern), zur Mainboard-Generation passend (DDR4/DDR5), 2 Module für Dual-Channel |
 | Speichergerät | SSD/NVMe für System und Dateien | **NVMe-SSD ist der Boot-Beschleuniger** (statt HDD); Größe nach Daten (≥ 500 GB) |
-| Grafik | Bildausgabe, Video-Beschleunigung | Onboard-Grafik der CPU genügt für Büro/Video meist; eigene Karte nur bei Spielen/3D — und Vorsicht bei Linux-Treibern (Aufgabe 3) |
+| Grafik | Bildausgabe, Video-Beschleunigung | Onboard-Grafik der CPU genügt für Büro/Video meist; eigene Karte nur bei Spielen/3D und Vorsicht bei Linux-Treibern (Aufgabe 3) |
 | Netzteil | wandelt Netzstrom in die Spannungen des PCs | genug Watt für die Summe aller Teile plus Reserve; 80-Plus-Effizienz (z. B. Bronze/Gold) = weniger Abwärme |
 | Gehäuse + Kühler | hält alles, führt Luft | große, langsame Lüfter statt kleiner schneller; CPU-Kühler mit großem Kühlkörper |
 
@@ -128,17 +128,17 @@ Boot-Geschwindigkeit kommt fast vollständig von der SSD: Eine NVMe startet das 
 
 Der Freund installiert Linux (Ubuntu). Prüfe deine Teileliste gegen die typischen Fallstricke:
 
-1. Welche drei Bauteile machen unter Linux am häufigsten Ärger — und warum?
+1. Welche drei Bauteile machen unter Linux am häufigsten Ärger und warum?
 2. Wie prüft man vor dem Kauf, ob ein WLAN- oder Grafikchip unter Linux läuft?
 3. Warum ist „läuft ab Kernel 6.x" in einer Produktbeschreibung ein wichtiges Datum?
 
 <Hint level={1}>
-Es geht selten um die Hauptkomponenten — die extreme Nische entscheidet: Funkchips, Fingerprint-Leser, Webcams. Gute Anlaufstellen sind Hardware-Datenbanken wie linux-hardware.org und die Hinweise der Distribution zu unterstützten Treibern.
+Es geht selten um die Hauptkomponenten, die extreme Nische entscheidet: Funkchips, Fingerprint-Leser, Webcams. Gute Anlaufstellen sind Hardware-Datenbanken wie linux-hardware.org und die Hinweise der Distribution zu unterstützten Treibern.
 </Hint>
 
 <Solution>
 
-1. **Grafikkarte:** AMD- und Intel-Grafikkarten laufen mit den freien Mesa-Treibern des Kernels. NVIDIA-Karten brauchen meist den proprietären NVIDIA-Treiber — installierbar, aber Treiberwechsel nach Kernel-Updates können reibungsanfällig sein. Für Büro/Video: Onboard- oder AMD-Grafik wählen, das Problem tritt gar nicht erst auf.
+1. **Grafikkarte:** AMD- und Intel-Grafikkarten laufen mit den freien Mesa-Treibern des Kernels. NVIDIA-Karten brauchen meist den proprietären NVIDIA-Treiber, installierbar, aber Treiberwechsel nach Kernel-Updates können reibungsanfällig sein. Für Büro/Video: Onboard- oder AMD-Grafik wählen, das Problem tritt gar nicht erst auf.
 
    **WLAN/Bluetooth:** Hier entscheidet der Chip, nicht die Marke auf der Box. Manche günstigen WLAN-Chips (besonders exotische USB-Sticks und wenige Notebook-Modelle) haben keinen Linux-Treiber im Kernel. Intel-WLAN und Karten mit Maintainer-Treibern sind die sichere Bank.
 
@@ -146,7 +146,7 @@ Es geht selten um die Hauptkomponenten — die extreme Nische entscheidet: Funkc
 
 2. Vorher prüfen: Chipname aus dem Datenblatt (z. B. „Intel AX210" statt nur „WLAN ac") in einer Hardware-Datenbank oder im Forum der Distribution suchen. Auf linux-hardware.org sind Geräte von Nutzern mit Kernel-Version und Funktion getestet.
 
-3. „Läuft ab Kernel 6.1" heißt: Der Treiber ist *in* dieser Kernel-Version dabei. Ubuntu LTS startet mit einer bestimmten Kernel-Version — liegt der Treiber darüber, braucht es einen neueren Kernel (HWE) oder Zusatztreiber. Ältere Hardware mit Mainline-Treibern ist hier umgekehrt unkritisch: einmal im Kernel, immer unterstützt.
+3. „Läuft ab Kernel 6.1" heißt: Der Treiber ist *in* dieser Kernel-Version dabei. Ubuntu LTS startet mit einer bestimmten Kernel-Version, liegt der Treiber darüber, braucht es einen neueren Kernel (HWE) oder Zusatztreiber. Ältere Hardware mit Mainline-Treibern ist hier umgekehrt unkritisch: einmal im Kernel, immer unterstützt.
 
 </Solution>
 
@@ -155,11 +155,11 @@ Es geht selten um die Hauptkomponenten — die extreme Nische entscheidet: Funkc
 <Task title="Aufgabe 4: Platten durchschauen">
 
 1. Liste deine Blockgeräte mit Namen, Größe, Typ und der Spalte `ROTA` auf (`lsblk -o NAME,SIZE,TYPE,ROTA,MOUNTPOINT`).
-2. Was bedeutet `ROTA` — und welche Werte siehst du bei SSD/NVMe/SD-Karte?
+2. Was bedeutet `ROTA` und welche Werte siehst du bei SSD/NVMe/SD-Karte?
 3. Erkläre dem Freund in zwei Sätzen, warum die SSD seinen Rechner „schnell booten" lässt und eine Festplatte nicht.
 
 <Hint level={1}>
-`ROTA` steht für „rotational" — ob sich da eine Drehscheibe dreht. Der Kernel pflegt diese Info pro Gerät; SSDs melden `0`, klassische Festplatten `1`.
+`ROTA` steht für „rotational", ob sich da eine Drehscheibe dreht. Der Kernel pflegt diese Info pro Gerät; SSDs melden `0`, klassische Festplatten `1`.
 </Hint>
 
 <Solution>
@@ -172,9 +172,9 @@ lsblk -o NAME,SIZE,TYPE,ROTA,MOUNTPOINT
 # └─nvme0n1p2 476G part    0 /
 ```
 
-`ROTA=1` heißt Festplatte mit drehendem Magnetplattenstapel — der Lesekopf muss mechanisch positioniert werden, das kostet Zeit bei jedem Zugriff (besonders beim Booten, wo viele kleine Dateien gelesen werden). `ROTA=0` meldet SSD, NVMe oder SD-Karte: keine beweglichen Teile, Zugriff praktisch ohne Wartezeit. Deshalb fühlt sich ein Rechner mit SSD an wie „sofort da", während dieselbe Installation auf HDD sichtbar arbeitet.
+`ROTA=1` heißt Festplatte mit drehendem Magnetplattenstapel, der Lesekopf muss mechanisch positioniert werden, das kostet Zeit bei jedem Zugriff (besonders beim Booten, wo viele kleine Dateien gelesen werden). `ROTA=0` meldet SSD, NVMe oder SD-Karte: keine beweglichen Teile, Zugriff praktisch ohne Wartezeit. Deshalb fühlt sich ein Rechner mit SSD an wie „sofort da", während dieselbe Installation auf HDD sichtbar arbeitet.
 
-Im Browser-Linux ist die Ausgabe leer — die virtuelle Maschine hat keine Platte, das System läuft aus dem initramfs im RAM. Auf dem Pi zeigt `lsblk` die SD-Karte als `mmcblk0` mit `ROTA 0` (kein Drehen, aber intern langsamer als NVMe — der Flaschenhals des Pi-Systems).
+Im Browser-Linux ist die Ausgabe leer, die virtuelle Maschine hat keine Platte, das System läuft aus dem initramfs im RAM. Auf dem Pi zeigt `lsblk` die SD-Karte als `mmcblk0` mit `ROTA 0` (kein Drehen, aber intern langsamer als NVMe, der Flaschenhals des Pi-Systems).
 
 </Solution>
 

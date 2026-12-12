@@ -84,7 +84,7 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
 
   function drawQuestions(): ProbeQuestion[] {
     // Weighted draw without replacement: each question's chance is proportional
-    // to its topic's share of the pool — approximated by shuffling the pool
+    // to its topic's share of the pool, approximated by shuffling the pool
     // and taking the first EXAM_SIZE (topics therefore mirror pool shares).
     const shuffled = [...pool];
     for (let i = shuffled.length - 1; i > 0; i--) {
