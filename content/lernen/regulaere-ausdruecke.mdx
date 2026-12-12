@@ -171,6 +171,41 @@ Ein Hinweis in eigener Sache: IP-Adressen gelten als personenbezogene Daten. Ano
 
 </Task>
 
+<Task title="Aufgabe 5: Umleiten statt nur Anzeigen">
+
+Bisher haben alle Befehle ihre Ausgabe auf den Bildschirm geschrieben. Mit Umleitungen (`>`, `>>`, `<`, `2>`) schiebst du die Ströme um — das ist die andere Hälfte von Prüfen und Filtern.
+
+1. Schreibe alle Zeilen mit Status `404` aus `~/logs/access.log` in die Datei `~/logs/fehler404.txt`. Prüfe die Datei mit `wc -l`.
+2. Hänge die Zeilen mit Status `500` mit dem Anhängezeichen `>>` an dieselbe Datei an. Was wäre passiert, wenn du nochmal `>` benutzt hättest?
+3. Zähle die Zeilen der Logdatei, ohne den Dateinamen in der Ausgabe zu sehen: Füttere `wc -l` die Datei über die Standardeingabe (`<`).
+4. Leite die Fehlermeldung eines Befehls, der scheitert, in eine Datei (`ls /gibtsnicht 2> ~/logs/fehler.txt`) und zeige ihren Inhalt. Weniger Lärm gefällig? Schicke die Fehlermeldungen ins Nichts (`2>/dev/null`).
+
+<Hint level={1}>
+`>` überschreibt die Zieldatei, `>>` hängt an. Die `2` vor dem `>` wählt den zweiten Strom: die Fehlerausgabe. `wc -l < datei` liest von stdin und meldet nur die Zahl, keinen Namen.
+</Hint>
+
+<Solution>
+
+```bash
+grep ' 404 ' ~/logs/access.log > ~/logs/fehler404.txt
+wc -l ~/logs/fehler404.txt        # 3
+
+grep ' 500 ' ~/logs/access.log >> ~/logs/fehler404.txt
+cat ~/logs/fehler404.txt
+
+wc -l < ~/logs/access.log         # nur die Zahl, kein Dateiname
+
+ls /gibtsnicht 2> ~/logs/fehler.txt
+cat ~/logs/fehler.txt             # die Fehlermeldung steht in der Datei, nicht am Bildschirm
+ls /gibtsnicht 2>/dev/null        # gar nichts: die Meldung geht ins /dev/null-Nichts
+```
+
+Jeder Prozess hat drei Standardströme: Eingabe (stdin, `0`), Ausgabe (stdout, `1`) und Fehlerausgabe (stderr, `2`). Sie zeigen normalerweise alle auf dein Terminal — Umleitungen biegen sie um: `>` schreibt stdout in eine Datei (und löscht deren bisherigen Inhalt), `>>` hängt nur an, `<` speist stdin aus einer Datei, `2>` fängt die Fehler getrennt ab. Das Ergebnis aus Teil 2 zeigt den Unterschied: Mit `>` an dieser Stelle wäre die Liste der 404er weggewesen, ersetzt durch die eine 500er-Zeile.
+
+</Solution>
+
+</Task>
+
 ## Quiz
 
 <Quiz unit="regulaere-ausdruecke" />

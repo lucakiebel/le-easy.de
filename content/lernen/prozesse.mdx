@@ -157,6 +157,7 @@ Strg+C sendet SIGINT an die **Vordergrund-Prozessgruppe**, also an das, was gera
 1. Lies in `/proc/loadavg` die drei Lastwerte. Was bedeuten sie, und wie beurteilst du sie zusammen mit der Kernzahl aus `nproc`?
 2. Zeige mit `sudo dmesg` die letzten Kernel-Meldungen. Wozu braucht es `sudo`, und was steht da typischerweise (Boot, Geräte, Treiber)?
 3. Auf dem Pi/eigenem Linux: Womit liest du das Systemjournal (`journalctl -b -p err` zeigt Fehler der aktuellen Sitzung)? Was ist der Unterschied zu `/var/log`?
+4. Prüfe auf Pi/eigenem Linux einen Dienst mit `systemctl status` (z. B. `ssh`): Was bedeuten *active* und *enabled*, und was ist der Unterschied zwischen `start`, `enable` und `enable --now`?
 
 <Hint level={1}>
 Die Last ist die Zahl wartender Prozesse, geteilt durch die Kernanzahl entscheidet, ob der Rechner ausgelastet ist. `dmesg` liest den Ringpuffer des Kernels; aus Sicherheitsgründen darf ihn nur root lesen (Kernel-Einstellung `dmesg_restrict`).
@@ -176,13 +177,13 @@ Die drei Werte sind Durchschnitte der letzten 1, 5 und 15 Minuten: Wie viele Pro
 
 <EnvTabs>
   <Fragment slot="browser">
-    Journal gibt es hier nicht (kein systemd): Der Kernel-Ringpuffer per `sudo dmesg` ist dein Log. Anwendungen schreiben ins Log, wohin sie wollen, unsere `stoerung.log` ist dafür das Beispiel.
+    Journal gibt es hier nicht (kein systemd): Der Kernel-Ringpuffer per `sudo dmesg` ist dein Log. Anwendungen schreiben ins Log, wohin sie wollen, unsere `stoerung.log` ist dafür das Beispiel. Ein `systemctl` gibt es im Browser-Linux nicht (kein systemd), Dienstverwaltung übst du auf Pi und eigenem Linux.
   </Fragment>
   <Fragment slot="pi">
-    `journalctl -b -p err` zeigt alle Fehler seit dem letzten Boot, `journalctl --since today` den heutigen Tag. Daneben liegen klassische Logdateien unter `/var/log` (z. B. `syslog`/`messages`).
+    `journalctl -b -p err` zeigt alle Fehler seit dem letzten Boot, `journalctl --since today` den heutigen Tag. Daneben liegen klassische Logdateien unter `/var/log` (z. B. `syslog`/`messages`). `systemctl status ssh` zeigt Zustand, Haupt-PID und die letzten Meldungen eines Dienstes; *starten* heißt sofort laufen lassen, *enable* heißt beim Booten mitstarten, beides zusammen geht mit `sudo systemctl enable --now ssh`.
   </Fragment>
   <Fragment slot="own">
-    Unter systemd ist `journalctl` die erste Adresse (Boot `--list-boots`, `-k` nur Kernel). Ohne systemd (z. B. Alpine) bleiben `dmesg` und `/var/log`.
+    Unter systemd ist `journalctl` die erste Adresse (Boot `--list-boots`, `-k` nur Kernel). Ohne systemd (z. B. Alpine) bleiben `dmesg` und `/var/log`. Unter systemd listet `systemctl list-units --type=service --state=running` die laufenden Dienste.
   </Fragment>
 </EnvTabs>
 

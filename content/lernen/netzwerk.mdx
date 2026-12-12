@@ -257,6 +257,36 @@ Beantworte außerdem:
 
 </Task>
 
+<Task title="Aufgabe 5: IPv6 verstehen (Überblick)">
+
+IPv4-Adressen gehen aus — die moderne Welt spricht zusätzlich (und zunehmend hauptsächlich) IPv6. Du musst hier nichts einrichten, aber die Form lesen können:
+
+1. Zeige alle IPv6-Adressen mit `ip -6 addr`. Welche Adresse hat die Loopback-Schnittstelle, welche (falls vorhanden) die Ethernet-Schnittstelle, und was bedeutet der Zusatz `scope`?
+2. Lies die Adresse `2001:db8:85a3::8a2e:370:7334` in Ruhe: Aus wie vielen Gruppen besteht eine volle IPv6-Adresse, und was ersetzt `::`?
+3. Schau in `/etc/hosts`: Welche Einträge gibt es für `localhost` — und warum stehen dort zwei Adressen?
+
+<Hint level={1}>
+IPv6-Adressen bestehen aus acht Gruppen zu je vier Hexadezimal-Ziffern. `::` ersetzt eine oder mehrere Gruppen aus Nullen. Die Loopback-Adresse heißt `::1`, Link-lokales beginnt mit `fe80:`.
+</Hint>
+
+<Solution>
+
+```bash
+ip -6 addr
+# lo:  inet6 ::1/128 scope host        (Loopback, wie 127.0.0.1 bei IPv4)
+# eth0: inet6 fe80::.../64 scope link  (link-lokal, ohne Router selbst vergeben)
+cat /etc/hosts
+# 127.0.0.1 localhost ...  und  ::1 localhost ...
+```
+
+Im Browser-Linux hat `eth0` nur eine Link-lokale Adresse (`fe80::…/64`): Der nachgebildete Router spricht kein IPv6, also gibt es kein **Router Advertisement** (SLAAC), aus dem sich der Host selbstständig eine globale Adresse aus dem Präfix des Netzes bauen könnte — auf dem Pi/eigenem Linux im echten Netz siehst du zusätzlich eine globale Adresse mit `scope global` und eine `/64`-Präfixlänge. Die `/64` ist bei IPv6 das, was die `/24` bei IPv4 war, nur ungleich großzügiger: das obere Drittel der Adresse bezeichnet das Netz, der große Rest ist Platz für Geräte.
+
+`localhost` hat in `/etc/hosts` zwei Zeilen, weil der Name für beide Protokolle gelten muss — Programme, die ihn auflösen, bekommen je nach Unterstützung die IPv4- oder die IPv6-Antwort. Auf systemd-Systemen (Pi, viele Distributionen) zeigt `resolvectl status` dieselbe Information aus der Sicht des Resolvers, inklusive Serveradressen je Schnittstelle; das Schlüsselbild bleibt: Adressen abfragen mit `ip`, Namen mit `host`/`dig`, Erreichbarkeit mit `ping` (oder `ping6`, heute in `ping` integriert).
+
+</Solution>
+
+</Task>
+
 ## Quiz
 
 <Quiz unit="netzwerk" />

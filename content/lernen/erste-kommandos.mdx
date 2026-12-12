@@ -68,6 +68,9 @@ Die Zeile vor deiner Eingabe heißt **Prompt**. Lies ihn so: `lerner@le-linux:~$
 | `sudo befehl` | führt einen Befehl als `root` aus |
 | `su` | meldet dich als anderer Benutzer (meist `root`) an |
 | `exit` | beendet die Shell oder die `root`-Sitzung |
+| `history` | listet die zuletzt eingegebenen Befehle mit Nummern |
+| `type befehl` | zeigt, was ein Name bedeutet: Alias, eingebauter Befehl oder Pfad zu einer Datei |
+| `echo $PATH` | zeigt die Verzeichnisse, in denen die Shell nach Programmen sucht |
 
 ## Aufgaben
 
@@ -176,6 +179,41 @@ exit          # zurück zu deinem Benutzer
 `sudo` lässt einen normalen Benutzer einzelne Befehle als `root` ausführen, nach einer kurzen Bestätigung (im Browser-Linux ist sie voreingestellt, auf dem Pi und auf eigenem Linux gibst du dein eigenes Passwort ein, das du dabei nicht siehst). `sudo -i` öffnet gleich eine komplette root-Shell, erkennbar am `#` im Prompt.
 
 Das klassische Gegenstück ist `su` („switch user"): Ohne Angabe meldest du dich damit als `root` an, dafür brauchst du das **root-Passwort**, nicht dein eigenes. Moderne Systeme richten `sudo` ein und lassen das root-Konto gesperrt; dann ist `su` ohne Root-Passwort nicht möglich, `sudo` aber sehr wohl. Merksatz: `sudo` beantwortet die Frage „darf *dieser Benutzer* das?", `su` fragt „wer bist du jetzt?".
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 5: Gedächtnis der Shell, PATH und Variablen">
+
+1. Tippe drei beliebige harmlose Befehle (z. B. `echo eins`, `echo zwei`, `pwd`) und lasse dir danach die Befehlsgeschichte anzeigen. Wie findest du einen alten Befehl mit der Tastatur wieder, ohne ihn neu zu tippen?
+2. Frage mit `type ls` nach, was `ls` für die Shell ist. Was gibt `type cd` aus — und was ist der Unterschied zur Ausgabe von `type ls`?
+3. Zeige die Suchliste der Shell: `echo $PATH` und zerlege die Ausgabe in ihre Verzeichnisse (Tipp: die Ausgabe mit `tr ':' '\\n'` durch einen `|`-Weiterleiter anzeigen lassen, die Pipe kommt in der nächsten Einheit ausführlich).
+4. Experiment mit Variablen: Setze `TESTVAR=demo123` und starte eine neue Shell mit `sh -c 'echo $TESTVAR'`. Die Ausgabe ist leer. Exportiere die Variable jetzt mit `export TESTVAR` und wiederhole die Subshell — jetzt kommt der Wert. Erkläre den Unterschied in einem Satz für deine Notiz.
+
+<Hint level={1}>
+`history` nummeriert alle Befehle dieser Sitzung. Ein Alias ist eine Ersetzung, die du selbst vergeben hast; eingebaute Befehle gehören zur Shell selbst; andere Namen sind Dateien in den PATH-Verzeichnissen.
+</Hint>
+<Hint level={2}>
+Variablen ohne `export` kennt nur die aktuelle Shell. Mit `export` gibt sie den Wert an Programme weiter, die sie startet.
+</Hint>
+
+<Solution>
+
+```bash
+history          # nummerierte Liste der Befehle dieser Sitzung
+# Rückwärtssuche in der Geschichte: Strg+R tippen, Suchbegriff tippen, Enter ausführen
+type ls          # z. B.: ls is /bin/ls  (eine Datei in einem PATH-Verzeichnis)
+type cd          # z. B.: cd is a shell builtin (eingebauter Befehl der Shell selbst)
+echo $PATH
+echo $PATH | tr ':' '\n'   # /usr/local/sbin, /usr/local/bin, /usr/sbin, /usr/bin, /bin, logisch getrennt
+```
+
+Die Shell sucht einen Befehl der Reihe nach: erst in ihren **Aliases** und **eingebauten Befehlen** (`type` verrät, woher ein Name kommt), dann in jedem Verzeichnis der `PATH`-Liste von links nach rechts. Darum gewinnt ein Programm in `/usr/local/bin` gegen eines in `/usr/bin`, wenn beide gleich heißen, und darum reicht eine PATH-Änderung, um ein ganz anderes Programm unter demselben Namen zu starten — ein Detail, das Administratoren kennen müssen.
+
+Variablen sind zunächst Privatangelegenheit der laufenden Shell: `TESTVAR=demo123` setzt sie nur dort. Die Subshell `sh -c` sieht sie deshalb nicht. Erst `export TESTVAR` meldet der Shell: Gib diesen Wert an alle Kindprozesse weiter. Genau so bekommen Programme ihre Konfiguration übergeben, und genau deshalb ist Vorsicht geboten: Exportiertes landet in der Umgebung jedes gestarteten Programms.
+
+Die Geschichte selbst landet in der Regel auch in einer Datei (`~/.bash_history`, beim Beenden der Shell geschrieben) — sie ist Komfort, kein Protokoll: Wer Befehle löscht oder eine neue Shell startet, hinterlässt je nach Einstellung keine vollständige Spur.
 
 </Solution>
 

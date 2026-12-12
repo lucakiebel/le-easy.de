@@ -237,6 +237,48 @@ Der eingebaute Fehler zeigt den Wert von `set -e`: Ohne `set -e` läuft das Skri
 
 </Task>
 
+<Task title="Aufgabe 5: for-Schleifen über Listen und Dateinamen">
+
+Die `while`-Schleife aus Aufgabe 3 fragt so lange, bis du aufhörst. Die `for`-Schleife dagegen arbeitet eine *fertige Liste* ab — ideal, wenn die Namen schon feststehen:
+
+1. Schreibe ein Skript, das für die drei Projekte `webseite`, `api` und `blog` jeweils die Ordner `src` und `docs` unter `~/projekte` anlegt. Die Namen stehen als Liste im Skript, nicht als Eingabe.
+2. Schreibe eine zweite Schleife, die alle Textdateien in `~/skripte` auflistet (Muster `*.txt`). Was passiert, wenn es gar keine solchen Dateien gibt?
+3. Zeige mit einer Schleife über `"$@"`, wie ein Skript alle seine Argumente nacheinander verarbeiten kann.
+
+<Hint level={1}>
+Die Syntax ist `for name in liste; do … done`. Für Dateinamen übernimmt die Shell das Aufzählen selbst: `for f in ~/skripte/*.txt` lässt die Shell die Namen einsetzen, bevor die Schleife läuft. Was passiert, wenn das Muster nichts findet, ist der Knackpunkt dieser Aufgabe.
+</Hint>
+
+<Solution>
+
+```bash
+#!/bin/bash
+set -e
+
+for name in webseite api blog; do
+  echo "lege an: $name"
+  mkdir -p "$HOME/projekte/$name/src" "$HOME/projekte/$name/docs"
+done
+
+for f in "$HOME"/skripte/*.txt; do
+  if [ -e "$f" ]; then
+    echo "Notizdatei: $f"
+  fi
+done
+
+for arg in "$@"; do
+  echo "Argument: $arg"
+done
+```
+
+Wie viele Durchläufe die erste Schleife macht, steht schon im Skript: drei Projekte, drei Runden, keine Eingabe nötig. Die Dateischleife hat eine Falle: Findet die Shell *keine* Datei zum Muster, bleibt `*.txt` wörtlich stehen, und die Schleife läuft einmal mit dem Text `~/skripte/*.txt` als angeblichem Dateinamen. Die Prüfung `if [ -e "$f" ]` fängt genau das ab. Wer die Falle gar nicht erst haben will, setzt in Bash `shopt -s nullglob` (dann wird aus einem Nichts-Treffer eine leere Liste) — auf dem Pi mit Bash verfügbar, in `sh` nicht.
+
+Die `"$@"`-Schleife ist die ehrliche Form von Aufgabe 2: Statt `$1`, `$2` und so weiter von Hand zu verarbeiten, lässt du das Skript seine Argumentliste selbst durchlaufen. Zählung (`$#`) und Indizes bleiben dabei überflüssig.
+
+</Solution>
+
+</Task>
+
 ## Quiz
 
 <Quiz unit="skripting" />
