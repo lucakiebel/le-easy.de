@@ -52,7 +52,9 @@ es `image/build.sh`, danach `npm run prepare:v86` in `site/`. Das Verhalten des 
 - [x] Etappe 2 (Inhalte): alle Einheiten geschrieben und in Sidebar/Startseite eingehängt — 15 Einheiten
       (inkl. neuer 5.4 „Besondere Verzeichnisse" und erweitertem 4.3 mit /proc, Logs und dmesg) plus
       Probeprüfung (40 Fragen, 60 Minuten, `content/probepruefung.mdx`)
-- [ ] Etappe 2 (Rest): Lehrkräfte-Bereich, Offline-Paket, PDFs pro Einheit
+- [x] Etappe 2 (Rest): Lehrkräfte-Bereich (`content/lehrkraefte.mdx` mit Übersichtstabelle),
+      PDFs pro Einheit + Lösungen aus der Pipeline (`scripts/make-pdfs.mjs`, Headless-Chrome/CDP),
+      Offline-Paket als ZIP im Bucket (`releases/le-easy-offline-latest.zip`, `make offline-package`)
 - [ ] Etappe 3: Domain, Deployment, Impressum und Datenschutz, Wechsel des Hauptzweigs
 
 Entschieden seit dem Konzept: Das Browser-Linux basiert auf **Alpine Linux** (x86), siehe [image/README.md](../image/README.md).
