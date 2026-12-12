@@ -51,6 +51,23 @@ jobs:
       - name: Seite und Browser-Linux bauen
         run: make build
 
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+
+      - name: PDFs pro Einheit erzeugen
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: node scripts/make-pdfs.mjs
+
+      - name: Offline-Paket bauen und ins S3 laden
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./scripts/make-offline-package.sh
+          aws --endpoint-url "${S3_ENDPOINT%/}" s3 cp le-easy-offline.zip \
+            "s3://${S3_BUCKET_NAME}/releases/le-easy-offline-latest.zip" \
+            --cache-control "public, max-age=300" --content-type application/zip --only-show-errors
+
       - name: Rootfs und Kernel ins S3 laden, dist-Config umschreiben
         env:
           RUSTFS_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
@@ -80,3 +97,4 @@ jobs:
           VERSION="$(python3 -c "import json; print(json.load(open('site/dist/v86/config.json'))['version'])")"
           curl -sfI "${ENDPOINT}/${S3_BUCKET_NAME}/le-easy/${VERSION}/rootfs.cpio.gz" | head -1
           curl -sfI "${ENDPOINT}/${S3_BUCKET_NAME}/releases/le-easy-${GITHUB_SHA}.tar.gz" | head -1
+          curl -sfI "${ENDPOINT}/${S3_BUCKET_NAME}/releases/le-easy-offline-latest.zip" | head -1

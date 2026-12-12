@@ -11,7 +11,7 @@ DOCKER   ?= docker
 BUILDX   := $(DOCKER) buildx build
 AMD64    := --platform linux/amd64
 
-.PHONY: help image site build dev preview test check clean
+.PHONY: help image site build dev preview test check clean pdfs offline-package
 
 help: ## Diese Hilfe anzeigen
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "} {printf "  %-10s %s\n", $$1, $$2}'
@@ -41,6 +41,12 @@ test: ## Boot-Test des Browser-Linux im Container ausführen
 
 check: ## astro check im Container ausführen
 	$(DOCKER) compose run --rm dev npm run check
+
+pdfs: build ## PDFs pro Einheit + Loesungen nach site/dist/pdf/ erzeugen (scripts/make-pdfs.mjs, braucht Chrome/Chromium oder CHROME_BIN)
+	node scripts/make-pdfs.mjs
+
+offline-package: pdfs ## Komplettes Offline-ZIP (Seite + Browser-Linux + PDFs) als le-easy-offline.zip bauen
+	./scripts/make-offline-package.sh
 
 clean: ## Gebaute Artefakte und Docker-Volumes entfernen
 	$(DOCKER) compose down -v --remove-orphans
