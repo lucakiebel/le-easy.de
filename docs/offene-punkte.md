@@ -1,6 +1,6 @@
 # Offene Punkte
 
-Stand: 2026-12-11, Branch `relaunch`. Die Entscheidungen stehen in [konzept.md](konzept.md), diese Liste hält fest, was
+Stand: 2026-12-12, Branch `relaunch`. Die Entscheidungen stehen in [konzept.md](konzept.md), diese Liste hält fest, was
 noch zu tun ist.
 
 ## Etappe 1 abschließen
@@ -53,9 +53,9 @@ es `image/build.sh`, danach `npm run prepare:v86` in `site/`. Das Verhalten des 
       offiziellen Gewichten (Summe 40); Erweiterung bei Bedarf offen
 - [ ] Tag `legacy-2020` auf `master` (`d5d3aef`) über das GitHub-Release anlegen. Lokal gibt es bisher nur das Tag
       `legacy` auf demselben Commit.
-- [x] Etappe 2 (Inhalte): alle Einheiten geschrieben und in Sidebar/Startseite eingehängt — 15 Einheiten
-      (inkl. neuer 5.4 „Besondere Verzeichnisse" und erweitertem 4.3 mit /proc, Logs und dmesg) plus
-      Probeprüfung (40 Fragen, 60 Minuten, `content/probepruefung.mdx`)
+- [x] Etappe 2 (Inhalte): alle Einheiten geschrieben und in Sidebar/Startseite eingehängt — 17 Einheiten
+      (inkl. neuer 5.4 „Besondere Verzeichnisse", Installation 014.1 und SSH 015.1 sowie erweitertem 4.3
+      mit /proc, Logs und dmesg) plus Probeprüfung (40 Fragen, 60 Minuten, `content/probepruefung.mdx`)
 - [x] Etappe 2 (Rest): Lehrkräfte-Bereich (`content/lehrkraefte.mdx` mit Übersichtstabelle),
       PDFs pro Einheit + Lösungen aus der Pipeline (`scripts/make-pdfs.mjs`, Headless-Chrome/CDP),
       Offline-Paket als ZIP im Bucket (`releases/le-easy-offline-latest.zip`, `make offline-package`)
