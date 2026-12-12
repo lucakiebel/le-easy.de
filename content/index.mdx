@@ -3,36 +3,42 @@ title: Linux lernen, Schritt für Schritt
 description: Realistische Aufgaben zu den Linux-Grundlagen, mit Hinweisen, Lösungen und Quiz. Zum Selbstlernen und für den Unterricht.
 template: splash
 hero:
-  tagline: Realistische Aufgaben, gestufte Hinweise, Quiz in LPI-Prüfungsform und ein Terminal direkt im Browser.
+  tagline: Linux im Unterricht und zum Selbstlernen – realistische Szenarien statt Befehlsketten, mit Terminal direkt im Browser und ganz ohne Installation.
   actions:
-    - text: Mit dem Lernpfad starten
-      link: /lernen/distributionen/
+    - text: "Für Lehrkräfte: Einsatz im Unterricht"
+      link: /lehrkraefte/
       icon: right-arrow
-    - text: Mein Stand
-      link: /mein-stand/
+    - text: Zum Lernpfad
+      link: /lernen/distributionen/
       variant: minimal
 ---
 
 import { Card, CardGrid, LinkCard } from '@components/starlight';
 
+## Warum Linux so lernen?
+
+Linux steckt überall — in Servern, Routern, Autos und Handys —, aber im Unterricht begegnen ihm Lernende oft nur als fremder Oberfläche mit unverständlichen Fehlermeldungen. „Linux Essentials Easy" entstand deshalb als **WebQuest-Sammlung**: keine Befehlsketten zum Auswendiglernen, sondern reale Aufgaben in Szenarien, die sich in bestehende Lehrpläne einordnen lassen und integrativ auf die Linux-Essentials-Prüfung des LPI vorbereiten. Partnerarbeit, Präsentation der Ergebnisse und Evaluation waren von Anfang an Teil des Konzepts.
+
+Diese Neufassung führt den Ansatz weiter und behebt die Schwächen der alten Fassung: Hinweise und Lösungen sind gestuft eingebaut, sodass jede Einheit auch **ohne Lehrkraft** funktioniert — zu Hause, im Krankheitsfall oder als Hausaufgabe. Und das Terminal läuft im Browser: keine Installation, keine Administratorrechte, keine Voraussetzungen an die Raumausstattung. Wer einen Raspberry Pi oder ein eigenes Linux hat, schaltet die Umgebung einfach um und arbeitet dort weiter.
+
 <CardGrid>
-  <Card title="Ohne Lehrkraft" icon="open-book">
-    Jede Einheit funktioniert allein. Hinweise klappst du bei Bedarf auf, die volle Lösung erst auf bewussten Klick.
+  <Card title="Für den Unterricht gebaut" icon="pencil">
+    Jede Einheit ist eine Lernsituation mit Szenario, konkreten Aufgaben und einem „Im Unterricht"-Kasten, der Dauer, Sozialform, Präsentation und Evaluation nennt — Partnerarbeit und Vorstellung der Ergebnisse inklusive.
   </Card>
-  <Card title="Im Unterricht" icon="pencil">
-    Ein Kasten „Im Unterricht“ nennt Dauer, Sozialform und Präsentation. Lehrkräfte finden bald alle Lösungen gesammelt.
+  <Card title="Ohne Setup einsatzbereit" icon="laptop">
+    Das Browser-Linux startet per Klick im Terminal-Panel. Keine Installation, keine Konten, kein Warten auf die IT. Auf dem Raspberry Pi oder eigenem Linux laufen dieselben Einheiten und Vorbereitungsskripte.
   </Card>
-  <Card title="Dein Linux" icon="laptop">
-    Wähle oben deine Umgebung: Browser-Linux, Raspberry Pi oder eigenes Linux. Die Seite zeigt dir nur, was für dich gilt.
+  <Card title="An Zielen und Prüfung orientiert" icon="approve-check">
+    Jede Einheit nennt die LPI-Lernziele, auf die sie ausgerichtet ist. Die Probeprüfung am Ende des Lernpfads zieht 40 zufällige Fragen aus allen Einheiten — wie in der echten Prüfung.
   </Card>
-  <Card title="Ohne Konto" icon="approve-check">
-    Dein Fortschritt bleibt in deinem Browser. Es gibt kein Tracking und keine Anmeldung.
+  <Card title="Offen und frei verwendbar" icon="open-book">
+    Inhalte unter CC BY-NC-SA 4.0, Code unter GPL-3.0: anpassen, ergänzen und weitergeben ist ausdrücklich erwünscht. Kein Tracking, keine Anmeldung — Fortschritt bleibt lokal im Browser der Lernenden.
   </Card>
 </CardGrid>
 
 ## Die Einheiten
 
-Diese Fassung ist ein Zwischenstand und wächst schrittweise. Der Lernpfad führt der Reihe nach durch alle Themen.
+Der Lernpfad führt der Reihe nach durch alle Themen — vom Überblick über Distributionen bis zur Verwaltung von Benutzern und Rechten. Jede Einheit zeigt am Kopf ihre Lernziele, Dauer und Umgebungen.
 
 <LinkCard title="Distributionen und Open Source" description="Was ist eine Distribution, was bedeutet freie Software?" href="/lernen/distributionen/" />
 <LinkCard title="Linux-Desktop und Privatsphäre" description="Favoriten, Browser-Startseite und -Lesezeichen, Verlauf, Passwörter, Anmeldung." href="/lernen/iuk-kenntnisse/" />
@@ -51,13 +57,8 @@ Diese Fassung ist ein Zwischenstand und wächst schrittweise. Der Lernpfad führ
 <LinkCard title="Netzwerk-Schnittstellen" description="Schnittstellen untersuchen und ein kleines Netz planen." href="/lernen/netzwerk/" />
 <LinkCard title="Probeprüfung" description="40 zufällige Fragen aus allen Einheiten in 60 Minuten — wie die echte Prüfung." href="/probepruefung/" />
 
-## Für Lehrkräfte
+## Auch zum Selbstlernen
 
-Linux Easy ist die Neufassung von „Linux Essentials Easy" — Aufgaben im Stil der WebQuests: ein realistisches Szenario, konkrete Schritte, Material und eine Befehlsübersicht. Die Einheiten bereiten integrativ auf die Linux-Essentials-Prüfung des LPI vor und lassen sich in bestehende Lehrpläne einordnen; jede Einheit nennt die LPI-Lernziele, an denen sie ausgerichtet ist.
+Alle Einheiten funktionieren allein: Hinweise klappst du bei Bedarf auf, die volle Lösung erst auf bewussten Klick, und am Ende wartet das Quiz. Wähle oben deine Umgebung — Browser-Linux, Raspberry Pi oder eigenes Linux — die Seite zeigt dir nur, was für dich gilt. Dein Fortschritt bleibt in deinem Browser; „Mein Stand" druckst du als Nachweis aus oder nimmst ihn als Sicherungsdatei mit auf ein anderes Gerät.
 
-- **Kein Setup nötig:** Das Browser-Linux startet nach einem Klick im Terminal-Panel — ideal, wenn keine Arbeitsplätze mit Linux bereitstehen. Wer Raspberry Pis oder eigene Linux-Umgebungen (VM, WSL, Live-USB) einsetzt, schaltet oben in der Kopfzeile um; das Vorbereitungsskript jeder Einheit läuft in allen drei Umgebungen.
-- **Für den Unterricht geplant:** Der Kasten „Im Unterricht" jeder Einheit nennt Dauer, Sozialform, Präsentation und Evaluation — Partnerarbeit, Präsentation der Ergebnisse und Evaluation sind wie in den WebQuests vorgesehen. Hilfen und Lösungen sind gestuft offen zugänglich (erst Hinweise, die volle Lösung auf bewussten Klick); ein gesammelter Lehrkräfte-Bereich mit Erwartungshorizont folgt.
-- **Fortschritt ohne Konten:** Es gibt keine Anmeldung und kein Tracking. „Mein Stand" lässt sich als Nachweis ausdrucken — bitte beachten Sie: Die Druckansicht ist ausdrücklich **nicht fälschungssicher** und nicht zur Benotung gedacht. Eine Sicherungsdatei nimmt den Fortschritt auf ein anderes Gerät mit.
-- **Frei verwendbar:** Die Inhalte stehen unter CC BY-NC-SA 4.0 (Namensnennung, keine kommerzielle Nutzung, Weitergabe unter gleichen Bedingungen), der Code unter GPL-3.0-or-later. Anpassung und Weiterentwicklung für den eigenen Unterricht sind ausdrücklich erwünscht — bitte mit Namensnennung (ursprüngliche WebQuests: Kolja Strauss und Klaus Suthe).
-
-Diese Fassung ist ein Zwischenstand — die bisherigen Einheiten stehen im Lernpfad oben, die übrigen folgen schrittweise. Gebündelte Informationen und Downloads finden Sie im [Lehrkräfte-Bereich](/lehrkraefte/). Mehr zur Herkunft und zu den Lizenzen finden Sie unter [Über das Projekt](/ueber/).
+Mehr zur Herkunft, zu den Autorinnen und Autoren und zu den Lizenzen finden Sie unter [Über das Projekt](/ueber/).
