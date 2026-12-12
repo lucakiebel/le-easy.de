@@ -4,9 +4,17 @@ interface Props {
   level?: number;
 }
 const { level = 1 } = Astro.props;
+const plain = Astro.url.pathname.startsWith('/plain/');
 ---
 
-<details class="le-hint">
-  <summary>Hinweis {level}</summary>
-  <slot />
-</details>
+{plain ? (
+  <div class="plain-hint">
+    <h3>Hinweis {level}</h3>
+    <slot />
+  </div>
+) : (
+  <details class="le-hint">
+    <summary>Hinweis {level}</summary>
+    <slot />
+  </details>
+)}

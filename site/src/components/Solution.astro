@@ -3,10 +3,21 @@ interface Props {
   summary?: string;
 }
 const { summary = 'Lösung anzeigen' } = Astro.props;
+const plainPath = Astro.url.pathname.startsWith('/plain/');
+const solutionsView = Astro.url.pathname.includes('/loesungen');
 ---
 
+{plainPath ? (
+  solutionsView && (
+    <div class="plain-solution">
+      <h3>Lösung</h3>
+      <slot />
+    </div>
+  )
+) : (
 <details class="le-solution">
   <summary>{summary}</summary>
   <p class="le-solution__warn">Hast du erst die Hinweise und eigene Versuche ausprobiert? Wer sofort nachliest, lernt weniger.</p>
   <slot />
 </details>
+)}

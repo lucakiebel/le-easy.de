@@ -13,8 +13,18 @@ const rows = [
   ['Präsentation', presentation],
   ['Evaluation', evaluation],
 ].filter(([, value]) => value);
+const plain = Astro.url.pathname.startsWith('/plain/');
 ---
 
+{plain ? (
+  <section class="plain-classroom">
+    <h2>Im Unterricht</h2>
+    <dl>
+      {rows.map(([label, value]) => (<><dt>{label}</dt><dd>{value}</dd></>))}
+    </dl>
+    <slot />
+  </section>
+) : (
 <details class="le-classroom">
   <summary>Im Unterricht</summary>
   <dl>
@@ -29,3 +39,4 @@ const rows = [
   </dl>
   <slot />
 </details>
+)}

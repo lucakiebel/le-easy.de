@@ -14,8 +14,18 @@
 import { ENV_LABELS, type Env } from '../lib/store';
 
 const envs = Object.keys(ENV_LABELS) as Env[];
+/** Plain/print views (/plain/…) stack all panes instead of tabs. */
+const plain = Astro.url.pathname.startsWith('/plain/');
 ---
 
+{plain ? (
+  envs.map((env) => Astro.slots.has(env) && (
+    <div class="plain-env">
+      <h3>{ENV_LABELS[env]}</h3>
+      <slot name={env} />
+    </div>
+  ))
+) : (
 <div class="le-env">
   <div class="le-env__tabs" role="tablist" aria-label="Umgebung">
     {
@@ -34,6 +44,7 @@ const envs = Object.keys(ENV_LABELS) as Env[];
     ))
   }
 </div>
+)}
 
 <script>
   import { getEnv, setEnv, type Env } from '../lib/store';

@@ -13,8 +13,20 @@ interface Props {
 }
 const { unit } = Astro.props;
 const script = readFileSync(resolve(process.cwd(), 'public', 'prep', `${unit}.sh`), 'utf8');
+const plain = Astro.url.pathname.startsWith('/plain/');
 ---
 
+{plain ? (
+  <section class="plain-prep">
+    <h3>Startzustand (Vorbereitungsskript)</h3>
+    <p>
+      Dieses Skript legt die Dateien der Einheit im Home-Verzeichnis an. Es braucht kein root.
+      Auf der interaktiven Seite kannst du es per Button laden; auf Pi/eigenem Linux genügt der Einzeiler
+      <code>curl -fsSL <span class="plain-prep-origin">&lt;adresse-dieser-seite&gt;</span>/prep/{unit}.sh | sh</code> im Terminal.
+    </p>
+    <pre><code>{script}</code></pre>
+  </section>
+) : (
 <div class="le-prep" data-unit={unit}>
   <p><strong>Startzustand</strong>: Diese Einheit setzt ein paar Dateien in deinem Home-Verzeichnis voraus. Das Skript legt sie an. Es braucht kein root.</p>
   <EnvTabs>
@@ -37,6 +49,7 @@ const script = readFileSync(resolve(process.cwd(), 'public', 'prep', `${unit}.sh
     <pre><code>{script}</code></pre>
   </details>
 </div>
+)}
 
 <script>
   function fillOneLiners() {
@@ -52,4 +65,27 @@ const script = readFileSync(resolve(process.cwd(), 'public', 'prep', `${unit}.sh
     }
   });
   document.addEventListener('astro:page-load', fillOneLiners);
+
+  // Plain/print views: replace the <adresse-dieser-seite> placeholder with the
+  // real origin — per ?host= query param (used by the PDF generation), else
+  // PUBLIC_SITE_URL from the build environment, else this page's origin.
+  function fillPlainOrigins() {
+    const params = new URLSearchParams(location.search);
+    const fromEnv = (import.meta.env.PUBLIC_SITE_URL as string | undefined) ?? '';
+    const host = (params.get('host') || params.get('origin') || fromEnv).replace(/\/+$/, '');
+    // No domain configured and we're on localhost (PDF generation): keep the
+    // placeholder instead of printing a useless 127.0.0.1 origin.
+    const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(location.origin);
+    document.querySelectorAll('.plain-prep-origin').forEach((el) => {
+      el.textContent = host || (isLocal ? el.textContent : location.origin);
+    });
+  }
+  // astro:page-load exists only on Starlight pages (ClientRouter); plain
+  // pages have no router, so also run on DOMContentLoaded / immediately.
+  document.addEventListener('astro:page-load', fillPlainOrigins);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fillPlainOrigins);
+  } else {
+    fillPlainOrigins();
+  }
 </script>

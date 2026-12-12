@@ -1,0 +1,82 @@
+---
+/**
+ * Print/plain rendering of a unit: the MDX content with plain (static)
+ * component substitutions — no Starlight chrome, no terminal panel,
+ * no interactive controls. Two variants:
+ *   student   – hints visible, solutions omitted, quiz as a worksheet
+ *   solutions – everything opened, quiz answers marked (teacher version)
+ */
+import { getEntry, render, type CollectionEntry } from 'astro:content';
+import { ENV_LABELS, type Env } from '../../lib/store';
+
+interface Props {
+  entry: CollectionEntry<'docs'>;
+  variant: 'student' | 'solutions';
+}
+const { entry, variant } = Astro.props;
+const solutions = variant === 'solutions';
+const data = entry.data;
+const unit = data.unit as string;
+
+// The unit components detect the /plain/ route themselves and render
+// statically (see e.g. Quiz.astro), so no component mapping is needed here.
+const { Content } = await render(entry);
+
+const prerequisites = await Promise.all(
+  (data.prerequisites ?? []).map(async (id) => {
+    const e = await getEntry('docs', id);
+    return e?.data.unit ? { unit: e.data.unit, title: e.data.title } : null;
+  }),
+);
+const prereqs = prerequisites.filter(Boolean);
+---
+
+<nav class="plain-nav">
+  <a href={`/lernen/${unit}/`}>← Zur interaktiven Ansicht</a>
+  {
+    solutions ? (
+      <a href={`/plain/${unit}/`}>Schüleransicht (ohne Lösungen)</a>
+    ) : (
+      <a href={`/plain/${unit}/loesungen/`}>Lösungsansicht für Lehrkräfte</a>
+    )
+  }
+  <span>Zum Drucken: Strg+P / ⌘P</span>
+</nav>
+
+<main class="plain-main">
+  <h1>{data.title}{solutions && ' – Lösungen'}</h1>
+  <p class="plain-meta">
+    {data.objectives?.length ? <span>LPI-Lernziele: {data.objectives.join(', ')} · </span> : null}
+    {data.duration ? <span>Dauer: {data.duration} · </span> : null}
+    {data.environments?.length ? (
+      <span>
+        Umgebungen: {data.environments.map((env: Env) => ENV_LABELS[env]).join(', ')}
+        {data.bestEnv ? ` (beste Wahl: ${ENV_LABELS[data.bestEnv]})` : ''} ·{' '}
+      </span>
+    ) : null}
+    {prereqs.length ? (
+      <span>
+        Vorher hilfreich:{' '}
+        {prereqs.map((p, i) => (
+          <>
+            {i > 0 ? ', ' : ''}
+            <a href={`/plain/${p!.unit}/`}>{p!.title}</a>
+          </>
+        ))}
+      </span>
+    ) : null}
+  </p>
+  <p class="plain-variant-note">
+    {
+      solutions
+        ? 'Lösungsfassung für Lehrkräfte: Hinweise und Lösungen sind eingedruckt, die richtigen Antworten im Quiz sind markiert und erklärt.'
+        : 'Schülerfassung zum Ausdrucken und Ausfüllen: Hinweise sind eingedruckt, Lösungen stehen in der Lösungsansicht.'
+    }
+  </p>
+
+  <Content />
+
+  <footer class="plain-foot">
+    Der Inhalt dieser Seite steht unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a>, der Code unter <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a>.
+  </footer>
+</main>

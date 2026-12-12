@@ -51,12 +51,43 @@ const questions = raw.map((q) => ({
   accept: q.accept,
   explanation: formatInline(q.explanation),
 }));
+const plain = Astro.url.pathname.startsWith('/plain/');
+const solutionsView = Astro.url.pathname.includes('/loesungen');
 ---
 
+{plain ? (
+  <section class="plain-quiz">
+    <h2>Quiz</h2>
+    {questions.map((q, i) => (
+      <article class="plain-quiz__q">
+        <h3>Frage {i + 1}{q.type === 'multiple' && <span class="plain-quiz__kind"> (Mehrfachantwort möglich)</span>}</h3>
+        <p set:html={q.question} />
+        {q.type === 'gap' ? (
+          solutionsView ? (
+            <p class="plain-quiz__answer"><strong>Antwort:</strong> <span set:html={(q.accept ?? []).map((a) => formatInline(a)).join(' oder ')} /></p>
+          ) : (
+            <div class="plain-quiz__gapline" aria-hidden="true" />
+          )
+        ) : (
+          <ul class={`plain-quiz__options plain-quiz__options--${q.type}`}>
+            {(q.options ?? []).map((opt, oi) => (
+              <li class={solutionsView && q.correct?.includes(oi) ? 'is-correct' : undefined}>
+                <span class="plain-quiz__box" aria-hidden="true">{solutionsView && q.correct?.includes(oi) ? '✓' : ''}</span>
+                <span set:html={opt} />
+              </li>
+            ))}
+          </ul>
+        )}
+        {solutionsView && <p class="plain-quiz__expl"><strong>Erklärung:</strong> <span set:html={q.explanation} /></p>}
+      </article>
+    ))}
+  </section>
+) : (
 <le-quiz data-unit={unit}>
   <script type="application/json" class="le-quiz__data" set:html={JSON.stringify(questions)} />
   <noscript>Das Quiz braucht JavaScript.</noscript>
 </le-quiz>
+)}
 
 <script>
   import { saveQuiz } from '../lib/store';

@@ -38,6 +38,9 @@ env:
   AWS_DEFAULT_REGION: ${{ secrets.S3_REGION }}
   S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
   S3_BUCKET_NAME: ${{ secrets.S3_BUCKET_NAME }}
+  # Optional repository variable: public domain printed into PDFs/offline ZIP
+  # prep one-liners (e.g. https://le-easy.de). Passed to the plain pages as ?host=.
+  SITE_URL: ${{ vars.SITE_URL }}
   ASSET_PUBLIC_BASE: ${{ secrets.S3_ENDPOINT }}/${{ secrets.S3_BUCKET_NAME }}
 
 jobs:

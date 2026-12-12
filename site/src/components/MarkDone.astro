@@ -1,6 +1,11 @@
 ---
 /** Button at the end of a unit to mark it as done. The state stays in this browser. */
-const unit = Astro.locals.starlightRoute.entry.data.unit;
+let unit: string | undefined;
+try {
+  unit = Astro.locals.starlightRoute.entry.data.unit;
+} catch {
+  unit = undefined; // outside a Starlight page (plain/print views)
+}
 ---
 
 {

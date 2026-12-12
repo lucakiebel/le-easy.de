@@ -1,0 +1,27 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
+import '../../../styles/plain.css';
+import PlainUnitPage from '../../../components/plain/PlainUnitPage.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('docs', (e) => Boolean(e.data.unit));
+  return entries.map((entry) => ({ params: { slug: entry.data.unit }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'docs'> };
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{entry.data.title} – Lösungen (Druckansicht) | Linux Easy</title>
+    <meta name="description" content={entry.data.description} />
+  </head>
+  <body class="plain-body">
+    <PlainUnitPage entry={entry} variant="solutions" />
+  </body>
+</html>

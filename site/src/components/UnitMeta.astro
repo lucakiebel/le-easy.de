@@ -37,6 +37,7 @@ const prerequisites = await Promise.all(
           ))}
         </span>
       ) : null}
+      <span><a href={`/plain/${unit}/`}>Druckansicht</a></span>
       {prerequisites.some(Boolean) ? (
         <span>
           Vorher hilfreich:{' '}

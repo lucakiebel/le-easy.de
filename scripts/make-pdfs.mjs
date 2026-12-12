@@ -5,8 +5,12 @@
  * global fetch/WebSocket).
  *
  * For every unit in content/lernen/ two files land in site/dist/pdf/:
- *   <unit>.pdf            the unit page as printed
- *   <unit>-loesungen.pdf  same page with all hint/solution boxes opened
+ *   <unit>.pdf            the plain student view (/plain/<unit>/)
+ *   <unit>-loesungen.pdf  the plain solutions view (/plain/<unit>/loesungen/)
+ *
+ * Set SITE_URL (or PUBLIC_SITE_URL) to the public domain, e.g.
+ * SITE_URL=https://le-easy.de — it is passed to the plain pages as
+ * ?host=… so printed prep-script one-liners carry the real origin.
  *
  * Usage:  node scripts/make-pdfs.mjs [unit-slug ...]   (default: all units)
  * Chrome: $CHROME_BIN, agent-browser Chrome, system Chrome/Chromium.
@@ -135,18 +139,13 @@ class Cdp {
   }
 }
 
-async function printPage(cdp, sessionId, url, openAllDetails) {
+async function printPage(cdp, sessionId, url) {
   const loaded = cdp.waitFor('Page.loadEventFired');
   await cdp.send('Page.navigate', { url }, sessionId);
   await loaded;
-  // wait for webfonts/layout to settle
+  // wait for webfonts/layout to settle (plain script also fills ?host= origin)
   await cdp.send('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => 1)', awaitPromise: true }, sessionId);
-  if (openAllDetails) {
-    await cdp.send('Runtime.evaluate', {
-      expression: "document.querySelectorAll('details').forEach((d) => { d.open = true; })",
-    }, sessionId);
-  }
-  await new Promise((r) => setTimeout(r, openAllDetails ? 600 : 300));
+  await new Promise((r) => setTimeout(r, 400));
   const { data } = await cdp.send('Page.printToPDF', {
     paperWidth: 8.27, paperHeight: 11.69,
     marginTop: 0.5, marginBottom: 0.5, marginLeft: 0.5, marginRight: 0.5,
@@ -197,10 +196,12 @@ async function main() {
     await cdp.send('Runtime.enable', {}, sessionId);
 
     mkdirSync(outDir, { recursive: true });
+    const hostParam = (process.env.SITE_URL || process.env.PUBLIC_SITE_URL || '').replace(/\/+$/, '');
+    const query = hostParam ? `?host=${encodeURIComponent(hostParam)}` : '';
     for (const slug of slugs) {
-      const base = `http://127.0.0.1:${sitePort}/lernen/${slug}/`;
-      for (const [suffix, openAll] of [['', false], ['-loesungen', true]]) {
-        const pdf = await printPage(cdp, sessionId, base, openAll);
+      for (const [suffix, route] of [['', 'plain'], ['-loesungen', 'plain-loesungen']]) {
+        const path = route === 'plain' ? `/plain/${slug}/` : `/plain/${slug}/loesungen/`;
+        const pdf = await printPage(cdp, sessionId, `http://127.0.0.1:${sitePort}${path}${query}`);
         const file = join(outDir, `${slug}${suffix}.pdf`);
         writeFileSync(file, pdf);
         console.log(`${slug}${suffix}.pdf  (${(pdf.length / 1024).toFixed(0)} KiB)`);

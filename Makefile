@@ -42,7 +42,7 @@ test: ## Boot-Test des Browser-Linux im Container ausführen
 check: ## astro check im Container ausführen
 	$(DOCKER) compose run --rm dev npm run check
 
-pdfs: build ## PDFs pro Einheit + Loesungen nach site/dist/pdf/ erzeugen (scripts/make-pdfs.mjs, braucht Chrome/Chromium oder CHROME_BIN)
+pdfs: build ## PDFs pro Einheit + Loesungen nach site/dist/pdf/ erzeugen (scripts/make-pdfs.mjs; SITE_URL=https://… setzt die Domain in den Prep-Einzeilern)
 	node scripts/make-pdfs.mjs
 
 offline-package: pdfs ## Komplettes Offline-ZIP (Seite + Browser-Linux + PDFs) als le-easy-offline.zip bauen
