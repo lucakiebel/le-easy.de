@@ -1,0 +1,46 @@
+---
+title: Für Lehrkräfte
+description: Einheitenübersicht, Reihenfolge-Vorschlag fürs Halbjahr, Umgebungseinrichtung, Downloads und rechtliche Hinweise für den Unterricht.
+---
+
+import TeacherOverview from '@components/TeacherOverview.astro';
+
+Diese Seite bündelt, was Sie für den Einsatz im Unterricht brauchen: alle Einheiten mit Lernzielen und Dauer, einen Vorschlag für die Reihenfolge, Hinweise zu den Umgebungen und die Downloads (PDFs und Offline-Paket). Die Inhalte selbst stehen unter CC BY-NC-SA 4.0 — Sie dürfen sie für Ihren Unterricht verwenden, anpassen und weitergeben, mit Namensnennung und unter denselben Bedingungen. Details finden Sie unter [Über das Projekt](/ueber/).
+
+## Die Einheiten im Überblick
+
+<TeacherOverview />
+
+Zu jeder Einheit gibt es eine PDF-Fassung für Arbeitsblätter und Ausdrucke sowie eine **Lösungen-PDF** mit geöffneten Hinweisen und Lösungen. Der Erwartungshorizont steht in jeder Einheit im Kasten „Im Unterricht" (Dauer, Sozialform, Präsentation, Evaluation).
+
+## Vorschlag für die Reihenfolge
+
+Die Einheiten folgen den Themen der Linux-Essentials-Prüfung (LPI) und bauen aufeinander auf. Ein erprobter Ablauf über ein Halbjahr:
+
+1. **Einstieg (ca. 4 Stunden):** Distributionen und Open Source, Linux-Desktop und Privatsphäre — Orientierung ohne Tiefe, danach direkt an die Shell.
+2. **Shell-Grundlagen (ca. 6 Stunden):** Erste Kommandos, Dateien und Verzeichnisse — das Handwerkszeug, auf dem alles Weitere aufsetzt.
+3. **Werkzeuge (ca. 8 Stunden):** Archivierung, Dateien finden, Reguläre Ausdrücke, Skripting, Mit vim arbeiten — Suchen, Packen, Automatisieren.
+4. **System (ca. 8 Stunden):** Hardware und Linux, Prozesse/Speicher/Logs, Netzwerk-Schnittstellen — das System verstehen, statt nur Befehle zu kennen.
+5. **Verwaltung (ca. 6 Stunden):** Benutzer und Gruppen, Rechteverwaltung, Besondere Verzeichnisse — die letzten Themen vor der Probeprüfung.
+
+Bei nur einer Stunde pro Woche empfiehlt sich der Kernpfad: Distributionen, Erste Kommandos, Dateien und Verzeichnisse, Archivierung, Prozesse, Benutzer und Gruppen, Rechteverwaltung, dann die Probeprüfung. Die übrigen Einheiten eignen sich als Vertiefung oder Hausaufgaben.
+
+## Die drei Umgebungen einrichten
+
+- **Browser-Linux (Standard):** Keine Installation nötig. Die Lernenden öffnen die Seite, klicken unten rechts auf „Terminal öffnen" und starten das Linux im Browser. Der erste Start lädt das System (ca. 44 MB, danach aus dem Cache), der Fortschritt und der Systemzustand bleiben lokal im Browser gespeichert. Internet ist nur für den ersten Abruf nötig.
+- **Raspberry Pi:** Raspberry Pi OS installieren, Terminal öffnen. Die Vorbereitung jeder Einheit lässt sich per Einzeiler aus der Seite laden (`curl … | sh`) — die Skripte sind auf jeder Einheitenseite einsehbar und verändern nur Dateien im Home-Verzeichnis. Für die Einheiten „Netzwerk-Schnittstellen" (Dummy-Interface) und „Hardware" ist der Pi die beste Umgebung; der Desktop der Einheit „Linux-Desktop und Privatsphäre" läuft nur hier und auf eigenem Linux.
+- **Eigenes Linux / VM:** Für Fortgeschrittene und zu Hause. Die Desktop-Einheit braucht eine grafische Oberfläche — in WSL gibt es sie nicht, dort sind die anderen Einheiten uneingeschränkt nutzbar.
+
+## Downloads
+
+- **Offline-Paket:** Die komplette Seite inklusive Browser-Linux und allen PDFs als ZIP — für Klassenräume ohne Netz oder als Backup. Entpacken, Server starten (eine Anleitung mit fertigem Einzeiler liegt im Paket), im Browser öffnen. Das Browser-Linux braucht einen lokalen Webserver, weil es über `file://` nicht läuft: [`le-easy-offline.zip`](https://s3.kiebel.net/le-easy/releases/le-easy-offline-latest.zip) (ca. 65 MB).
+- **PDFs pro Einheit:** Über die Tabelle oben (Spalten „PDF" und „Lösungen").
+- **Quelltexte:** Die Seite ist offen: Inhalte (CC BY-NC-SA 4.0) und Code (GPL-3.0) liegen im Repository — wer etwas anpassen möchte, findet dort alle Dateien.
+
+## Zur Probeprüfung
+
+Die [Probeprüfung](/probepruefung/) zieht 40 zufällige Fragen aus allen Einheiten (60 Minuten, Auswertung mit Erklärungen und Themenaufschlüsselung). Die Ergebnisse werden **nicht** gespeichert und nicht an einen Server geschickt — sie sind reine Übung. Die Druckansicht unter „Mein Stand" ist als Lernnachweis gedacht und ausdrücklich nicht fälschungssicher; für Benotung ist sie nicht geeignet. Wer eine verbindliche Leistungsmessung braucht, führt die Prüfung unter Aufsicht am Gerät durch und lässt sie sich vor Ort zeigen.
+
+## Hinweise und Rückmeldungen
+
+Fehler gefunden oder eine Einheit im Unterricht eingesetzt? Der Link „Seite bearbeiten" steht auf jeder Seite unten; Rückmeldungen über das Repository sind willkommen. Die ursprüngliche Fassung schrieben Kolja Strauss und Klaus Suthe — die Neufassung baut auf ihren WebQuests auf.

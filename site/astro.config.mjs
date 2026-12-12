@@ -71,6 +71,7 @@ export default defineConfig({
           ],
         },
         { label: 'Probeprüfung', link: '/probepruefung/' },
+        { label: 'Für Lehrkräfte', link: '/lehrkraefte/' },
         { label: 'Mein Stand', link: '/mein-stand/' },
         { label: 'Über das Projekt', slug: 'ueber' },
       ],
