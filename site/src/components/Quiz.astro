@@ -101,7 +101,7 @@ const solutionsView = Astro.url.pathname.includes('/loesungen');
     explanation: string;
   }
 
-  const normalizeAnswer = (value: string) => value.trim().replace(/\s+/g, ' ');
+  const normalizeAnswer = (value: string) => value.trim().replace(/\s+/g, ' ').toLowerCase();
 
   function shuffle<T>(items: T[]): T[] {
     const copy = [...items];

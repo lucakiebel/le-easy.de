@@ -34,7 +34,7 @@
   explanation: "Löschen ist eine Operation am Ordner, nicht an der Datei: Du brauchst w (Eintrag entfernen) und x (Ordner durchsuchen) auf dem Ordner. Die Rechte der Datei selbst sind dafür unerheblich, genau deshalb hilft das Sticky-Bit gegen fremde Löschungen."
 
 - type: gap
-  question: Mit welchem chmod-Plus-Befehl setzt du das Sticky-Bit auf einen Ordner namens gemeinsam? (Befehl und Option, ohne Pfad davor - schreibe z. B. chmod +t gemeinsam)
+  question: Mit welchem chmod-Befehl plus Option setzt du das Sticky-Bit auf einen Ordner namens gemeinsam? (Befehl und Option, ohne Pfad davor)
   accept: ["chmod +t gemeinsam"]
   explanation: "`chmod +t ordner` setzt das Sticky-Bit (t in der Andere-x-Position). /tmp trägt es aus demselben Grund: Alle dürfen schreiben, aber jeder nur seine eigenen Dateien löschen."
 

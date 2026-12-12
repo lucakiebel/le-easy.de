@@ -39,7 +39,7 @@
   explanation: "Das `%` dehnt die Ersetzung auf alle Zeilen (statt nur die aktuelle), das `g` am Ende ersetzt jede Stelle pro Zeile, nicht nur die erste. Ohne % und g bleibt es bei einer Ersetzung in der aktuellen Zeile."
 
 - type: single
-  question: Womit durchsuchst du die geöffnete Datei nach einem Text?
+  question: "In vim: Womit durchsuchst du die geöffnete Datei nach einem Text?"
   options:
     - "Mit /text, n springt zum nächsten Treffer"
     - "Mit Strg+F wie im Browser"

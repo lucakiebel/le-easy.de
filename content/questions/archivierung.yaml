@@ -41,7 +41,7 @@
     - xz erzeugt meist die kleinsten, gzip die schnellsten Archive
     - Komprimieren verändert den Inhalt der Dateien beim Entpacken
   correct: [0, 1, 2]
-  explanation: "Kompressoren ersetzen Muster durch Verweise. Wiederholungstext schrumpft stark, Zufallsdaten haben keine Muster und bleiben gleich groß. Das Entpacken stellt die Dateien bitgenau wieder her, deshalb ist `diff -r` die Prüfung der Wahl."
+  explanation: "Kompressoren ersetzen Muster durch Verweise. Wiederholungstext schrumpft stark, Zufallsdaten haben keine Muster und bleiben gleich groß. Von den dreien erzeugt xz meist die kleinsten Archive, gzip ist am schnellsten. Das Entpacken stellt die Dateien bitgenau wieder her, deshalb ist `diff -r` die Prüfung der Wahl."
 
 - type: single
   question: Mit welcher Option entpackst du in einen anderen Ordner, ohne dein Arbeitsverzeichnis zu verändern?
@@ -54,6 +54,6 @@
   explanation: "`-C ziel` wechselt beim Entpacken in den Zielordner. Etwas umständlicher geht es auch wie in der falschen Antwort vierten: erst `cd` in den Zielordner, dann entpacken. `-c` würde ein neues Archiv erstellen statt zu entpacken."
 
 - type: gap
-  question: Welcher einzige Buchstabe in der Option macht aus `tar -cf` ein gzip-komprimiertes Archiv `tar -czf`? Schreibe nur den Buchstaben.
+  question: Welcher Buchstabe in den tar-Optionen schaltet die gzip-Kompression ein? Schreibe nur den Buchstaben.
   accept: [z]
   explanation: "Das `z` steht für gzip. Analog: `j` für bzip2 und `J` für xz. Die Endung dahinter (`.tar.gz`, `.tar.bz2`, `.tar.xz`) sollte zum Verfahren passen."

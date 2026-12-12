@@ -34,9 +34,9 @@
   explanation: "Logs und veränderliche Zustände in /var, Flüchtiges (mit Sticky-Bit) in /tmp, Kernel und Bootloader in /boot, alles richtig. Die Home-Verzeichnisse der Benutzer liegen unter /home, nicht unter /usr; /usr gehört den Programmen und Bibliotheken des Systems."
 
 - type: gap
-  question: Wie heißt das Verzeichnis, in dem man die persönliche Konfiguration der Shell (z. B. .bashrc) findet, als Pfad relativ zum Home?
-  accept: ["~", "$HOME", "/home/<benutzer>"]
-  explanation: "Persönliche Shell-Konfiguration liegt als Punktdatei im eigenen Home, z. B. `~/.bashrc`. Systemweite Einstellungen stehen dagegen in ` /etc/profile` und `/etc/bash.bashrc`. Geltungsbereich entscheidet über den Ort."
+  question: Mit welchem Zeichen wird das Home-Verzeichnis in Pfaden abgekürzt?
+  accept: ["~", "$HOME"]
+  explanation: "Die Tilde `~` steht für das Home-Verzeichnis des Benutzers, `$HOME` ist dieselbe Angabe als Variable. Persönliche Shell-Konfiguration liegt dort als Punktdatei, z. B. `~/.bashrc`. Systemweite Einstellungen stehen dagegen in `/etc/profile` und `/etc/bash.bashrc`."
 
 - type: single
   question: Warum darf `rm /proc/version` nicht funktionieren?

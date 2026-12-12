@@ -1,6 +1,6 @@
 - type: gap
-  question: Wie heißt die erste Zeile eines Bash-Skripts, die festlegt, welche Shell es ausführt? (z. B. für bash)
-  accept: ["#!/bin/bash"]
+  question: Wie lautet der Shebang für Bash-Skripte? (die Zeile selbst angeben)
+  accept: ["#!/bin/bash", "#!/usr/bin/env bash", "shebang", "Shebang", "#!/bin/bash "]
   explanation: "Die Shebang `#!/bin/bash` sagt dem System, mit welchem Interpreter die Datei laufen soll. Fehlt sie, rät die Shell, oder der Aufruf mit `sh skript.sh` umgeht die Frage ganz."
 
 - type: single
@@ -44,8 +44,8 @@
   explanation: "`exit` beendet das Skript mit dem angegebenen Code, 0 ist Erfolg, alles andere ein Fehler. Ablesen kannst du ihn danach mit `echo $?`. Ein Skript, das bei Fehlern 1 meldet, kann von anderen Skripten und cron zuverlässig beurteilt werden."
 
 - type: gap
-  question: Welcher Befehl startet eine Endlosschleife-Abfrage, die einen Namen in die Variable `name` liest und mit einem Prompt arbeitet?
-  accept: ['read -p "Projektname: " name', "read -p 'Projektname: ' name"]
+  question: "Mit welchem Befehl liest du eine Eingabe mit Prompt in eine Variable? (nur der Befehl mit der Prompt-Option, ohne Prompt-Text und Variablenname)"
+  accept: ["read -p", 'read -p "Projektname: " name', "read -p 'Projektname: ' name", 'read -p "Text" variable']
   explanation: "`read -p \"Text\" variable` zeigt einen Prompt und liest die Eingabe in die Variable. In der While-Schleife prüfst du die Eingabe danach (leer? = exit? enthält /?) und reagierst entsprechend."
 
 - type: single
