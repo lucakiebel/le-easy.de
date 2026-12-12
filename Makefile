@@ -27,6 +27,7 @@ build: image site ## Komplett bauen: Browser-Linux + statische Seite
 
 dev: ## Astro-Devserver auf http://localhost:4321 (baut das Image erst, falls es fehlt)
 	@if [ ! -f site/public/v86/config.json ]; then $(MAKE) image; fi
+	@rm -f site/.astro/dev.json
 	$(DOCKER) compose up --build dev
 
 preview: ## Fertige Seite mit nginx auf http://localhost:8000 anzeigen (PREVIEW_PORT überschreibt den Port)
