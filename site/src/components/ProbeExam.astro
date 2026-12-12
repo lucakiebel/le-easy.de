@@ -2,9 +2,12 @@
 /**
  * Mock exam ("Probeprüfung"): draws 40 questions from the combined pool of
  * all units (weighted by topic share of the pool), 60-minute timer,
- * auto-scoring with explanations. Question data comes from
- * content/questions/<unit>.yaml; topic weighting per objective comes from
- * the units' frontmatter.
+ * auto-scoring with explanations. Options are shuffled per question.
+ *
+ * Persistence (localStorage, key le-easy:probe:v1): an in-progress draft
+ * (questions + answers + start time) survives reloads and can be resumed;
+ * the last submitted result can be reviewed and deleted. The attempts
+ * counter survives deletion on purpose.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -26,26 +29,24 @@ const pool = readdirSync(questionsDir)
   });
 
 const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
+const unitCount = new Set(pool.map((q) => (q as { unit: string }).unit)).size;
 ---
 
 <div class="le-probe" id="le-probe">
   <div id="le-probe-intro">
-    <p>
-      <strong>40 Fragen, 60 Minuten.</strong> Die Fragen werden zufällig aus dem Pool aller Einheiten gezogen
-      ({pool.length} Fragen aus {new Set(pool.map((q) => (q as { unit: string }).unit)).size} Einheiten);
-      die Themenverteilung folgt ihrem Anteil am Pool. Single-Choice, Multiple-Choice und Lückentexte wie in der
-      echten Prüfung.
-    </p>
-    <button type="button" class="le-btn le-btn--primary" id="le-probe-start">Probeprüfung starten</button>
+    <noscript>
+      <p>Die Probeprüfung braucht JavaScript. {pool.length} Fragen aus {unitCount} Einheiten, 40 Fragen und 60 Minuten pro Runde.</p>
+    </noscript>
   </div>
 
   <div id="le-probe-exam" hidden>
-    <div class="le-probe__bar">
+    <div class="le-probe__bar" id="le-probe-bar">
       <span id="le-probe-timer" role="timer">60:00</span>
       <span id="le-probe-progress"></span>
-      <button type="button" class="le-btn le-btn--primary" id="le-probe-submit">Auswertung</button>
+      <button type="button" class="le-btn le-btn--primary le-probe__submit">Auswertung</button>
     </div>
     <div id="le-probe-questions"></div>
+    <button type="button" class="le-btn le-btn--primary le-probe__submit le-probe__submit--bottom">Auswertung</button>
   </div>
 
   <div id="le-probe-result" hidden></div>
@@ -64,34 +65,82 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
     unit: string;
     objectives: string[];
   }
+  type Answer = number[] | string;
+  interface ProbeDraft {
+    startedAt: string;
+    questions: ProbeQuestion[];
+    answers: Answer[];
+  }
+  interface ProbeResult {
+    date: string;
+    questions: ProbeQuestion[];
+    answers: Answer[];
+  }
+  interface ProbeStore {
+    attempts: number;
+    draft?: ProbeDraft;
+    lastResult?: ProbeResult;
+  }
 
   const EXAM_SIZE = 40;
   const EXAM_SECONDS = 60 * 60;
+  const STORE_KEY = 'le-easy:probe:v1';
   const pool = JSON.parse(document.getElementById('le-probe-data')!.textContent ?? '[]') as ProbeQuestion[];
 
   const $ = (id: string) => document.getElementById(id)!;
-  const esc = (s: string) =>
-    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const inline = (s: string) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
-  const topicOf = (q: ProbeQuestion) => {
-    const first = q.objectives[0] ?? '1';
-    return `Topic ${first.split('.')[0]}`;
-  };
+  const topicOf = (q: ProbeQuestion) => `Topic ${(q.objectives[0] ?? '1').split('.')[0]}`;
+
+  // --- persistent store (guarded like the rest of the local state) ----------
+  let memoryStore: ProbeStore = { attempts: 0 };
+  function loadStore(): ProbeStore {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return memoryStore;
+      const parsed = JSON.parse(raw) as ProbeStore;
+      if (!Number.isInteger(parsed.attempts)) return memoryStore;
+      return parsed;
+    } catch {
+      return memoryStore;
+    }
+  }
+  function saveStore(store: ProbeStore) {
+    memoryStore = store;
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(store));
+    } catch {
+      /* storage unavailable: keep the in-memory copy for this visit */
+    }
+  }
 
   let exam: ProbeQuestion[] = [];
+  let draftStartedAt = '';
   let timerId: number | undefined;
   let submitted = false;
 
-  function drawQuestions(): ProbeQuestion[] {
-    // Weighted draw without replacement: each question's chance is proportional
-    // to its topic's share of the pool, approximated by shuffling the pool
-    // and taking the first EXAM_SIZE (topics therefore mirror pool shares).
-    const shuffled = [...pool];
-    for (let i = shuffled.length - 1; i > 0; i--) {
+  function shuffleInPlace<T>(items: T[]): T[] {
+    for (let i = items.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      [items[i], items[j]] = [items[j], items[i]];
     }
-    return shuffled.slice(0, EXAM_SIZE);
+    return items;
+  }
+
+  function withShuffledOptions(q: ProbeQuestion): ProbeQuestion {
+    if (!q.options) return q;
+    const order = shuffleInPlace(q.options.map((_, i) => i));
+    return {
+      ...q,
+      options: order.map((i) => q.options![i]),
+      correct: (q.correct ?? []).map((old) => order.indexOf(old)),
+    };
+  }
+
+  function drawQuestions(): ProbeQuestion[] {
+    // Weighted draw without replacement: shuffling the whole pool and taking
+    // the first EXAM_SIZE mirrors each topic's share of the pool.
+    return shuffleInPlace([...pool]).slice(0, EXAM_SIZE).map(withShuffledOptions);
   }
 
   function renderQuestion(q: ProbeQuestion, index: number): string {
@@ -116,39 +165,57 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
     </section>`;
   }
 
-  function isCorrect(q: ProbeQuestion, index: number): boolean {
+  function collectAnswers(): Answer[] {
+    return exam.map((qText, i) => {
+      const q = exam[i];
+      if (q.type === 'gap') {
+        return (document.querySelector(`input.le-probe__gap[data-q="${i}"]`) as HTMLInputElement | null)?.value ?? '';
+      }
+      return [...document.querySelectorAll<HTMLInputElement>(`input[name="q${i}"]:checked`)].map((el) => Number(el.value));
+    });
+  }
+
+  function isCorrect(q: ProbeQuestion, answer: Answer | undefined): boolean {
     if (q.type === 'gap') {
-      const given = ((document.querySelector(`input.le-probe__gap[data-q="${index}"]`) as HTMLInputElement)?.value ?? '')
-        .trim().toLowerCase();
+      const given = String(answer ?? '').trim().toLowerCase();
       return (q.accept ?? []).some((a) => a.trim().toLowerCase() === given);
     }
-    const selected = [...document.querySelectorAll<HTMLInputElement>(`input[name="q${index}"]:checked`)].map((i) =>
-      Number(i.value),
-    );
+    const given = [...((answer as number[] | undefined) ?? [])].sort((a, b) => a - b);
     const correct = [...(q.correct ?? [])].sort((a, b) => a - b);
-    return selected.length === correct.length && selected.sort((a, b) => a - b).every((v, i) => v === correct[i]);
+    return given.length === correct.length && given.every((v, i) => v === correct[i]);
+  }
+
+  function applyAnswers(answers: Answer[]) {
+    exam.forEach((q, i) => {
+      const answer = answers[i];
+      if (q.type === 'gap') {
+        const input = document.querySelector<HTMLInputElement>(`input.le-probe__gap[data-q="${i}"]`);
+        if (input) input.value = String(answer ?? '');
+      } else {
+        for (const v of (answer as number[] | undefined) ?? []) {
+          const input = document.querySelector<HTMLInputElement>(`input[name="q${i}"][value="${v}"]`);
+          if (input) input.checked = true;
+        }
+      }
+    });
   }
 
   function updateProgress() {
-    const answered = exam.filter((_, i) => {
-      const q = exam[i];
-      if (q.type === 'gap') {
-        return ((document.querySelector(`input.le-probe__gap[data-q="${i}"]`) as HTMLInputElement)?.value ?? '').trim() !== '';
-      }
-      return document.querySelector(`input[name="q${i}"]:checked`) !== null;
-    }).length;
+    const answered = collectAnswers().filter((a) => (typeof a === 'string' ? a.trim() !== '' : a.length > 0)).length;
     $('le-probe-progress').textContent = `${answered} / ${exam.length} beantwortet`;
   }
 
-  function submit() {
+  function saveDraft() {
     if (submitted) return;
-    submitted = true;
-    window.clearInterval(timerId);
+    const store = loadStore();
+    saveStore({ ...store, draft: { startedAt: draftStartedAt, questions: exam, answers: collectAnswers() } });
+  }
 
+  function markResults(answers: Answer[]): { score: number; byTopic: Map<string, { right: number; total: number }> } {
     let score = 0;
     const byTopic = new Map<string, { right: number; total: number }>();
     exam.forEach((q, i) => {
-      const right = isCorrect(q, i);
+      const right = isCorrect(q, answers[i]);
       if (right) score++;
       const t = topicOf(q);
       const row = byTopic.get(t) ?? { right: 0, total: 0 };
@@ -163,34 +230,65 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
       result.hidden = false;
       result.innerHTML = `${right ? 'Richtig.' : 'Nicht ganz.'} ${inline(q.explanation)}`;
     });
+    return { score, byTopic };
+  }
 
-    const pct = Math.round((score / exam.length) * 100);
-    const breakdown = [...byTopic.entries()]
-      .sort()
-      .map(([t, r]) => `${esc(t)}: ${r.right}/${r.total}`)
-      .join(' · ');
+  function summaryHtml(score: number, total: number, byTopic: Map<string, { right: number; total: number }>): string {
+    const pct = Math.round((score / total) * 100);
+    const breakdown = [...byTopic.entries()].sort().map(([t, r]) => `${esc(t)}: ${r.right}/${r.total}`).join(' · ');
+    return `<div class="le-quiz__summary" role="status">${score} von ${total} richtig (${pct} %)</div>
+      <p class="le-probe__topics">${breakdown}</p>`;
+  }
+
+  function showResult(score: number, byTopic: Map<string, { right: number; total: number }>) {
     $('le-probe-result').hidden = false;
     $('le-probe-result').innerHTML = `
-      <div class="le-quiz__summary" role="status">${score} von ${exam.length} richtig (${pct} %)</div>
-      <p class="le-probe__topics">${breakdown}</p>
-      <button type="button" class="le-btn" id="le-probe-restart">Neue Runde (andere Fragen)</button>`;
-    $('le-probe-restart').addEventListener('click', start);
+      ${summaryHtml(score, exam.length, byTopic)}
+      <p>
+        <button type="button" class="le-btn" data-probe-action="start">Neue Runde (andere Fragen)</button>
+        <button type="button" class="le-btn" data-probe-action="delete">Letzte Auswertung löschen</button>
+      </p>`;
+  }
+
+  function setSubmitButtonsVisible(visible: boolean) {
+    document.querySelectorAll<HTMLElement>('.le-probe__submit').forEach((b) => (b.hidden = !visible));
+  }
+
+  function submit() {
+    if (submitted) return;
+    submitted = true;
+    window.clearInterval(timerId);
+    const answers = collectAnswers();
+    const { score, byTopic } = markResults(answers);
+
+    const store = loadStore();
+    saveStore({
+      attempts: store.attempts + 1,
+      lastResult: { date: new Date().toISOString(), questions: exam, answers },
+    });
+
+    setSubmitButtonsVisible(false);
     $('le-probe-timer').textContent = 'abgegeben';
-    $('le-probe-submit').hidden = true;
+    showResult(score, byTopic);
     $('le-probe-result').scrollIntoView({ behavior: 'smooth' });
   }
 
-  function start() {
+  function startExam(questions: ProbeQuestion[], startedAt: string, restoreAnswers?: Answer[]) {
     submitted = false;
-    exam = drawQuestions();
+    exam = questions;
+    draftStartedAt = startedAt;
     $('le-probe-intro').hidden = true;
     $('le-probe-result').hidden = true;
-    $('le-probe-submit').hidden = false;
+    $('le-probe-bar').hidden = false;
     $('le-probe-exam').hidden = false;
+    setSubmitButtonsVisible(true);
     $('le-probe-questions').innerHTML = exam.map(renderQuestion).join('');
+    if (restoreAnswers) applyAnswers(restoreAnswers);
     updateProgress();
+    if (!restoreAnswers) saveDraft();
 
-    let remaining = EXAM_SECONDS;
+    const elapsed = Math.max(0, Math.floor((Date.now() - new Date(startedAt).getTime()) / 1000));
+    let remaining = Math.max(0, EXAM_SECONDS - elapsed);
     const renderTimer = () => {
       const m = Math.floor(remaining / 60);
       const s = remaining % 60;
@@ -200,18 +298,106 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
     };
     renderTimer();
     window.clearInterval(timerId);
+    if (remaining <= 0) {
+      submit();
+      return;
+    }
     timerId = window.setInterval(() => {
       remaining--;
       renderTimer();
       if (remaining <= 0) submit();
     }, 1000);
-
-    $('le-probe-exam').addEventListener('change', updateProgress);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  $('le-probe-start').addEventListener('click', start);
-  $('le-probe-submit').addEventListener('click', submit);
+  function reviewLastResult() {
+    const store = loadStore();
+    if (!store.lastResult) return;
+    submitted = true;
+    exam = store.lastResult.questions;
+    $('le-probe-intro').hidden = true;
+    $('le-probe-result').hidden = true;
+    $('le-probe-exam').hidden = false;
+    $('le-probe-bar').hidden = true;
+    setSubmitButtonsVisible(false);
+    $('le-probe-questions').innerHTML = exam.map(renderQuestion).join('');
+    applyAnswers(store.lastResult.answers);
+    const { score, byTopic } = markResults(store.lastResult.answers);
+    showResult(score, byTopic);
+    const when = new Date(store.lastResult.date).toLocaleString('de-DE');
+    $('le-probe-result').insertAdjacentHTML('afterbegin', `<p class="le-probe__topics">Durchgeführt am ${esc(when)} · bereits ${store.attempts}× insgesamt</p>`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function deleteSaved() {
+    const store = loadStore();
+    window.clearInterval(timerId);
+    submitted = false;
+    saveStore({ attempts: store.attempts });
+    $('le-probe-exam').hidden = true;
+    $('le-probe-result').hidden = true;
+    $('le-probe-intro').hidden = false;
+    renderIntro();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderIntro() {
+    const store = loadStore();
+    const parts: string[] = [
+      `<p>
+        <strong>40 Fragen, 60 Minuten.</strong> Die Fragen werden zufällig aus dem Pool aller Einheiten gezogen
+        (${pool.length} Fragen); die Themenverteilung folgt ihrem Anteil am Pool. Single-Choice, Multiple-Choice
+        und Lückentexte wie in der echten Prüfung. Jede Frage zählt gleich viel.
+      </p>`,
+    ];
+    if (store.attempts > 0) {
+      parts.push(`<p class="le-probe__attempts">Bereits ${store.attempts}× durchgeführt.</p>`);
+    }
+    if (store.draft) {
+      const when = new Date(store.draft.startedAt).toLocaleString('de-DE');
+      parts.push(
+        `<div class="le-probe__box"><strong>Laufende Prüfung gefunden</strong> (gestartet am ${esc(when)}). ` +
+        `Du kannst sie fortsetzen oder mit einer neuen Runde verwerfen.<br>` +
+        `<button type="button" class="le-btn le-btn--primary" data-probe-action="resume">Prüfung fortsetzen</button> ` +
+        `<button type="button" class="le-btn" data-probe-action="start">Neue Prüfung starten</button></div>`,
+      );
+    } else {
+      parts.push(`<button type="button" class="le-btn le-btn--primary" data-probe-action="start">Probeprüfung starten</button>`);
+    }
+    if (store.lastResult) {
+      const pct = Math.round((100 * store.lastResult.answers.filter((a, i) => isCorrect(store.lastResult!.questions[i], a)).length) / Math.max(1, store.lastResult.questions.length));
+      const when = new Date(store.lastResult.date).toLocaleString('de-DE');
+      const cleanPct = Number.isFinite(pct) ? pct : 0;
+      parts.push(
+        `<div class="le-probe__box"><strong>Letzte Auswertung:</strong> am ${esc(when)} durchgeführt ` +
+        `(Ergebnis bleibt lokal gespeichert, bis du sie löschst).<br>` +
+        `<button type="button" class="le-btn" data-probe-action="review">Antworten ansehen (${cleanPct} %)</button> ` +
+        `<button type="button" class="le-btn" data-probe-action="delete">Letzte Auswertung löschen</button></div>`,
+      );
+    }
+    $('le-probe-intro').innerHTML = parts.join('');
+  }
+
+  document.querySelectorAll('.le-probe__submit').forEach((b) => b.addEventListener('click', submit));
+  $('le-probe-questions').addEventListener('change', () => {
+    updateProgress();
+    saveDraft();
+  });
+  $('le-probe').addEventListener('click', (event) => {
+    const action = (event.target as HTMLElement).closest<HTMLElement>('[data-probe-action]')?.dataset.probeAction;
+    if (action === 'start') {
+      startExam(drawQuestions(), new Date().toISOString());
+    } else if (action === 'resume') {
+      const draft = loadStore().draft;
+      if (draft) startExam(draft.questions, draft.startedAt, draft.answers);
+    } else if (action === 'review') {
+      reviewLastResult();
+    } else if (action === 'delete') {
+      deleteSaved();
+    }
+  });
+
+  renderIntro();
 </script>
 
 <style>
@@ -236,9 +422,22 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
   }
   .le-probe__timer--low { color: var(--le-bad); }
   #le-probe-progress { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); margin-inline-end: auto; }
+  .le-probe__submit--bottom { margin-block: 1rem 2rem; }
   .le-probe__options { list-style: none; padding: 0; margin: 0 0 0.75rem; }
   .le-probe__options li[data-correct='true'] label { color: var(--le-ok); font-weight: 600; }
   .le-probe__options li[data-correct='false'] label { color: var(--le-bad); }
   .le-probe__gap { margin-block: 0.25rem 0.75rem; }
   .le-probe__topics { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
+  .le-probe__attempts { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
+  .le-probe__box {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    padding: 0.8rem 1rem;
+    margin-block: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
 </style>
