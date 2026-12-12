@@ -58,7 +58,7 @@ const units = entries.map((entry) => ({
     objectives: string[];
   }
 
-  const formatDate = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('de-DE') : '');
+  const formatDate = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('de-DE') : '/');
 
   function render() {
     const root = document.querySelector<HTMLElement>('.le-progress');
@@ -79,10 +79,10 @@ const units = entries.map((entry) => ({
       link.textContent = unit.title;
       titleCell.appendChild(link);
       const cells = [
-        unit.objectives.join(', ') || '',
+        unit.objectives.join(', ') || '/',
         formatDate(progress.visited),
         progress.done ? 'ja' : 'nein',
-        progress.quiz ? `${progress.quiz.correct} von ${progress.quiz.total} (${formatDate(progress.quiz.date)})` : '',
+        progress.quiz ? `${progress.quiz.correct} von ${progress.quiz.total} (${formatDate(progress.quiz.date)})` : '/',
       ];
       row.appendChild(titleCell);
       for (const text of cells) {

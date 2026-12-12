@@ -58,7 +58,7 @@ const rows = ORDER.flatMap((slug) => {
               <a href={`/lernen/${entry.data.unit}/`}>{entry.data.title}</a>
             </td>
             <td>{(entry.data.objectives ?? []).join(', ')}</td>
-            <td>{entry.data.duration ?? ''}</td>
+            <td>{entry.data.duration ?? '/'}</td>
             <td>
               {(entry.data.environments ?? []).map((env) => ENV_LABELS[env] ?? env).join(' · ')}
               {entry.data.bestEnv && (
