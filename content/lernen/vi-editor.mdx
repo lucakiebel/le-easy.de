@@ -23,7 +23,7 @@ import Task from '@components/Task.astro';
   duration="1 Unterrichtsstunde"
   groupFormat="Partnerarbeit"
   presentation="Jedes Paar zeigt seine fertige .htaccess-Vorlage und demonstriert einen Such- und einen Ersetzungsbefehl live."
-  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+  evaluation="Kein fertiger Auswertungsbogen; Kriterien direkt aus der Aufgabe ableiten. Lösungen als PDF unter ‚Für Lehrkräfte‘."
 />
 
 ## Szenario
@@ -34,7 +34,7 @@ Die Website deines Vereins bekommt einen internen Bereich für das Team. Der Web
 
 <EnvTabs>
   <Fragment slot="browser">
-    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. `vim` ist im Browser-Linux installiert. Wichtig: Dein Terminal im Browser fängt Tastatureingaben ab, `Esc` und `Strg+C` erreichen `vim` unverändert.
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. `vim` ist im Browser-Linux installiert. Wichtig: Dein Terminal im Browser leitet Tastatureingaben weiter, `Esc` und `Strg+C` kommen bei `vim` unverändert an.
   </Fragment>
   <Fragment slot="pi">
     Öffne auf dem Raspberry Pi das Terminal über das Symbol in der oberen Leiste. `vim` ist auf Raspberry Pi OS vorinstalliert.
@@ -85,6 +85,7 @@ Im Normalmodus tippen Buchstaben **Befehle**, keinen Text, ein versehentliches `
 
 ```text
 # .htaccess-Vorlage: interner Bereich
+# Server: example.local (Platzhalter)
 AuthType Basic
 AuthName "Password Required"
 AuthUserFile /www/passwords/password.file
@@ -106,7 +107,7 @@ vim ~/webseite/.htaccess
 
 Tastenfolge: `i` (Einfügemodus), die fünf Zeilen tippen, `Esc`, dann `:wq` und `Enter`.
 
-Ohne `i` wären die Buchstaben als Befehle gelaufen: `A` springt ans Zeilenende, `u` würde die letzte Änderung rückgängig machen, `d` wartet auf einen zweiten Buchstaben, aus dem Text wäre ein unbeabsichtigter Befehl geworden. Deshalb gilt: Erst Modus wechseln, dann tippen. Und erst `Esc` bringt dich aus dem Einfügetext heraus, bevor `:wq` als Befehlzeile funktioniert.
+Ohne `i` wären die Buchstaben als Befehle gelaufen: `A` springt ans Zeilenende, `u` würde die letzte Änderung rückgängig machen, `d` wartet auf einen zweiten Buchstaben, aus dem Text wäre ein unbeabsichtigter Befehl geworden. Deshalb gilt: Erst Modus wechseln, dann tippen. Und erst `Esc` bringt dich aus dem Einfügemodus heraus, bevor `:wq` als Befehlszeile funktioniert.
 
 </Solution>
 
@@ -165,6 +166,7 @@ Zusätzliche Zeilen fügst du im Einfügemodus an passender Stelle ein (`o` öff
 
 ```text
 # .htaccess-Vorlage: interner Bereich
+# Server: example.local (Platzhalter)
 AuthType Basic
 AuthName "Service-Bereich"
 AuthUserFile /usr/verwaltung/.htusers
@@ -180,23 +182,31 @@ Die Sicherungskopie `.htaccess.vorlage` bleibt unverändert bei den Platzhalterw
 
 <Task title="Aufgabe 4: Überall ersetzen mit :%s">
 
-Die Vereinsdomain wechselt: Aus allen Dateien im Ordner muss der alte Servername verschwinden.
+Der Server-Platzhalter aus Aufgabe 1 muss raus: Aus `example.local` wird `beispiel.local`.
 
-1. Ersetze in der `.htaccess` die Zeichenkette `example` durch `internal.example`, in *allen* Zeilen auf einmal.
-2. Suche danach mit `/example`, ob noch Stellen offen sind.
-3. Führe dieselbe Ersetzung in der Sicherungskopie `.htaccess.vorlage` aus, indem du sie öffnest und prüfe mit `grep -rn 'example' ~/webseite`, dass tatsächlich überall ersetzt wurde.
+1. Ersetze in der geöffneten `.htaccess` die Zeichenkette `example` durch `beispiel`, in allen Zeilen auf einmal, und speichere mit `:wq`.
+2. Kontrolliere mit `grep -rn 'example' ~/webseite/.htaccess`: Es darf kein Treffer mehr auftauchen. Zeige mit `grep -n 'beispiel'`, dass die Serverzeile jetzt `beispiel.local` enthält.
+3. Führe dieselbe Ersetzung in der Sicherungskopie `.htaccess.vorlage` aus, indem du sie öffnest, und prüfe mit `grep -rn 'example' ~/webseite/.htaccess.vorlage`.
 
 <Hint level={1}>
-Das `%` vor `s` heißt „alle Zeilen", das `g` dahinter „jede Stelle pro Zeile". Fürs Prüfen danach ist `grep -rn` außerhalb von `vim` dein Freund.
+Das `%` vor `s` heißt „alle Zeilen", das `g` dahinter „jede Stelle pro Zeile". Fürs Prüfen danach ist `grep -rn` außerhalb von `vim` dein Freund — und weil `beispiel` das Wort `example` nicht enthält, beweist ein leerer `grep`-Lauf, dass nichts übrig ist.
 </Hint>
 
 <Solution>
 
 ```text
-:%s/example/internal.example/g
+:%s/example/beispiel/g
+:wq
 ```
 
-Auch wenn die aktuelle `.htaccess` (noch) kein `example` enthält, ist der Befehl in der Praxis der wichtigste: Er ersetzt einen Platzhalter in der ganzen Datei in einem Schritt, statt Zeile für Zeile zu suchen. Die anschließende Kontrolle mit `grep` bestätigt, dass nichts übersehen wurde. Vertrauen ist gut, `grep` ist besser.
+```bash
+grep -rn 'example' ~/webseite/.htaccess
+# kein Treffer: grep endet mit Fehlercode 1 und ohne Ausgabe — genau das Erfolgssignal
+grep -n 'beispiel' ~/webseite/.htaccess
+# 2:# Server: beispiel.local (Platzhalter)
+```
+
+Auch wenn die aktuelle `.htaccess` nur eine `example`-Stelle enthält, ist der Befehl in der Praxis der wichtigste: Er ersetzt einen Platzhalter in der ganzen Datei in einem Schritt, statt Zeile für Zeile zu suchen. Die anschließende Kontrolle mit `grep` bestätigt, dass nichts übersehen wurde. Und speichert wird erst mit `:wq` — das `:s` allein ändert nur den Puffer im Editor.
 
 Beachte: `:s` ersetzt nur in der aktuellen Zeile, `:%s` im ganzen Puffer. Wer das Prozent vergisst, sucht danach vergeblich nach der „fehlenden" Ersetzung in den anderen Zeilen.
 

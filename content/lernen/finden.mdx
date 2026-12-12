@@ -23,7 +23,7 @@ Irgendwo auf der Platte liegt die Datei, aber in welchem Ordner? Linux kennt daf
   duration="1 bis 2 Unterrichtsstunden"
   groupFormat="Partnerarbeit"
   presentation="Jedes Paar präsentiert eine seiner Suchen: Befehl, Trefferzahl und einen Treffer, der es eingestellt hat, inklusive Begründung, warum ein Treffer falscher Alarm ist."
-  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+  evaluation="Kein fertiger Auswertungsbogen; Kriterien direkt aus der Aufgabe ableiten. Lösungen als PDF unter ‚Für Lehrkräfte‘."
 />
 
 ## Szenario
@@ -93,8 +93,8 @@ find ~/quellcode -type f | wc -l        # alle Dateien zählen, Verzeichnisse au
 <Task title="Aufgabe 2: Nach Kriterien suchen">
 
 1. Finde alle Header-Dateien, deren Name `helper` enthält, egal ob groß oder klein geschrieben.
-2. Finde alle Dateien im Projekt, die größer als 200 Byte sind.
-3. Kombiniere: Finde alle *Textdateien* (`.txt`), die heute geändert wurden.
+2. Finde alle Dateien im Projekt, die größer als 100 Byte sind.
+3. Kombiniere: Finde alle *Textdateien* (`.txt`), die in den letzten 24 Stunden geändert wurden.
 
 <Hint level={1}>
 Für „Name enthält" reicht ein Muster wie `'*helper*'`. Groß-/Klein-Schreibung ignoriert die Option `-iname`. Mehrere Bedingungen hintereinander bedeuten: Es muss *alles* zutreffen (logisches UND).
@@ -104,7 +104,7 @@ Für „Name enthält" reicht ein Muster wie `'*helper*'`. Groß-/Klein-Schreibu
 
 ```bash
 find ~/quellcode -iname '*helper*'
-find ~/quellcode -type f -size +200c
+find ~/quellcode -type f -size +100c
 find ~/quellcode -name '*.txt' -mtime -1
 ```
 
@@ -136,12 +136,12 @@ grep -rn 'main' ~/quellcode
 # docs/readme.txt: ... der main-Zweig ist stabil.
 
 grep -rnw 'main' ~/quellcode
-# Nur: int main(void), def main() und der main-Zweig, "domain" faellt weg
+# Nur: int main(void), def main() und der main-Zweig, "domain" fällt weg
 
 grep -rni 'main' ~/quellcode
-# Zusaetzlich src/helper.c mit "Main-Class" (Großschreibung)
+# Zusätzlich: src/helper.c mit "Main-Class" und include/config.h mit DOMAIN (Großschreibung)
 
-grep -rl 'main' ~/quellcode    # nur Dateinamen statt Zeilen
+grep -rli 'main' ~/quellcode   # nur Dateinamen statt Zeilen (mit -i wie in 3.3, zählt die Dateien)
 ```
 
 Drei Lektionen stecken in den Treffern: **`domain` enthält `main`**, wer blind sucht, findet Netzwerk-Code statt der Einsprungsstelle; `-w` räumt das auf. **Großschreibung schützt nicht vor Verwechslung**: `Main-Class` im Kommentar ist ein Treffer für `grep -i`, aber kein Code. Und **die Trefferdatei ist nicht der Trefferinhalt**: `-l` listet nur Namen, praktisch für Folgeschritte wie `grep -rl ... | xargs ...`.

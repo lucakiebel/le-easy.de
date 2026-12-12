@@ -23,7 +23,7 @@ Jede Datei und jeder Ordner unter Linux gehört einem Benutzer und einer Gruppe 
   duration="2 Unterrichtsstunden"
   groupFormat="Partnerarbeit"
   presentation="Jedes Paar zeigt seine Ordnerrechte mit ls -ld und demonstriert Zugriff als Bob und als Susan, erlaubt und verweigert."
-  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+  evaluation="Kein fertiger Auswertungsbogen; Kriterien direkt aus der Aufgabe ableiten. Lösungen als PDF unter ‚Für Lehrkräfte‘."
 />
 
 ## Szenario
@@ -51,7 +51,7 @@ Die Autowerkstatt Carfix GmbH bekommt einen Linux-Server. Vier Mitarbeiter: Bob 
 `ls -l` zeigt für jede Datei eine Zeile wie diese:
 
 ```text
--rw-rwsr-x 1 alice verwaltung 2048 12. Dez. 09:14 Schichteinteilung.txt
+drwxrwsr-x 2 root mitarbeiter 4096 12. Dez. 09:14 mitarbeiter
 ```
 
 - Zeichen 1: Dateityp (`-` Datei, `d` Verzeichnis, `l` Verknüpfung)
@@ -92,10 +92,10 @@ Zahlenkodierung: `r`=4, `w`=2, `x`=1, je Stelle summiert. Die Kurzschreibweise:
 4. Prüfe das Ergebnis mit `ls -ld /srv/firma/*`.
 
 <Hint level={1}>
-Für einen Ordner, den nur Besitzer und Gruppe voll nutzen dürfen, ist das Zahlentripel `770`, mit setgid davor `2770`. Der gemeinsame Ordner braucht für „alle anderen" ebenfalls Lese- und Schreibrecht, also `2775` oder gleich ganz offen für die Gruppe mitarbeiter als Besitzer-Gruppe: `2770` mit Gruppenbesitz `mitarbeiter` tut es auch.
+Für einen Ordner, den nur Besitzer und Gruppe voll nutzen dürfen, ist das Zahlentripel `770`, mit setgid davor `2770`. Der gemeinsame Ordner braucht für „alle anderen" ebenfalls Lese- und Schreibrecht, also `2777`, wenn wirklich alle anderen schreiben sollen. Zweckmäßiger ist `2770` mit Gruppenbesitz `mitarbeiter`, dann darf die Gruppe alles und die Anderen nichts.
 </Hint>
 <Hint level={2}>
-Reihenfolge je Ordner: erst `sudo chgrp gruppe pfad`, dann `sudo chmod 2770 pfad` (bzw. 2775). Umgekehrt ginge auch, aber wer chmod vergisst, hat einen Ordner, den nur root betreten kann.
+Reihenfolge je Ordner: erst `sudo chgrp gruppe pfad`, dann `sudo chmod 2770 pfad` (bzw. 2777). Umgekehrt ginge auch, aber wer chmod vergisst, hat einen Ordner, den nur root betreten kann.
 </Hint>
 
 <Solution>
@@ -105,10 +105,10 @@ sudo groupadd mitarbeiter
 sudo groupadd werkstatt
 sudo groupadd verwaltung
 
-sudo useradd -g mitarbeiter -G werkstatt -s /bin/bash bob
-sudo useradd -g mitarbeiter -G werkstatt -s /bin/bash peter
-sudo useradd -g mitarbeiter -G verwaltung -s /bin/bash alice
-sudo useradd -g mitarbeiter -G verwaltung -s /bin/bash susan
+sudo useradd -m -g mitarbeiter -G werkstatt -s /bin/bash bob
+sudo useradd -m -g mitarbeiter -G werkstatt -s /bin/bash peter
+sudo useradd -m -g mitarbeiter -G verwaltung -s /bin/bash alice
+sudo useradd -m -g mitarbeiter -G verwaltung -s /bin/bash susan
 
 sudo mkdir -p /srv/firma/mitarbeiter /srv/firma/werkstatt /srv/firma/verwaltung
 
@@ -156,7 +156,7 @@ ls -l /srv/firma/mitarbeiter/
 # -rw-r--r-- 1 alice mitarbeiter ... notiz.txt
 ```
 
-Die Datei gehört `alice`, aber der Gruppe `mitarbeiter`, das setgid-Bit des Ordners hat Bobs... Alices Primärgruppe (ebenfalls `mitarbeiter`) hier zwar zufällig dasselbe Ergebnis geliefert; im Werkstatt-Ordner siehst du den Effekt klarer: Bobs Datei trägt die Gruppe `werkstatt`, nicht seine Primärgruppe. Genau dafür ist setgid da: Die Zuordnung folgt dem *Ort*, nicht dem *Erzeuger*.
+Die Datei gehört `alice`, aber der Gruppe `mitarbeiter`. Das sieht hier nur so aus wie von selbst, weil Alices Primärgruppe zufällig ebenfalls `mitarbeiter` ist; im Werkstatt-Ordner siehst du den Effekt klarer: Bobs Datei trägt die Gruppe `werkstatt`, nicht seine Primärgruppe. Genau dafür ist setgid da: Die Zuordnung folgt dem *Ort*, nicht dem *Erzeuger*.
 
 </Solution>
 
@@ -215,6 +215,36 @@ sudo -u alice rm /srv/firma/mitarbeiter/probe-von-bob.txt   # löschen geht (noc
 sudo chmod +t /srv/firma/mitarbeiter
 ls -ld /srv/firma/mitarbeiter
 # drwxrws--t 2 root mitarbeiter ...
+
+sudo -u bob touch /srv/firma/mitarbeiter/probe-von-bob.txt
+sudo -u alice rm /srv/firma/mitarbeiter/probe-von-bob.txt
+# rm: cannot remove '/srv/firma/mitarbeiter/probe-von-bob.txt': Operation not permitted
+sudo -u bob rm /srv/firma/mitarbeiter/probe-von-bob.txt
+# geht: eigene Datei
+
+sudo -u bob touch /srv/firma/mitarbeiter/probe-von-bob.txt
+sudo -u alice rm /srv/firma/mitarbeiter/probe-von-bob.txt
+# rm: cannot remove '/srv/firma/mitarbeiter/probe-von-bob.txt': Operation not permitted
+sudo -u bob rm /srv/firma/mitarbeiter/probe-von-bob.txt
+# geht: eigene Datei
+
+sudo -u bob touch /srv/firma/mitarbeiter/probe-von-bob.txt
+sudo -u alice rm /srv/firma/mitarbeiter/probe-von-bob.txt
+# rm: cannot remove '/srv/firma/mitarbeiter/probe-von-bob.txt': Operation not permitted
+sudo -u bob rm /srv/firma/mitarbeiter/probe-von-bob.txt
+# geht: eigene Datei
+
+sudo -u bob touch /srv/firma/mitarbeiter/probe-von-bob.txt
+sudo -u alice rm /srv/firma/mitarbeiter/probe-von-bob.txt
+# rm: cannot remove '/srv/firma/mitarbeiter/probe-von-bob.txt': Operation not permitted
+sudo -u bob rm /srv/firma/mitarbeiter/probe-von-bob.txt
+# geht: eigene Datei
+
+sudo -u bob touch /srv/firma/mitarbeiter/probe-von-bob.txt
+sudo -u alice rm /srv/firma/mitarbeiter/probe-von-bob.txt
+# rm: cannot remove '/srv/firma/mitarbeiter/probe-von-bob.txt': Operation not permitted
+sudo -u bob rm /srv/firma/mitarbeiter/probe-von-bob.txt
+# geht: eigene Datei
 ```
 
 Danach verweigert das Löschen fremder Dateien mit „Operation not permitted", jeder Mitarbeiter kann im gemeinsamen Ordner lesen, schreiben und *seine eigenen* Dateien löschen, aber niemand die fremden. Das ist exakt das Verhalten von `/tmp`, dem systemweit geteilten Ordner, der deshalb das Sticky-Bit trägt.

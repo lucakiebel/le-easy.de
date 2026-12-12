@@ -17,13 +17,13 @@ import Quiz from '@components/Quiz.astro';
 import Solution from '@components/Solution.astro';
 import Task from '@components/Task.astro';
 
-Linux ist ein Multitasking-System: Dutzende Prozesse laufen gleichzeitig. Programme, Hintergrunddienste, der Kernel selbst. Ein **Prozess** ist ein Programm in Ausführung, mit PID (Prozess-ID), Speicherbereich und Elternprozess. Wer Prozesse lesen kann, findet heraus, was der Rechner gerade tut und wer ihn stört.
+Linux ist ein Multitasking-System: Dutzende Prozesse laufen gleichzeitig: Programme, Hintergrunddienste, der Kernel selbst. Ein **Prozess** ist ein Programm in Ausführung, mit PID (Prozess-ID), Speicherbereich und Elternprozess. Wer Prozesse lesen kann, findet heraus, was der Rechner gerade tut und wer ihn stört.
 
 <Classroom
   duration="2 Unterrichtsstunden"
   groupFormat="Partnerarbeit"
   presentation="Jedes Paar demonstriert: Störprozess gestartet, PID gefunden, Daten aus /proc gezeigt, sauber beendet."
-  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+  evaluation="Kein fertiger Auswertungsbogen; Kriterien direkt aus der Aufgabe ableiten. Lösungen als PDF unter ‚Für Lehrkräfte‘."
 />
 
 ## Szenario
@@ -65,7 +65,7 @@ Ein Programm auf dem Schulrechner „spielt verrückt": Der Lüfter dreht hoch, 
 | `journalctl` | Systemjournal (nur mit systemd: Pi und die meisten Distributionen) |
 
 :::caution
-`kill` tötet nicht „ab Werk", es sendet ein **Signal**. Erst das Standard-Signal SIGTERM bittet ein Programm höflich zu beenden; es kann noch aufräumen. SIGKILL (`-9`) lässt sich nicht abfangen oder ignorieren, das Programm ist sofort weg, ohne Chance zu speichern. Erst wenn SIGTERM nicht wirkt. Und: Eigene Prozesse darfst du beenden, fremde (root oder andere Benutzer) nur mit `sudo`.
+`kill` tötet nicht „ab Werk", es sendet ein **Signal**. Erst das Standard-Signal SIGTERM bittet ein Programm höflich zu beenden; es kann noch aufräumen. SIGKILL (`-9`) lässt sich nicht abfangen oder ignorieren, das Programm ist sofort weg, ohne Chance zu speichern. Erst wenn SIGTERM nicht wirkt, kommt `kill -9` zum Einsatz. Und: Eigene Prozesse darfst du beenden, fremde (root oder andere Benutzer) nur mit `sudo`.
 :::
 
 ## Aufgaben
@@ -172,7 +172,7 @@ sudo dmesg | tail -20    # juengste Kernel-Meldungen
 
 Die drei Werte sind Durchschnitte der letzten 1, 5 und 15 Minuten: Wie viele Prozesse im Mittel *gewartet* haben. Als Daumenregel: Last kleiner als die Kernzahl = Luft nach oben; dauerhaft *über* der Kernzahl = der Rechner hat zu tun (oder hängt). Im Browser-Linux mit einem Kern ist `0.08` entsprechend entspannt.
 
-`dmesg` zeigt den Ringpuffer des Kernels: Bootsequenz, Gerätetreiber, Speicher- und Fehlerereignisse („out of memory" steht da als Zeuge eines SIGKILL durch den OOM-Killer). Das Lesen ist auf moderne Kernel nur root erlaubt, `dmesg` des normalen Benutzers meldet im Browser-Linux „Operation not permitted", `sudo dmesg` funktioniert.
+`dmesg` zeigt den Ringpuffer des Kernels: Bootsequenz, Gerätetreiber, Speicher- und Fehlerereignisse („out of memory" steht da als Zeuge eines SIGKILL durch den OOM-Killer). Auf modernen Kerneln darf `dmesg` nur root lesen, `dmesg` des normalen Benutzers meldet im Browser-Linux „Operation not permitted", `sudo dmesg` funktioniert.
 
 <EnvTabs>
   <Fragment slot="browser">

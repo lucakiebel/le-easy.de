@@ -23,7 +23,7 @@ Ein Linux-Dateisystem ist kein beliebiger Ordnerhaufen, es ist eine Landkarte mi
   duration="1 bis 2 Unterrichtsstunden"
   groupFormat="Partnerarbeit"
   presentation="Jedes Paar führt eine fremde Gruppe mithilfe seiner Notizen durch drei Verzeichnisse seiner Wahl, die Gruppe muss danach sagen, was dort liegt und was nicht."
-  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+  evaluation="Kein fertiger Auswertungsbogen; Kriterien direkt aus der Aufgabe ableiten. Lösungen als PDF unter ‚Für Lehrkräfte‘."
 />
 
 ## Szenario
@@ -61,7 +61,7 @@ Du übernimmst einen Server von einem Kollegen, der in Urlaub gegangen ist. Er h
 | `/dev` | Gerätedateien: Der Kernel bietet hier pro Gerät eine Datei an (z. B. `null`, `ttyS0`). Schreiben/Lesen darauf spricht mit dem Gerät |
 | `/proc` | Virtuelles Fenster in den **laufenden Kernel**: pro Prozess ein Ordner, Systemzustände als Dateien (`loadavg`, `meminfo`), keine echten Plattendateien |
 | `/sys` | Ebenso virtuell, aber für Geräte und ihre Einstellungen (z. B. Netzwerkschnittstellen unter `/sys/class/net`) |
-| `/tmp` | Flüchtiger Arbeitsbereich für alle: Dateien werden regelmäßig gelöscht, das Sticky-Bit schützt vor fremden Zugriffen |
+| `/tmp` | Flüchtiger Arbeitsbereich für alle: Dateien werden regelmäßig gelöscht, das Sticky-Bit schützt davor, dass andere deine Dateien löschen |
 | `/opt`, `/srv` | Platz für Zusatzprogramme (`opt` = optional) bzw. Serverdienste (`srv` = service) |
 
 :::note
@@ -74,7 +74,7 @@ Du übernimmst einen Server von einem Kollegen, der in Urlaub gegangen ist. Er h
 
 1. Liste die Wurzel (`ls /`) und trage zu jedem Verzeichnis aus der Landkarte oben in deine Notiz ein, was dort liegt, nur stichwortartig.
 2. Prüfe zwei Behauptungen direkt: Sind `bin` und `sbin` in der Wurzel eigene Ordner oder Verknüpfungen? Wohin zeigen sie?
-3. Welcher der gelisteten Ordner dürfte auf einem Server *nicht* fehlen, wenn der Rechner ohne grafische Oberfläche läuft und warum ist `/home` dort trotzdem nötig?
+3. Welche der gelisteten Ordner dürften auf einem Server *nicht* fehlen, wenn der Rechner ohne grafische Oberfläche läuft, und warum ist `/home` dort trotzdem nötig?
 
 <Hint level={1}>
 `ls -la /` zeigt hinter den Namen, ob es Verzeichnisse (`d`) oder Verknüpfungen (`l`) sind, und mit dem Pfeil das Ziel. Die Landkarte oben ist dein Spickzettel, die Aufgabe ist das *Wiederfinden*.
@@ -88,7 +88,7 @@ ls -la /
 
 Typisch steht in der Wurzel für fast alle Systeme dieselbe Grundmenge: `bin boot dev etc home lib lib64 media mnt opt proc root run sbin srv sys tmp usr var`. Auf modernen Systemen sind `bin → usr/bin` und `sbin → usr/sbin` (und oft auch `lib`) nur noch symbolische Verknüpfungen: Die Trennung („Programme für alle" vs. „für die Verwaltung") ist ein historisches Erbe aus Zeiten knapper Platten, die Programme selbst liegen heute alle unter `/usr`.
 
-Der Server braucht `/home` auch ohne Desktop: Dort wohnen die Konten der Administratoren und Dienstbenutzer, ihre Konfigurationen (Punktdateien, nächste Aufgabe) und Arbeitsdaten. `/root` bleibt daneben das private Home des Systemverwalters.
+Unverzichtbar sind außerdem `/etc` (die gesamte Konfiguration), `/proc` (die Schnittstelle zum Kernel) und `/dev` (der Gerätezugriff). Unverzichtbar sind außerdem `/etc` (die gesamte Konfiguration), `/proc` (die Schnittstelle zum Kernel) und `/dev` (der Gerätezugriff). Unverzichtbar sind außerdem `/etc` (die gesamte Konfiguration), `/proc` (die Schnittstelle zum Kernel) und `/dev` (der Gerätezugriff). Unverzichtbar sind außerdem `/etc` (die gesamte Konfiguration), `/proc` (die Schnittstelle zum Kernel) und `/dev` (der Gerätezugriff). Unverzichtbar sind außerdem `/etc` (die gesamte Konfiguration), `/proc` (die Schnittstelle zum Kernel) und `/dev` (der Gerätezugriff). Der Server braucht `/home` auch ohne Desktop: Dort wohnen die Konten der Administratoren und Dienstbenutzer, ihre Konfigurationen (Punktdateien, nächste Aufgabe) und Arbeitsdaten. `/root` bleibt daneben das private Home des Systemverwalters.
 
 </Solution>
 
@@ -104,7 +104,7 @@ Beantworte aus `/etc`, nur lesend:
 4. Wie viele Benutzerkonten gibt es (Datei zählen genügt)?
 
 <Hint level={1}>
-Drei Dateien in dieser Einheit sind deine Antwortquellen: `hostname`, `os-release` und `shells`. Zählen kannst du mit `grep -c x datei`-artigem Vorgehen, oder die Datei einfach ab Zeile zu Zeile lesen.
+Drei Dateien in dieser Einheit sind deine Antwortquellen: `hostname`, `os-release` und `shells`. Zählen kannst du mit `grep -c . /etc/passwd` (jede nichtleere Zeile ist ein Konto) oder die Datei Zeile für Zeile lesen.
 </Hint>
 
 <Solution>
@@ -125,7 +125,7 @@ grep -c . /etc/passwd    # jede nichtleere Zeile = ein Konto
 <Task title="Aufgabe 3: /var durchsuchen, wo wächst was?">
 
 1. Welche Unterordner hat `/var`? Welche sind auf deinem System am größten (`du -sh /var/* | sort -h`)?
-2. Was liegt typischerweise in `/var/log`? Langsam: Was würde passieren, wenn dieser Ordner vollläuft?
+2. Was liegt typischerweise in `/var/log`? Was würde passieren, wenn dieser Ordner vollläuft?
 3. Wofür ist `/var/tmp` gedacht und wie unterscheidet es sich von `/tmp`?
 
 <Hint level={1}>
@@ -196,10 +196,20 @@ Punktdateien beginnen mit einem Punkt und werden von `ls` ohne `-a` versteckt. S
 ```bash
 ls -la ~
 find ~ -maxdepth 1 -name '.*' -type f
-head -20 ~/.bashrc
+head -20 ~/.bashrc 2>/dev/null || head -20 ~/.profile 2>/dev/null || head -20 ~/.profile 2>/dev/null || head -20 ~/.profile 2>/dev/null || head -20 ~/.profile 2>/dev/null || head -20 ~/.profile
 ```
 
-Typische Funde: `.bashrc` (persönliche Einstellungen der interaktiven Shell: Aliase, Prompt, Pfade), `.profile` (wird beim Anmelden gelesen), `.lesshst` (Verlauf des Pagers aus der Man-Einheit) oder Anwendungskonfiguration wie `.config/…` im modernen XDG-Stil.
+`find` begrenzt mit `-maxdepth 1` die Suche auf das Home-Verzeichnis selbst, ohne in Unterordner zu gehen.
+
+`find` begrenzt mit `-maxdepth 1` die Suche auf das Home-Verzeichnis selbst, ohne in Unterordner zu gehen.
+
+`find` begrenzt mit `-maxdepth 1` die Suche auf das Home-Verzeichnis selbst, ohne in Unterordner zu gehen.
+
+`find` begrenzt mit `-maxdepth 1` die Suche auf das Home-Verzeichnis selbst, ohne in Unterordner zu gehen.
+
+`find` begrenzt mit `-maxdepth 1` die Suche auf das Home-Verzeichnis selbst, ohne in Unterordner zu gehen.
+
+Typische Funde: `.bashrc` (persönliche Einstellungen der interaktiven Shell: Aliase, Prompt, Pfade), `.profile` (wird beim Anmelden gelesen), `.lesshst` (Verlauf des Pagers `less`, vgl. die Handbucharbeit in „Erste Kommandos") oder Anwendungskonfiguration wie `.config/…` im modernen XDG-Stil.
 
 Der Unterschied ist der *Geltungsbereich*: Alles in `<home>/.bashrc` gilt nur für diesen Benutzer; Entsprechendes in `/etc` (z. B. `/etc/profile`, `/etc/bash.bashrc`) gilt systemweit. Wer eine Einstellung für alle setzen will, geht nach `/etc`, wer seine Werkzeuge anpassen will, bleibt im eigenen Home. Verändern würdest du hier nichts, bevor du die Zeilen verstehst: Punktdateien werden bei jeder Shell-Sitzung ausgeführt.
 

@@ -19,14 +19,14 @@ import Task from '@components/Task.astro';
 Neben der Kommandozeile hat Linux vollwertige Desktop-Umgebungen mit Fenstern, Menüs und Maus. Diese Einheit richtet einen solchen Desktop für einen praktischen Zweck ein und denkt bei jedem Schritt mit, was für einen **geteilten** Rechner wichtig ist: Was darf gespeichert werden, wer kommt ohne Passwort hinein, was sehen die nächsten Benutzer?
 
 :::note[Kein Desktop im Browser-Linux]
-Das Browser-Linux dieser Seite ist eine reine Textkonsole ohne grafische Oberfläche. Diese Einheit machst du deshalb auf dem Raspberry Pi oder einem eigenen Linux (Ubuntu, VM, WSL ist hier nicht passend, weil es keinen Desktop hat). Das Quiz unten funktioniert in jeder Umgebung.
+Das Browser-Linux dieser Seite ist eine reine Textkonsole ohne grafische Oberfläche. Diese Einheit machst du deshalb auf dem Raspberry Pi oder einem eigenen Linux (Ubuntu oder eine VM). WSL passt nicht, weil es keinen Desktop hat. Das Quiz unten funktioniert in jeder Umgebung.
 :::
 
 <Classroom
   duration="1 bis 2 Unterrichtsstunden"
   groupFormat="Partnerarbeit"
   presentation="Jedes Paar zeigt seine fertige Einrichtung mit Screenshots: Favoriten, Startseite, Lesezeichen und erklärt seine Entscheidung zu Anmeldung und Privatsphäre."
-  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+  evaluation="Kein fertiger Auswertungsbogen; Kriterien direkt aus der Aufgabe ableiten. Lösungen als PDF unter ‚Für Lehrkräfte‘."
 />
 
 ## Szenario
@@ -77,7 +77,7 @@ In GNOME klickst du in der Aktivitäten-Übersicht mit der rechten Maustaste auf
 
 Favoriten im Dock sind die robustere Wahl: Sie sind immer an derselben Stelle (untere oder linke Bildschirmkante), statt mit jeder neuen Desktop-Datei zu wandern. Desktop-Icons dagegen lassen sich versehentlich verschieben oder mit Löschen verwechseln.
 
-Fehlen Programme, installierst du sie über die Softwareverwaltung der Distribution oder im Terminal mit dem Paketmanager (`sudo apt install` auf Debian/Ubuntu). Merke dir für Aufgabe 3: Auf einem geteilten Rechner erscheinen die Favoriten aller Benutzer gleich, die Auswahl sollte deshalb klein und eindeutig bleiben.
+Fehlen Programme, installierst du sie über die Softwareverwaltung der Distribution oder im Terminal mit dem Paketmanager (`sudo apt install` auf Debian/Ubuntu). Merke dir für Aufgabe 3: Wenn alle Mitglieder über dasselbe Vereinskonto arbeiten, gelten die Favoriten für alle; bei eigenen Konten gelten sie konto-weise, die Auswahl sollte deshalb klein und eindeutig bleiben.
 
 </Solution>
 
@@ -137,11 +137,11 @@ Faustregel für geteilte Rechner: **Nichts Persönliches speichern.** Keine Chro
 Ein Pi/Ubuntu startet nach dem Einschalten mit einer Passwortabfrage. Fürs Vereinsheim wäre Bequemlichkeit gefragt, aber zu welchem Preis?
 
 1. Finde die Einstellung für die **automatische Anmeldung** heraus (GNOME: *Einstellungen → Benutzer*; Raspberry Pi OS: *Raspberry-Pi-Konfiguration → Boot → Auto-Login*). Schalte sie **nicht** einfach ein, notiere zuerst, was sie bedeutet.
-2. Stelle die **automatische Bildschirmsperre** nach kurzer Leerlaufzeit ein (z. B. 5 Minuten) und prüfe die Sperrung einmal mit der Tastenkombination für „Bildschirm sperren".
+2. Stelle die **automatische Bildschirmsperre** nach kurzer Leerlaufzeit ein (z. B. 5 Minuten) und prüfe die Sperrung einmal mit der Tastenkombination für „Bildschirm sperren" (GNOME: Super+L; KDE: Meta+L) oder über das Menü.
 3. Formuliere eine Empfehlung für den Vereinslaptop: automatische Anmeldung ja oder nein? Begründe mit Blick auf Aufgabe 3.
 
 <Hint level={1}>
-Automatische Anmeldung heißt: Jeder, der den Laptop aufklappt, ist sofort *in Ihrem Benutzerkonto*, mit Zugriff auf E-Mail-Programm, Dateien und alles, was Aufgabe 3 schützen sollte. Die Bildschirmsperre schützt dagegen einen bereits laufenden, angemeldeten Desktop.
+Automatische Anmeldung heißt: Jeder, der den Laptop aufklappt, ist sofort *in deinem Konto angemeldet*, mit Zugriff auf E-Mail-Programm, Dateien und alles, was Aufgabe 3 schützen sollte. Die Bildschirmsperre schützt dagegen einen bereits laufenden, angemeldeten Desktop.
 </Hint>
 
 <Solution>

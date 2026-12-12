@@ -22,8 +22,8 @@ Eine E-Mail mit zwanzig Anhängen ist unhandlich, ein USB-Stick mit einem losen 
 <Classroom
   duration="1 bis 2 Unterrichtsstunden"
   groupFormat="Partnerarbeit"
-  presentation="Jedes Paar zeigt seine drei Archive (tar, tar.gz, tar.xz) mit Größenvergleich und berichtet, ob das entpackte Projekt identisch ist."
-  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+  presentation="Jedes Paar zeigt seine vier Archive (tar, tar.gz, tar.bz2, tar.xz) mit Größenvergleich und berichtet, ob das entpackte Projekt identisch ist."
+  evaluation="Kein fertiger Auswertungsbogen; Kriterien direkt aus der Aufgabe ableiten. Lösungen als PDF unter ‚Für Lehrkräfte‘."
 />
 
 ## Szenario
@@ -50,7 +50,7 @@ Das Skript legt den Ordner `~/archiv/projekt` mit drei Dateien an: `notizen.txt`
 
 ## Die wichtigsten Befehle
 
-`tar` denkt in Buchstabenkombinationen, die Reihenfolge ist fest: erst die Aktion, dann Optionen, dann `-f` mit dem Archivnamen, zuletzt die Dateien. Die Buchstaben sind Abkürzungen englischer Wörter, meist ihr Anfangsbuchstabe (bei list und extract verrät ihn die Position im Wort).
+`tar` denkt in Buchstabenkombinationen, die übliche Reihenfolge ist: erst die Aktion, dann Optionen, dann `-f` mit dem Archivnamen, zuletzt die Dateien (Optionen dürfen auch hinter `-f` stehen; `-C` muss nur vor den Dateinamen stehen). Die Buchstaben sind Abkürzungen englischer Wörter, meist ihr Anfangsbuchstabe (bei list und extract verrät ihn die Position im Wort).
 
 | Befehl | Buchstaben | Wofür |
 |---|---|---|
@@ -73,7 +73,7 @@ Das Skript legt den Ordner `~/archiv/projekt` mit drei Dateien an: `notizen.txt`
 
 1. Wechsle in `~/archiv` und erstelle das Archiv `projekt.tar` aus dem Ordner `projekt`.
 2. Liste den Inhalt des Archivs auf, ohne es zu entpacken.
-3. Wie groß ist das Archiv im Vergleich zu den Einzeldateien (`ls -lh`)?
+3. Wie groß ist das Archiv im Vergleich zu den Einzeldateien? Zeige das mit `ls -lh projekt.tar` und `ls -lh projekt/`.
 
 <Hint level={1}>
 Das Archiv heißt wie eine Datei mit der Endung `.tar`. Die Dateien zum Einpacken stehen *hinter* dem Archivnamen in der Befehlszeile.
@@ -85,7 +85,8 @@ Das Archiv heißt wie eine Datei mit der Endung `.tar`. Die Dateien zum Einpacke
 cd ~/archiv
 tar -cf projekt.tar projekt
 tar -tf projekt.tar        # projekt/, projekt/notizen.txt, projekt/daten.bin, projekt/readme.txt
-ls -lh                     # projekt.tar und die Einzeldateien im Ordner projekt/
+ls -lh projekt.tar         # das Archiv allein
+ls -lh projekt/            # die Einzeldateien zum Vergleich
 ```
 
 Ein `.tar`-Archiv ist im Kern eine Aneinanderreihung der Dateien mit ihren Namen und Metadaten (Rechte, Zeitstempel). Es wird durchs Zusammenfassen nicht kleiner, die Kompression kommt im nächsten Schritt. Beim Entpacken stellt `tar` auch Zeitstempel und Rechte wieder her.

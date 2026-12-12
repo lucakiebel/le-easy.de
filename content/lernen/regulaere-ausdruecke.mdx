@@ -23,7 +23,7 @@ Wer in einer großen Textdatei immer dieselbe Art von Zeile sucht, formuliert da
   duration="2 Unterrichtsstunden"
   groupFormat="Partnerarbeit"
   presentation="Jedes Paar zeigt einen seiner Befehle und erklärt das Muster darin, welche Zeichen Klasse, Anker und Joker sind."
-  evaluation="Evaluationsbogen der Lehrkraft. Lösungen und Erwartungshorizont stehen im Lehrkräfte-Bereich."
+  evaluation="Kein fertiger Auswertungsbogen; Kriterien direkt aus der Aufgabe ableiten. Lösungen als PDF unter ‚Für Lehrkräfte‘."
 />
 
 ## Szenario
@@ -63,8 +63,8 @@ Jede Zeile sieht so aus:
 | `[abc]` | eines der Zeichen in der Klasse | `[45]` findet `4` oder `5` |
 | `[0-9]` | eines der Zeichen aus dem Bereich | `[0-9][0-9]` findet zweistellige Zahlen |
 | `^` | Anfang der Zeile | `^192` findet nur Zeilen, die mit `192` beginnen |
-| `$` | Ende der Zeile | `[0-9]+$` findet Zeilen, die auf Ziffern enden (als `-o`-Extraktion: die Größe) |
-| `\|` / `\|` mit `-E` | Oder-Verknüpfung | `grep -E '404|500'` findet beide Statuscodes |
+| `$` | Ende der Zeile | `[0-9]+$` findet mit `-E` Zeilen, die auf Ziffern enden (als `-o`-Extraktion: die Größe) |
+| `\|` (ohne `-E`) bzw. `|` (mit `-E`) | Oder-Verknüpfung | `grep -E '404|500'` findet beide Statuscodes |
 | `\.` | ein escaped Punkt = wörtlicher Punkt | `\.` findet nur `.`, nicht „irgendein Zeichen" |
 
 Zwei Schalter von `grep` wirst du ständig brauchen: `-E` schaltet die erweiterten Symbole (`+`, `?`, `|`, `()`) ohne Backslash frei, `-o` gibt nur den gemusterten Teil aus statt der ganzen Zeile. Und `-c` zählt nur die Trefferzeilen.
@@ -78,7 +78,7 @@ Zwei Schalter von `grep` wirst du ständig brauchen: `-E` schaltet die erweitert
 3. Wie viele Zeilen beginnen mit der internen Adresse `192.168.10.21`?
 
 <Hint level={1}>
-Fürs Zählen aller Zeilen genügt `wc -l`. Für die Datumsfrage wird aus dem `grep` von eben eine `grep -c`-Zählung, das Datum steht unverändert in jeder Zeile. Für den Zeilenanfang gibt es einen Anker: `^` direkt vor dem Muster.
+Fürs Zählen aller Zeilen genügt `wc -l`. Für die Datumsfrage wird daraus eine `grep -c`-Zählung aufs Datum, das Datum steht unverändert in jeder Zeile. Für den Zeilenanfang gibt es einen Anker: `^` direkt vor dem Muster.
 </Hint>
 
 <Solution>
@@ -163,7 +163,7 @@ sed 's/[0-9]*\.[0-9]*\.[0-9]*\.[0-9]*/XXX.XXX.XXX.XXX/g' ~/logs/access.log > ~/l
 grep -c 'XXX' ~/logs/access-anonym.log   # 20, jede Zeile hatte eine Adresse
 ```
 
-Im Standard-`grep`/`sed` ohne `-E` heißt „ein- oder mehrmal" übrigens `\+`, wer's ohne `-E` mit `+` versucht, sucht ein wörtliches Pluszeichen. Hier genügt `*` („kein- bis beliebig oft"), weil die Adressen immer mit Ziffern beginnen.
+Im Standard-`grep`/`sed` ohne `-E` heißt „ein- oder mehrmal" übrigens `\+`, wer's ohne `-E` mit `+` versucht, sucht ein wörtliches Pluszeichen. Ohne `-E` hieße die Wiederholung `\+`. Hier genügt `*`, weil vor jedem Punkt ohnehin Ziffern stehen und beide Schreibweisen dieselben Adressen treffen.
 
 Ein Hinweis in eigener Sache: IP-Adressen gelten als personenbezogene Daten. Anonymisierte Logs sind genau das Werkzeug, mit dem man Serverstatistiken auswertet, ohne Besucheradressen weiterzugeben, diese Seite selbst verzichtet auf Tracking und wertet nur anonymisierte Server-Logs aus.
 
