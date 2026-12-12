@@ -19,25 +19,29 @@ Die alte Seite (le-easy.de, letzter Commit 2020, Fassung im Tag `legacy-2020`):
 
 Die Lernziele stammen aus LE 010-160 (Version 1.6). Die Zuordnung wurde am 12.12.2026 gegen die offizielle Objectives-Seite geprüft; die aktuelle Prüfung ist Version 2.0 (010-200) mit den Themen 011 bis 015 und 19 Teilzielen, auf die diese Fassung jetzt ausgerichtet ist.
 
-| WebQuest (alt) | Lernziele |
-|---|---|
-| Distributionen | 1.1, 1.3, 4.1 |
-| Open-Source-Anwendungen | 1.2 |
-| IuK-Kenntnisse | 1.4 |
-| Erste Kommandos | 2.1, 2.2 |
-| Dateien und Verzeichnisse | 2.3, 2.4 |
-| Archivierung | 3.1 |
-| Finden | 3.2 |
-| Reguläre Ausdrücke | 3.2 |
-| Skripting | 3.3 |
-| vi-Editor | 3.3 |
-| Hardware | 4.2 |
-| Prozesse und Speicher | 4.3 (nur Prozesse) |
-| Network Interfaces | 4.4 (veraltet: `ifconfig`, `route`) |
-| Benutzer und Gruppen | 5.1, 5.2 |
-| Rechteverwaltung | 5.3 |
+| Thema (alt/neu) | Einheit | Lernziele (v2.0) |
+|---|---|---|
+| Distributionen | distributionen | 011.1 |
+| Open-Source-Anwendungen | distributionen (Aufgabe 5) | 011.2 |
+| Lizenzen und Freiheit | distributionen (Aufgabe 4) | 011.3 |
+| IuK-Kenntnisse | iuk-kenntnisse | 011.4 |
+| Erste Kommandos | erste-kommandos | 012.1, 012.2 (sudo/su berührt 015.1) |
+| Dateien und Verzeichnisse | dateien-verzeichnisse | 012.3, 012.4 (Symlinks berührt 015.4) |
+| Archivierung | archivierung | 013.1 |
+| Finden | finden | 012.3, 013.2 |
+| Reguläre Ausdrücke | regulaere-ausdruecke | 013.2 |
+| Skripting | skripting | 013.3 |
+| vi-Editor | vi-editor | 013.3 |
+| Installation (neu) | linux-installieren | 014.1 |
+| Hardware | hardware | 014.2 |
+| Prozesse und Speicher | prozesse | 014.3 |
+| Network Interfaces | netzwerk | 014.4 |
+| SSH (neu) | ssh-fernzugriff | 015.1 |
+| Benutzer und Gruppen | benutzer | 015.2 |
+| Rechteverwaltung | rechteverwaltung | 015.3 |
+| Besondere Verzeichnisse (neu) | besondere-verzeichnisse | 015.4 (berührt 014.2, 014.3) |
 
-Lücken: 5.4 (Special Directories and Files) hat keine WebQuest. Von 4.3 (Where Data is Stored) fehlt alles außer den Prozessen, also Logs, `/proc` und `dmesg`.
+Die damaligen Lücken sind geschlossen: 5.4 (Special Directories and Files) ist eine eigene Einheit, 4.3 deckt Prozesse, Speicher, `/proc` und Logs ab. Neu hinzu kamen Installation (014.1) und SSH (015.1), die in der alten Sammlung keine WebQuest hatten. Die Gewichte der Teilziele (Summe 40) steuern die Fragenverteilung der Probeprüfung.
 
 ## Entscheidungen
 

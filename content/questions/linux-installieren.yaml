@@ -1,0 +1,49 @@
+- type: gap
+  question: Welcher Befehl prüft eine ISO-Datei gegen ihre mitgelieferte SHA256-Summenliste?
+  accept: ["sha256sum -c", "sha256sum -c datei.sha256"]
+  explanation: "`sha256sum -c summenliste.sha256` vergleicht jede eingetragene Datei mit der erwarteten Prüfsumme und meldet OK oder FAILED. Die Summenliste muss aus vertrauenswürdiger Quelle stammen, sonst beweist der Vergleich nur Selbstkonsistenz."
+
+- type: single
+  question: Die Prüfsummen-Prüfung der heruntergeladenen ISO schlägt fehl. Was ist die richtige Konsequenz?
+  options:
+    - Die Datei nicht installieren, sondern den Download erneut (über die offizielle Quelle) laden
+    - Die ISO trotzdem installieren, es ist bestimmt nur ein Anzeigefehler
+    - Die neue Prüfsumme neu berechnen und damit als gültig markieren
+    - Die ISO mit einem anderen Programm öffnen, dann passt die Summe schon
+  correct: [0]
+  explanation: "Eine abweichende Prüfsumme heißt: Die Datei ist nicht die, für die die Summe erstellt wurde (unvollständiger Download, Speicherfehler oder Manipulation). Neu herunterladen und erneut prüfen — eine selbst neu berechnete Summe beweist gar nichts."
+
+- type: multiple
+  question: Welche Aussagen zu Installationswegen stimmen? (Mehrfachantwort)
+  options:
+    - Eine virtuelle Maschine lässt sich mit einem Snapshot auf den Zustand nach der Installation zurücksetzen
+    - Ein Live-USB installiert Linux beim Booten automatisch auf die interne Platte
+    - Bei Dual Boot teilt sich Linux mit Windows Platte und Bootloader
+    - Eine Cloud-Instanz wird aus einem fertigen Image provisioniert statt lokal installiert
+  correct: [0, 2, 3]
+  explanation: "VM mit Snapshot als Reißleine, Dual Boot als echte Installation neben Windows, Cloud-Instanz als fertiges Image beim Anbieter: drei reale Wege. Falsch ist die Live-Aussage: Ein Live-System startet nur vom Stick und installiert nichts, außer man startet danach bewusst den Installer. Der Unterschied liegt in Risiko und Aufwand, nicht im Ergebnis-Linux."
+
+- type: single
+  question: Was ist der wichtigste Schritt *vor* einer Dual-Boot-Installation?
+  options:
+    - Ein Backup der vorhandenen Daten anlegen und die Wiederherstellung prüfen
+    - Den Bootloader von Windows deaktivieren
+    - Die Windows-Partition auf die Hälfte verkleinern und formatieren
+    - Secure Boot einschalten
+  correct: [0]
+  explanation: "Partitionierungsfehler sind die klassischen, unwiderruflichen Schäden: Windows-Partition verkleinert formatiert oder gelöscht bedeutet Datenverlust. Ein geprüftes Backup (nicht nur eins, von dem man hofft, dass es funktioniert) ist die Absicherung davor."
+
+- type: gap
+  question: Wie heißt der Modus einer virtuellen Maschine, bei dem sie eine eigene Adresse im LAN bekommt und für andere Geräte erreichbar ist?
+  accept: ["Bridge", "Bridged", "Bridge-Modus"]
+  explanation: "Im Bridge-Modus hängt die VM am selben LAN wie der Wirt und bekommt eine eigene IP — wie ein echter Rechner. Bei NAT sitzt sie dagegen hinter dem Wirt und ist von außen nicht direkt erreichbar."
+
+- type: single
+  question: Warum eignet sich eine VM zum Linux-Ausprobieren besser als eine sofortige Dual-Boot-Installation?
+  options:
+    - Weil ein Snapshot den Zustand „frisch installiert" wiederherstellt, ohne Windows anzufassen
+    - Weil VMs immer schneller sind als echte Installationen
+    - Weil man in VMs keine Platte einrichten muss
+    - Weil Dual Boot auf UEFI-Hardware grundsätzlich unmöglich ist
+  correct: [0]
+  explanation: "Die VM kapselt alles in Dateien des Wirts: Installation, Fehler und Schnappschüsse bleiben dort. Dual Boot ist die vollwertige Installation mit eigenem Bootloader und geteilter Platte — leistungsstärker, aber eingriffsreicher. Fürs Kennenlernen ist die VM der reversiblere Einstieg."

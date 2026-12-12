@@ -39,8 +39,9 @@ es `image/build.sh`, danach `npm run prepare:v86` in `site/`. Das Verhalten des 
 
 - [x] **LPI-Lernziele verifiziert (2026-12-12):** Es sind 19 Teilziele (nicht 18). Die aktuelle Prüfung ist
       Version 2.0 (010-200, Topics 011 bis 015, Gewichte summieren sich auf 40) — Frontmatter-Tags migriert,
-      Probeprüfung gewichtet nach den offiziellen Weights. Inhaltliche Lücken in 2.0 (SSH 015.1,
-      Installation 014.1, for-Schleifen, systemctl, IPv6) werden in den folgenden Commits geschlossen.
+      Probeprüfung gewichtet nach den offiziellen Weights. Inhaltliche Lücken in 2.0 geschlossen: for-Schleifen,
+      systemctl, IPv6 und Redirection ergänzt sowie die neuen Einheiten Linux installieren (014.1) und
+      Fernzugriff mit SSH (015.1, inkl. openssh im Browser-Image; VM-RAM dafür auf 512 MB erhöht).
 
 ## Aus dem Konzept
 
@@ -48,7 +49,8 @@ es `image/build.sh`, danach `npm run prepare:v86` in `site/`. Das Verhalten des 
 - [x] Weg des Deployments ins Homelab: Pull-Modell per Docker Compose — GitHub Actions baut und
       lädt nach S3/RustFS, ein Puller-Sidecar im Homelab zieht Releases in ein Volume, nginx
       serviert es (siehe [deploy/README.md](../deploy/README.md))
-- [ ] Umfang des Fragenpools für die Probeprüfung
+- [x] Umfang des Fragenpools für die Probeprüfung: 123 Fragen aus allen Einheiten, Auswahl nach den
+      offiziellen Gewichten (Summe 40); Erweiterung bei Bedarf offen
 - [ ] Tag `legacy-2020` auf `master` (`d5d3aef`) über das GitHub-Release anlegen. Lokal gibt es bisher nur das Tag
       `legacy` auf demselben Commit.
 - [x] Etappe 2 (Inhalte): alle Einheiten geschrieben und in Sidebar/Startseite eingehängt — 15 Einheiten

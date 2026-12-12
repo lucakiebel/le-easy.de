@@ -64,6 +64,7 @@ export default defineConfig({
             { label: 'Reguläre Ausdrücke', slug: 'lernen/regulaere-ausdruecke' },
             { label: 'Skripting', slug: 'lernen/skripting' },
             { label: 'Mit vim arbeiten', slug: 'lernen/vi-editor' },
+            { label: 'Linux installieren', slug: 'lernen/linux-installieren' },
             { label: 'Hardware und Linux', slug: 'lernen/hardware' },
             { label: 'Prozesse, Speicher und Logs', slug: 'lernen/prozesse' },
             { label: 'Netzwerk-Schnittstellen', slug: 'lernen/netzwerk' },

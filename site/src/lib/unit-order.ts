@@ -9,6 +9,7 @@ export const ORDER = [
   'regulaere-ausdruecke',
   'skripting',
   'vi-editor',
+  'linux-installieren',
   'hardware',
   'prozesse',
   'netzwerk',

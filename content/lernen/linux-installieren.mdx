@@ -1,0 +1,177 @@
+---
+title: Linux installieren
+description: Linux auf einem Rechner oder in einer virtuellen Maschine einrichten, vom ISO-Image bis zum ersten Login.
+unit: linux-installieren
+objectives: ['014.1']
+environments: [browser, pi, own]
+bestEnv: own
+duration: ca. 60 Minuten
+prerequisites: ['lernen/distributionen']
+---
+
+import Classroom from '@components/Classroom.astro';
+import EnvTabs from '@components/EnvTabs.astro';
+import Hint from '@components/Hint.astro';
+import MarkDone from '@components/MarkDone.astro';
+import PrepScript from '@components/PrepScript.astro';
+import Quiz from '@components/Quiz.astro';
+import Solution from '@components/Solution.astro';
+import Task from '@components/Task.astro';
+
+Bevor man Linux verwaltet, muss es irgendwohin: auf einen Rechner, in eine virtuelle Maschine oder in die Cloud. Diese Einheit zeigt die Wege dorthin — inklusive des Teils, den Anfänger gern überspringen und der später am meisten schmerzt: erst prüfen, dann installieren, und vorher ein Backup.
+
+<Classroom
+  duration="1 bis 2 Unterrichtsstunden"
+  groupFormat="Partnerarbeit"
+  presentation="Jedes Paar stellt seinen Installationsweg mit Begründung vor (Dual Boot, VM oder Live) und zeigt die bestandene Prüfsummen-Kontrolle."
+  evaluation="Kein fertiger Auswertungsbogen; Kriterien direkt aus der Aufgabe ableiten. Lösungen als PDF unter ‚Für Lehrkräfte‘."
+/>
+
+:::note[Hier wird nichts wirklich installiert]
+Du übst das Prüfen der ISO-Datei und das Planen. Die eigentliche Installation läuft auf dem Gerät, das sie betrifft — im Browser-Linux kannst du wahrhaftig nichts installieren, und auf dem Schul-Pi installierst du schon gar kein zweites System daneben. Plane in der Notizdatei, führe auf eigenem Testgerät nur nach Rücksprache aus.
+:::
+
+## Szenario
+
+Ein Freund möchte Linux kennenlernen, ohne Windows aufzugeben: „Darf ich das mal ausprobieren, ohne meine Daten zu riskieren?" Du berätst ihn zu den Wegen — Installation als Zweitsystem, virtuelle Maschine oder einfach ein Live-System vom USB-Stick — und bereitest alles vor, was vor dem ersten Klick auf *Installieren* zu tun ist.
+
+## Vorbereitung
+
+<EnvTabs>
+  <Fragment slot="browser">
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. Die Prüfsummen-Übung in Aufgabe 1 läuft hier vollständig — `sha256sum` ist an Bord.
+  </Fragment>
+  <Fragment slot="pi">
+    Öffne auf dem Raspberry Pi das Terminal. Für dich zählt die Planung (Aufgaben 2–4) und der Blick auf die eigenen Partitionen mit `lsblk`.
+  </Fragment>
+  <Fragment slot="own">
+    Öffne das Terminal deiner Distribution. Hier kannst du zusätzlich prüfen, ob es Tools für virtuelle Maschinen gibt (`which VirtualBox gnome-boxes virt-manager 2>/dev/null` — was nicht da ist, musst du nicht installieren).
+  </Fragment>
+</EnvTabs>
+
+<PrepScript unit="linux-installieren" />
+
+Das Skript legt in `~/installation` eine Dummy-ISO-Datei (`linux-test.iso`, 5 MiB Zufallsdaten — *kein* echtes Installationsmedium) mit der passenden Prüfsummendatei sowie eine Planvorlage an.
+
+## Die wichtigsten Begriffe
+
+| Begriff | Bedeutung |
+|---|---|
+| **ISO-Image** | Ein Abbild einer CD/DVD als eine Datei: Das Installationsmedium als Download |
+| **Prüfsumme (Hash)** | Ein Fingerabdruck der Datei (`sha256sum`): Gleiche Datei, gleiche Summe — ein geändertes Bit genügt für eine andere Summe |
+| **Live-System** | Linux startet vom USB-Stick, ohne installiert zu werden — zum Ausprobieren und Retten |
+| **Dual Boot** | Zwei Betriebssysteme auf einem Rechner, Auswahl beim Start (Bootloader) |
+| **Virtuelle Maschine (VM)** | Linux läuft als Gast in einem Fenster des Wirts-Systems, mit eigenen virtuellen Platten |
+| **Provisionierung / Cloud-Instanz** | Fertiges Systemimage wird beim Anbieter gestartet, statt lokal installiert zu werden |
+| **UEFI / Secure Boot** | Moderne Start-Firmware; Secure Boot verlangt signierte Bootloader, was Linux-Distributionen mitbringen |
+
+## Aufgaben
+
+<Task title="Aufgabe 1: Die ISO-Datei prüfen, bevor man ihr traut">
+
+1. Prüfe die Dummy-ISO mit ihrer Prüfsummendatei: `sha256sum -c linux-test.iso.sha256` im Ordner `~/installation`. Was meldet die Ausgabe?
+2. Verändere eine Kopie der Datei gezielt (`cp linux-test.iso test-kopie.iso`, dann einen Buchstaben anhängen) und prüfe die Kopie gegen die Summenliste. Was meldet `sha256sum`?
+3. Erkläre in deiner Plan-Datei: Was sagt eine *bestandene* Prüfung aus — und was nicht (Stichwort: Woher stammt die Summenliste selbst)?
+
+<Hint level={1}>
+`sha256sum -c datei.sha256` vergleicht jede eingetragene Datei mit ihrer erwarteten Summe und meldet `OK` oder `FAILED`. Die Kopie im zweiten Schritt heißt anders als in der Summenliste — der Vergleich muss also die Datei unter ihrem Originalnamen prüfen oder du erzeugst die Liste für die Kopie ... nein: vergleiche die Kopie in einem eigenen Ordner unter demselben Namen, oder lasse `sha256sum` die Kopie einfach ausrechnen und vergleiche die beiden Summen von Auge.
+</Hint>
+
+<Solution>
+
+```bash
+cd ~/installation
+sha256sum -c linux-test.iso.sha256
+# linux-test.iso: OK
+
+cp linux-test.iso kaputt.iso
+echo x >> kaputt.iso
+sha256sum linux-test.iso kaputt.iso
+# zwei verschiedene Summen: die Kopie ist nicht mehr dieselbe Datei
+```
+
+Die Prüfsumme ist ein Fingerabdruck der Datei: Unvollständige Downloads, Speicherfehler und Manipulationen verändern die Summe mit an Sicherheit grenzender Wahrscheinlichkeit. Bestanden heißt: Die Datei ist *identisch* mit der, zu der die Summe gehört. Sie sagt nichts darüber, ob diese Summe selbst vom Anbieter stammt — die Summenliste muss also aus vertrauenswürdiger Quelle kommen (Downloadseite der Distribution, wo möglich zusätzlich mit deren Signatur/PGP geprüft). Eine selbst erzeugte Summe, die zur eigenen Datei passt, beweist nur: *diese* Datei wurde seither nicht verändert.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 2: Vier Wege, Linux zu bekommen">
+
+Vergleiche die vier Wege in einer Tabelle (in deiner Plan-Datei): **Bare-Metal/Dual Boot, virtuelle Maschine, Live-USB, Cloud-Instanz**. Kriterien: Was bleibt vom vorhandenen System unberührt? Wie schnell ist der erste Start eingerichtet? Wofür eignet sich der Weg aus dem Szenario (Freund will Windows behalten und Linux erst einmal *ausprobieren*)?
+
+<Hint level={1}>
+Merke die Umkehrung: Je reversibler der Weg, desto weniger Risiko — aber desto weniger „echtes" Linux-Feeling (Geschwindigkeit der Platte, Treiber, Bootmenü). Live und VM sind die Reißleine-freien Wege, Dual Boot ist der Schritt danach.
+</Hint>
+
+<Solution>
+
+| Weg | Berührt das vorhandene System? | Erster Start | Typischer Einsatz |
+|---|---|---|---|
+| **Dual Boot** (Linux neben Windows installieren) | Ja: Partitionen werden geteilt, Bootloader kommt dazu | Langsam: Medium erstellen, Partitionen einrichten, Installer durchlaufen | Die echte, dauerhafte Installation auf einem Gerät |
+| **Virtuelle Maschine** | Nein: Linux läuft in einem Fenster, Gast-Platte ist eine Datei | Schnell: VM anlegen, ISO einhängen, installieren | Ausprobieren, Lernen, Schnappschuss vor riskanten Änderungen zurückrollen |
+| **Live-USB** | Nein: System startet nur vom Stick, verändert nichts | Am schnellsten: Stick schreiben, davon booten | Testen, Rettungssystem, Installation ohne vorherige Änderung |
+| **Cloud-Instanz** | Nein (lokal): Ein fertiges Image läuft beim Anbieter | Schnell: Image und Größe wählen, Instanz provisionieren | Server bereitstellen, ohne Hardware zu besitzen |
+
+Empfehlung für das Szenario: mit der **virtuellen Maschine** oder dem **Live-USB** anfangen (nichts an Windows wird angefasst, im Zweifel einfach Fenster zu / Stick ziehen), danach bei Gefallen Dual Boot oder eine eigene Platte einrichten. Provisionieren in der Cloud ist der Server-Weg: Man wählt ein Image statt von einer ISO zu installieren — dasselbe Prinzip, nur dass der Anbieter die Maschine baut.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 3: Eine virtuelle Maschine dimensionieren">
+
+Lege die Werte für die VM des Freundes fest und trage sie in die Plan-Datei ein:
+
+1. Wie viel RAM und wie viele CPU-Kerne gibst du der VM? (Richtwert: Host muss Luft behalten, Windows braucht selbst ca. 8 GB.)
+2. Wie groß legst du die virtuelle Platte an, und welcher Speicher-Typ ist das (dünn/dynamisch statt sofort voll belegt)?
+3. Was bringt dir ein **Snapshot** direkt nach der nackten Installation?
+4. Netz: NAT oder Bridge — was ist der Unterschied, und welcher Modus ist fürs Lernen der bequemere?
+
+<Hint level={1}>
+Eine VM ist ein Gast im Wirts-Computer: Ihre Ressourcen kommen aus dessen Topf. Als Startwerte haben sich 4 GB RAM, 2 Kerne und 25 GB Platte bewährt — kleiner wird es zäh, größer verschenkt der Wirt Reserve.
+</Hint>
+
+<Solution>
+
+- **RAM/Kerne:** 4 GB und 2 Kerne sind ein sinnvoller Start für einen Desktop-Gast; der Wirt behält den Rest für sich. Mehr RAM beschleunigt den Gast spürbar, solange der Wirt nicht zu tauschen anfängt.
+- **Platte:** 25 GB dünn provisioniert (die Datei wächst erst mit echten Daten) — eine sofort voll reservierte 25-GB-Datei verschenkt nur Platz auf dem Host.
+- **Snapshot:** Der Zustand „frisch installiert, läuft" als Rücksetzpunkt. Geht eine Übung schief (falsche Partitionierung, kaputte Konfiguration), stellst du den Snapshot wieder her, statt neu zu installieren. Das ist der VM-Vorteil gegenüber Dual Boot.
+- **Netz:** Bei **NAT** hängt die VM hinter dem Host wie hinter einem Router (eigene interne Adresse, von außen nicht direkt erreichbar, Internet geht). Bei **Bridge** bekommt die VM eine eigene Adresse im LAN und ist wie ein echter Rechner erreichbar — nötig, wenn andere Geräte auf sie zugreifen sollen (z. B. für die SSH-Einheit in einem echten Zwei-Maschinen-Setup).
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 4: Dual Boot vorbereiten (Checkliste)">
+
+Der Freund entscheidet sich nach dem Ausprobieren doch für Dual Boot auf seinem Laptop. Stelle die Checkliste zusammen, die *vor* der ersten Installation abgearbeitet sein muss — Backup an erster Stelle:
+
+1. Lies auf einem Gerät mit `lsblk` die vorhandenen Platten und Partitionen ab: Welche Platte ist die Systemplatte, welche Partitionen gibt es?
+2. Schreibe die Checkliste in deine Plan-Datei: Backup (was, wohin, Rückspielung geprüft?), Platz für Linux schaffen (Windows-Partition verkleinern), Installationsmedium erstellen (ISO prüfen wie in Aufgabe 1, Stick bootfähig schreiben), im Bootmenü vom Stick starten, während der Installation Partitionierung verstehen (Root `/`, optional eigenes `/home`, Swap), danach Updates und Treiber prüfen.
+3. Nenne die zwei größten Risiken eines Dual-Boot-Setups und was sie abmildert.
+
+<Hint level={1}>
+Die schmerzhaftesten Risiken sind kein Hexenwerk: eine überschriebene Windows-Partition und ein Bootloader, der Windows nicht mehr startet. `lsblk` und `df -h` zeigen dir vor dem ersten Klick, wohin die Installation schreiben würde.
+</Hint>
+
+<Solution>
+
+```bash
+lsblk        # Platten und Partitionen, Namen (sda/nvme0n1), Größen, Einhängepunkte
+df -h        # wohin der Platz gehört und wie voll es ist
+```
+
+Checkliste (gekürzt): Aktuelles Windows-Backup auf externer Platte, von dem die Wiederherstellung *getestet* wurde (ein Backup, dessen Rückspielung niemand geprüft hat, ist Hoffnung, kein Backup) → genügen Platz auf der Systemplatte machen (Windows-Datenträgerverwaltung) → ISO laden und Prüfsumme kontrollieren → bootfähigen Stick schreiben (das Schreiben überschreibt den Stick komplett) → per Bootmenü (F12 o. ä.) vom Stick starten → Linux-Installer mit Auswahl der Partitionen → nach der Installation: Updates einspielen, WLAN/Grafik prüfen, Windows-Start aus dem Bootmenü testen.
+
+Die zwei größten Risiken: **(1) Partitionierungsfehler** löschen Windows-Daten — gemildert durch Backup vorher und durch das genaue Lesen der Installer-Warnungen („Platte löschen" ist kein Versehen, das man wegklickt). **(2) Bootloader-Probleme**: Der Linux-Bootloader (GRUB) übernimmt das Startmenü; geht er kaputt, startet Windows nicht mehr über das Menü (Daten sind noch da, aber der Weg hinein weg). Abmilderung: Backups, Windows-Installationsmedium griffbereit und im Zweifel zuerst Live-USB statt sofortiger Installation.
+
+</Solution>
+
+</Task>
+
+## Quiz
+
+<Quiz unit="linux-installieren" />
+
+<MarkDone />

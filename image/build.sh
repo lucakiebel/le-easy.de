@@ -15,8 +15,8 @@ MIRROR="${MIRROR:-https://dl-cdn.alpinelinux.org/alpine}"
 WORK="${WORK:-$PWD/work}"
 OUT="${OUT:-$PWD/../site/public/v86}"
 # RAM must hold the unpacked root file system (tmpfs) plus working room for learners
-MEMORY_MB="${MEMORY_MB:-384}"
-ROOT_SIZE_MB="${ROOT_SIZE_MB:-240}"
+MEMORY_MB="${MEMORY_MB:-512}"
+ROOT_SIZE_MB="${ROOT_SIZE_MB:-288}"
 
 log() { printf '\n== %s\n' "$*" >&2; }
 
