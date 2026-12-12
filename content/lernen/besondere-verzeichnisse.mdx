@@ -88,7 +88,7 @@ ls -la /
 
 Typisch steht in der Wurzel für fast alle Systeme dieselbe Grundmenge: `bin boot dev etc home lib lib64 media mnt opt proc root run sbin srv sys tmp usr var`. Auf modernen Systemen sind `bin → usr/bin` und `sbin → usr/sbin` (und oft auch `lib`) nur noch symbolische Verknüpfungen: Die Trennung („Programme für alle" vs. „für die Verwaltung") ist ein historisches Erbe aus Zeiten knapper Platten, die Programme selbst liegen heute alle unter `/usr`.
 
-Unverzichtbar sind außerdem `/etc` (die gesamte Konfiguration), `/proc` (die Schnittstelle zum Kernel) und `/dev` (der Gerätezugriff). Unverzichtbar sind außerdem `/etc` (die gesamte Konfiguration), `/proc` (die Schnittstelle zum Kernel) und `/dev` (der Gerätezugriff). Unverzichtbar sind außerdem `/etc` (die gesamte Konfiguration), `/proc` (die Schnittstelle zum Kernel) und `/dev` (der Gerätezugriff). Unverzichtbar sind außerdem `/etc` (die gesamte Konfiguration), `/proc` (die Schnittstelle zum Kernel) und `/dev` (der Gerätezugriff). Unverzichtbar sind außerdem `/etc` (die gesamte Konfiguration), `/proc` (die Schnittstelle zum Kernel) und `/dev` (der Gerätezugriff). Der Server braucht `/home` auch ohne Desktop: Dort wohnen die Konten der Administratoren und Dienstbenutzer, ihre Konfigurationen (Punktdateien, nächste Aufgabe) und Arbeitsdaten. `/root` bleibt daneben das private Home des Systemverwalters.
+Unverzichtbar sind außerdem `/etc` (die gesamte Konfiguration), `/proc` (die Schnittstelle zum Kernel) und `/dev` (der Gerätezugriff). Der Server braucht `/home` auch ohne Desktop: Dort wohnen die Konten der Administratoren und Dienstbenutzer, ihre Konfigurationen (Punktdateien, nächste Aufgabe) und Arbeitsdaten. `/root` bleibt daneben das private Home des Systemverwalters.
 
 </Solution>
 
@@ -198,14 +198,6 @@ ls -la ~
 find ~ -maxdepth 1 -name '.*' -type f
 head -20 ~/.bashrc 2>/dev/null || head -20 ~/.profile 2>/dev/null || head -20 ~/.profile 2>/dev/null || head -20 ~/.profile 2>/dev/null || head -20 ~/.profile 2>/dev/null || head -20 ~/.profile
 ```
-
-`find` begrenzt mit `-maxdepth 1` die Suche auf das Home-Verzeichnis selbst, ohne in Unterordner zu gehen.
-
-`find` begrenzt mit `-maxdepth 1` die Suche auf das Home-Verzeichnis selbst, ohne in Unterordner zu gehen.
-
-`find` begrenzt mit `-maxdepth 1` die Suche auf das Home-Verzeichnis selbst, ohne in Unterordner zu gehen.
-
-`find` begrenzt mit `-maxdepth 1` die Suche auf das Home-Verzeichnis selbst, ohne in Unterordner zu gehen.
 
 `find` begrenzt mit `-maxdepth 1` die Suche auf das Home-Verzeichnis selbst, ohne in Unterordner zu gehen.
 
