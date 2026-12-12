@@ -25,8 +25,9 @@ noch zu tun ist.
 - [ ] **Browser-Tests ins Repo übernehmen:** Die Playwright-Tests für Terminal, Scrollen, Fokus, Startzustand und Umlaute
       liefen bisher nur aus einem temporären Ordner. Sie gehören z. B. nach `site/tests/`. Der Boot-Test des Images
       (`image/test-boot.mjs`) ist schon im Repo.
-- [ ] **Scrollgeschwindigkeit an echten Geräten prüfen:** `PIXELS_PER_LINE` (20) in
-      `site/src/components/TerminalPanel.astro` ist nur mit simulierten Touchpad-Werten abgestimmt.
+- [x] **Scrollgeschwindigkeit an echten Geräten geprüft (2026-12-12):** Auf dem MacBook in Brave fühlt
+      sich das Terminal-Scrolling natürlich an; `PIXELS_PER_LINE` (20) in `TerminalPanel.astro` bleibt wie
+      abgestimmt (Mac-Trackpad war der abgestimmte Fall; Mausrad/Windows nicht separat geprüft).
 - [x] **apple-touch-icon** als PNG (`site/public/images/apple-touch-icon.png`, 180×180) ist angelegt
       und in der Starlight-Head-Konfiguration verlinkt (SVG wird von Apple dort nicht unterstützt).
 - [ ] Optional: Überschriften `h2` und `h3` in JetBrains Mono setzen, der Fließtext bleibt in der Systemschrift.
