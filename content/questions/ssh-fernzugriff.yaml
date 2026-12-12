@@ -1,0 +1,59 @@
+- type: gap
+  question: In welcher Datei auf dem Server stehen die autorisierten öffentlichen Schlüssel eines Benutzers? (Pfad relativ zum Home angeben)
+  accept: ["~/.ssh/authorized_keys", ".ssh/authorized_keys"]
+  explanation: "Der Server liest pro Benutzer die Datei `~/.ssh/authorized_keys` im Home-Verzeichnis. Jeder öffentliche Schlüssel steht dort als eine Zeile. Kommt ein Client mit dem passenden privaten Schlüssel, ist er als dieser Benutzer willkommen."
+
+- type: single
+  question: Was darfst du mit dem privaten Schlüssel (`id_ed25519`) niemals tun?
+  options:
+    - Ihn auf einen Server oder zu einer anderen Person kopieren
+    - Ihn mit einer Passphrase schützen
+    - Ihn im Ordner `~/.ssh` mit Rechten 600 aufbewahren
+    - Seinen Fingerabdruck mit `ssh-keygen -lf` anzeigen
+  correct: [0]
+  explanation: "Der private Schlüssel bleibt auf der Maschine, die ihn erzeugt hat — kopiert wird nur die `.pub`-Datei. Der Fingerabdruck selbst verrät nichts vom Schlüssel und ist zum Prüfen genau gedacht."
+
+- type: single
+  question: Warum verlangt der SSH-Server für `authorized_keys` die Rechte 600 und für `~/.ssh` sogar 700?
+  options:
+    - Weil der Server bei lockereren Rechten den Schlüssel-Login aus Sicherheitsgründen komplett verweigert (StrictModes)
+    - Weil die Datei dann schneller gelesen wird
+    - Weil 600 für alle Dateien in ~/.ssh vorgeschrieben ist
+    - Weil der Server sonst den öffentlichen Schlüssel ignoriert und ein Passwort verlangt, aus Bequemlichkeit
+  correct: [0]
+  explanation: "OpenSSH prüft beim Login die Besitz- und Schreibrechte von Home-Verzeichnis, `.ssh` und `authorized_keys`. Sind sie für Gruppe oder andere beschreibbar, gilt der Schlüssel als nicht vertrauenswürdig und die Anmeldung wird abgelehnt. Korrekt sind 700 für den Ordner und 600 für die Datei, Eigentümer ist der Benutzer selbst."
+
+- type: multiple
+  question: Welche Aussagen zu ssh und scp stimmen? (Mehrfachantwort)
+  options:
+    - "scp überträgt Dateien über dieselbe verschlüsselte SSH-Verbindung"
+    - "`ssh host 'befehl'` führt einen Befehl auf dem Zielrechner aus, ohne interaktive Shell"
+    - "Der öffentliche Schlüssel darf auf den Server kopiert werden, der private nie"
+    - "`known_hosts` speichert deinen privaten Schlüssel auf dem Server"
+  correct: [0, 1, 2]
+  explanation: "scp nutzt SSH als Transport, `ssh host 'befehl'` führt Einzelbefehle aus der Ferne aus, nur der öffentliche Schlüssel wandert auf den Server. Falsch ist die letzte Aussage: In `known_hosts` landet der Fingerabdruck des Servers, nie dein privater Schlüssel."
+
+- type: gap
+  question: Mit welchem Befehl erzeugst du ein ed25519-Schlüsselpaar ohne Passphrase für die Übung? (Befehl mit Typ und leerer Passphrase, ohne Dateinamen)
+  accept: ["ssh-keygen -t ed25519 -N ''"]
+  explanation: "`ssh-keygen -t ed25519` erzeugt das Paar im Standardordner `~/.ssh` als `id_ed25519` (privat) und `id_ed25519.pub` (öffentlich). Die leere Passphrase `-N ''` ist nur für die Übung; echt setzt man eine Passphrase und lädt den Schlüssel per `ssh-add` in den Agenten."
+
+- type: single
+  question: Wozu dient der SSH-Agent (`ssh-add`)?
+  options:
+    - Er hält entsperrte private Schlüssel im Speicher der Sitzung, sodass die Passphrase nur einmal pro Sitzung eingegeben wird
+    - Er startet den SSH-Server beim Booten
+    - Er kopiert Schlüssel auf Server
+    - Er verschlüsselt die Netzwerkverbindung zusätzlich
+  correct: [0]
+  explanation: "Der Agent merkt sich die entschlüsselte Identität für die Laufzeit der Sitzung. Der private Schlüssel selbst wird dazu nie im Klartext gespeichert, nur im Speicher gehalten. Ohne Agent wird die Passphrase bei jeder neuen Verbindung abgefragt."
+
+- type: single
+  question: Beim ersten ssh zu einem neuen Server warnt dich der Client und zeigt einen Fingerabdruck. Was schützt dich dieser Schritt?
+  options:
+    - Er prüft, ob der Server der ist, für den er sich ausgibt (Schutz vor Man-in-the-Middle), bevor du Zugangsdaten oder Schlüssel anbietest
+    - Er macht die Verbindung schneller
+    - Er installiert den Server automatisch
+    - Er meldet dich als root an
+  correct: [0]
+  explanation: "Der Host-Schlüssel-Fingerabdruck muss zu dem passen, den du auf dem Server selbst gelesen hast (z. B. über `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`). Passt er nicht, sitzt jemand dazwischen. Nach dem Bestätigen merkt sich der Client den Fingerabdruck in `known_hosts` und warnt bei späteren Abweichungen."

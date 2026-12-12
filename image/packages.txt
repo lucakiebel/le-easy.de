@@ -50,3 +50,8 @@ iproute2
 iputils
 bind-tools
 ifupdown-ng
+
+# remote access (SSH unit: client, server, sftp subsystem for scp)
+openssh-client
+openssh-server
+openssh-sftp-server

@@ -1,0 +1,185 @@
+---
+title: Fernzugriff mit SSH
+description: Schlüsselpaar erzeugen, SSH-Server einrichten, per Schlüssel anmelden und mit scp Dateien übertragen.
+unit: ssh-fernzugriff
+objectives: ['015.1']
+environments: [browser, pi, own]
+bestEnv: pi
+duration: ca. 90 Minuten
+prerequisites: ['lernen/benutzer', 'lernen/erste-kommandos']
+---
+
+import Classroom from '@components/Classroom.astro';
+import EnvTabs from '@components/EnvTabs.astro';
+import Hint from '@components/Hint.astro';
+import MarkDone from '@components/MarkDone.astro';
+import PrepScript from '@components/PrepScript.astro';
+import Quiz from '@components/Quiz.astro';
+import Solution from '@components/Solution.astro';
+import Task from '@components/Task.astro';
+
+Kaum ein Werkzeug ist für Administratoren wichtiger als SSH (Secure Shell): Damit melden Sie sich aus der Ferne an einer Linux-Maschine an und führen dort Befehle aus — verschlüsselt und ohne dass ein Passwort über die Leitung reist (es reist gar keins: Stattdessen prüft ein **Schlüsselpaar**, wer hinein darf). In dieser Einheit richtest du einen SSH-Server ein und meldest dich per Schlüssel an — im Browser-Linux an die eigene Maschine, auf dem Pi oder eigenen Linux an die echte.
+
+:::note[Am besten auf dem Raspberry Pi]
+Im Browser-Linux übst du am Loopback-Anschluss desselben Systems (Übungseffekt gleich, Netz echt simuliert). Die volle Wirkung — zwei getrennte Maschinen — zeigen Pi und eigenes Linux.
+:::
+
+<Classroom
+  duration="2 Unterrichtsstunden"
+  groupFormat="Partnerarbeit: Eine Person richtet den Server ein, die andere meldet sich mit dem Schlüssel an"
+  presentation="Jedes Paar zeigt die erfolgreich übertragene Datei und erklärt, warum kein Passwort nötig war."
+  evaluation="Kein fertiger Auswertungsbogen; Kriterien direkt aus der Aufgabe ableiten. Lösungen als PDF unter ‚Für Lehrkräfte‘."
+/>
+
+## Szenario
+
+Du betreust einen kleinen Server im Vereinsheim. Die Administration soll bequem vom eigenen Rechner laufen: per SSH einloggen, ohne jedes Mal ein Passwort zu tippen und ohne dass es je über das Netz geht. Dafür richtest du den SSH-Server ein und legst fest, wer per Schlüssel hinein darf.
+
+## Vorbereitung
+
+<EnvTabs>
+  <Fragment slot="browser">
+    Klicke unten rechts auf **Terminal öffnen** und dann auf **Linux starten**. Das Browser-Linux bringt OpenSSH (Client und Server) bereits mit. Geübt wird am Loopback: Du meldest dich bei *derselben* Maschine als `lerner` an.
+  </Fragment>
+  <Fragment slot="pi">
+    Öffne auf dem Raspberry Pi das Terminal. Der SSH-Server ist auf Raspberry Pi OS nicht automatisch aktiv — du aktivierst ihn in Aufgabe 2. Als Gegenstelle genügt ein zweiter Pi, ein Laptop im selben Netz oder fürs Üben der Pi selbst über `localhost`.
+  </Fragment>
+  <Fragment slot="own">
+    Öffne das Terminal deiner Distribution. OpenSSH-Client ist meist dabei; der Server (z. B. Paket `openssh-server`) wird in Aufgabe 2 aktiviert. Ein Konto mit Passwort hast du bereits.
+  </Fragment>
+</EnvTabs>
+
+<PrepScript unit="ssh-fernzugriff" />
+
+## Die wichtigsten Befehle
+
+| Befehl | Wofür |
+|---|---|
+| `ssh-keygen -t ed25519` | Schlüsselpaar erzeugen (privat bleibt bei dir, öffentlich darf geteilt werden) |
+| `ssh benutzer@host` | per SSH anmelden und Shell öffnen |
+| `ssh benutzer@host 'befehl'` | einen einzelnen Befehl aus der Ferne ausführen |
+| `scp datei benutzer@host:zielpfad` | Datei per SSH übertragen (SCP) |
+| `ssh-copy-id benutzer@host` | öffentlichen Schlüssel auf den Server kopieren (nur für echte Gegenstellen, nicht Loopback) |
+| `ssh-add` | private Schlüssel für die Sitzung im Agenten zwischenspeichern |
+| `sudo ssh-keygen -A` | Host-Schlüssel des Servers erzeugen (beim ersten Einrichten) |
+| `sudo systemctl enable --now ssh` | SSH-Server starten und für den Boot aktivieren (Pi/eigenes Linux mit systemd) |
+
+Die Rollen sind fest verteilt: Der **Host-Schlüssel** identifiziert den Server gegenüber dir (sein Fingerabdruck landet beim ersten Kontakt in `~/.ssh/known_hosts`), dein **Benutzerschlüssel** identifiziert dich gegenüber dem Server (sein öffentlicher Teil landet in dessen `authorized_keys`).
+
+## Aufgaben
+
+<Task title="Aufgabe 1: Ein Schlüsselpaar erzeugen">
+
+1. Lege den Ordner `~/.ssh` an und schütze ihn mit passenden Rechten (der Server ist da pingelig).
+2. Erzeuge ein Schlüsselpaar vom Typ `ed25519` ohne Passphrase (fürs Üben; in echt setzt du eine Passphrase — dazu mehr in Aufgabe 4).
+3. Sieh dir die beiden Dateien an (`ls -la ~/.ssh`): Welche darf niemals diese Maschine verlassen, welche ist zum Weitergeben gedacht? Zeige den Fingerabdruck des öffentlichen Schlüssels.
+
+<Hint level={1}>
+`ssh-keygen -t ed25519` fragt nach Dateiname und Passphrase; mit `-N ''` ist die Passphrase leer (Achtung, das ist nur die Übung). Der öffentliche Schlüssel endet auf `.pub` und ist eine Zeile Text, die du gefahrlos zeigen darfst. Die Rechte am Ordner setzt `chmod 700 ~/.ssh` — der Server verweigert sonst den Dienst.
+</Hint>
+
+<Solution>
+
+```bash
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_ed25519
+ls -la ~/.ssh
+ssh-keygen -lf ~/.ssh/id_ed25519.pub
+```
+
+Es entstehen zwei Dateien: `id_ed25519` (privat, Rechte `600`, verlässt diese Maschine **nie**) und `id_ed25519.pub` (öffentlich, darf auf jeden Server kopiert werden). Der Fingerabdruck (`SHA256:…`) identifiziert den Schlüssel eindeutig, ohne seinen Inhalt zu zeigen.
+
+Die Passphrase ist in echt Pflichtprogramm: Sie schützt den privaten Schlüssel, wenn jemand an die Maschine kommt. Damit du sie nicht bei jeder Anmeldung neu tippst, merkt sie sich der **SSH-Agent** für die Sitzung (`ssh-add` lädt den Schlüssel einmal hinein). Die leere Passphrase aus dieser Übung ist der bewusste Trainingsmodus, keine Empfehlung für echte Systeme.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 2: Server einrichten und per Schlüssel einloggen">
+
+Jetzt wird derselbe Rechner (Üben) bzw. der Zielrechner zum SSH-Server. Je nach Umgebung:
+
+1. **Browser-Linux:** Das Benutzerkonto `lerner` ist im Image ohne Passwort angelegt (`!` in der Shadow-Datei) — gesperrte Konten lässt `sshd` auch per Schlüssel nicht hinein. Setze zuerst ein Übungspasswort mit `echo 'lerner:Start2026!' | sudo chpasswd`. Erzeuge dann die Host-Schlüssel, starte den Server und trage deinen öffentlichen Schlüssel ein:
+
+```bash
+echo 'lerner:Start2026!' | sudo chpasswd
+sudo ssh-keygen -A
+sudo mkdir -p /var/empty /run/sshd
+sudo /usr/sbin/sshd
+cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+ssh lerner@localhost 'echo ok-von-ssh; whoami'
+```
+
+2. **Raspberry Pi / eigenes Linux:** Aktiviere den Server mit systemd (`sudo systemctl enable --now ssh`, bei manchen Distributionen heißt der Dienst `sshd`), kopiere deinen öffentlichen Schlüssel mit `ssh-copy-id benutzer@host` auf den Zielrechner und teste dieselbe `ssh`-Anmeldung mit `benutzer@host` statt `localhost`.
+3. Beim allerersten Verbinden fragt SSH, ob du dem **Host-Fingerabdruck** traust. Vergleiche die angezeigte SHA256-Zeile mit `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` auf dem Server, bevor du `yes` tippst.
+4. Melde dich wieder ab (`exit`) und prüfe mit `ss -tln | grep :22`, dass der Server auf Port 22 lauscht.
+
+<Hint level={1}>
+`ssh-keygen -A` erzeugt die Host-Schlüssel, falls sie fehlen (sie identifizieren den Server). Der öffentliche Benutzerschlüssel gehört in die Datei `authorized_keys` im `.ssh`-Ordner des Zielkontos — mit strengen Rechten: Ordner `700`, Datei `600`. Lockere Rechte lässt der Server aus Sicherheitsgründen nicht durch (das ist Absicht, kein Fehler).
+</Hint>
+
+<Solution>
+
+```bash
+sudo tail -5 /var/log/auth.log   # Pi/eigenes Linux: was der Server zu deinem Login sagt
+ssh -v lerner@localhost 'true' 2>&1 | grep -E 'Offering|Server accepts|Authenticated'   # im Zweifel: was der Client anbietet
+```
+
+Gelingt der Login ohne Passwortabfrage, ist die Kette geschlossen: Client beweist mit dem privaten Schlüssel, dass er zum öffentlichen in `authorized_keys` passt; der Server, dass er über seinen Host-Schlüssel derselbe ist wie beim ersten Kontakt (`known_hosts`). Schlägt es fehl, ist die häufigste Ursache nicht der Schlüssel, sondern die **Rechte** an `.ssh`/`authorized_keys` oder ein gesperrtes Konto — beides steht im Server-Log (`journalctl -u ssh`, im Browser-Linux `sshd` mit `-E logdatei` gestartet).
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 3: Dateien übertragen mit scp">
+
+1. Kopiere `~/ssh-uebung/beispiel.txt` per `scp` auf denselben Rechner nach `~/ssh-uebung/empfang/` (Übung) bzw. auf deinen Pi/Server.
+2. Kopiere einen ganzen Ordner rekursiv (`scp -r`).
+3. Führe den Befehl `ls ~/ssh-uebung` per `ssh host 'ls ~/ssh-uebung'` aus, ohne dich interaktiv einzuloggen. Worin unterscheidet sich das von `scp`?
+
+<Hint level={1}>
+SCP-Syntax ist wie bei `cp`, nur mit `benutzer@host:` vor dem Zielpfad: `scp datei benutzer@host:~/ziel/`. Das laufende Zieltverzeichnis muss existieren.
+</Hint>
+
+<Solution>
+
+```bash
+scp ~/ssh-uebung/beispiel.txt lerner@localhost:~/ssh-uebung/empfang/
+cat ~/ssh-uebung/empfang/beispiel.txt
+scp -r ~/ssh-uebung lerner@localhost:~/ssh-backup/
+ssh lerner@localhost 'ls ~/ssh-uebung'
+```
+
+`scp` überträgt Dateien über dieselbe verschlüsselte SSH-Verbindung, mit Fortschrittsanzeile pro Datei. Der `ssh host 'befehl'`-Aufruf ist das Gegenstück ohne Dateitransfer: Er startet eine einzelne Shell-Anweisung auf dem Zielrechner und gibt deren Ausgabe zurück — die Basis, mit der Skripte ferne Maschinen verwalten (und mit der die Vorbereitungsskripte dieser Seite den Browser-Startzustand laden). In echt steht für `localhost` die Adresse oder der Name deines Pis/servers.
+
+</Solution>
+
+</Task>
+
+<Task title="Aufgabe 4: Sicherheit — was die Standardeinstellungen schon tun">
+
+1. Lies in `/etc/ssh/sshd_config` die Zeilen zu `PermitRootLogin` und `PubkeyAuthentication` (sie sind meist auskommentiert — was gilt dann als Standard?).
+2. Erkläre, warum ein zu laxes Heimverzeichnis (`chmod 777 ~/.ssh`) den Login verweigert, statt ihn zu erlauben.
+3. Notiere drei Regeln für den Umgang mit deinem privaten Schlüssel, wenn die Übung vorbei ist.
+
+<Hint level={1}>
+Kommentare in der sshd-Konfiguration (# am Zeilenanfang) bedeuten: Es gilt der eingebauten Standard, den `sshd -T` dir ausgeben würde. Die Antwort auf Frage 2 steht schon in Aufgabe 2, sie ist der Grund für die strengen Rechte.
+</Hint>
+
+<Solution>
+
+- `PermitRootLogin` ist standardmäßig `prohibit-password`: Direktes Einloggen als root per Passwort ist aus, per Schlüssel ginge es nur mit ausdrücklicher Konfiguration. Das verhindert Passwort-Raten gegen den mächtigsten Account der Maschine.
+- `PubkeyAuthentication` ist standardmäßig `yes`. Der Server prüft die Rechte von Home-Verzeichnis, `.ssh` und `authorized_keys` (das Verhalten heißt StrictModes): Sind sie für die Gruppe oder alle beschreibbar, verweigert er den Schlüssel-Login komplett, statt dich warnend einzulassen. In der Übung ist der eigene Ordner `700` und die Datei `600` genau diese Untergrenze.
+- Regeln für den privaten Schlüssel: (1) Er verlässt die Maschine nie, auch nicht per E-Mail oder Chat, kopiert wird nur die `.pub`-Datei. (2) Er bekommt eine Passphrase und wird über den Agenten (`ssh-add`) für die Sitzung geöffnet, statt ihn roh herumliegen zu lassen. (3) Wer mehrere Geräte nutzt, erzeugt pro Gerät ein eigenes Schlüsselpaar, statt denselben Schlüssel zu verteilen, damit ein gestohlenes Gerät nur einen Zugang kostet und du ihn durch Löschen *einer* Zeile in der `authorized_keys` des Servers widerrufen kannst.
+
+</Solution>
+
+</Task>
+
+## Quiz
+
+<Quiz unit="ssh-fernzugriff" />
+
+<MarkDone />

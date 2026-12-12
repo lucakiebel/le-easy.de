@@ -12,6 +12,7 @@ export const ORDER = [
   'hardware',
   'prozesse',
   'netzwerk',
+  'ssh-fernzugriff',
   'benutzer',
   'rechteverwaltung',
   'besondere-verzeichnisse',
