@@ -1,7 +1,7 @@
 ---
 /**
  * Mock exam ("Probeprüfung"): draws 40 questions from the combined pool of
- * all units (weighted by topic share of the pool), 60-minute timer,
+ * all units (by the official LPI objective weights), 60-minute timer,
  * auto-scoring with explanations. Options are shuffled per question.
  *
  * Persistence (localStorage, key le-easy:probe:v1): an in-progress draft
@@ -90,7 +90,15 @@ const unitCount = new Set(pool.map((q) => (q as { unit: string }).unit)).size;
   const $ = (id: string) => document.getElementById(id)!;
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const inline = (s: string) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
-  const topicOf = (q: ProbeQuestion) => `Topic ${(q.objectives[0] ?? '1').split('.')[0]}`;
+  const TOPIC_LABELS: Record<string, string> = {
+    '011': 'Topic 1',
+    '012': 'Topic 2',
+    '013': 'Topic 3',
+    '014': 'Topic 4',
+    '015': 'Topic 5',
+  };
+  const topicOf = (q: ProbeQuestion) =>
+    TOPIC_LABELS[(q.objectives[0] ?? '011.1').split('.')[0]] ?? 'Topic 1';
 
   // --- persistent store (guarded like the rest of the local state) ----------
   let memoryStore: ProbeStore = { attempts: 0 };
@@ -137,10 +145,46 @@ const unitCount = new Set(pool.map((q) => (q as { unit: string }).unit)).size;
     };
   }
 
+  // Official LPI weights (exam 010-200, version 2.0): they sum to exactly
+  // the 40 questions of the real exam, so weight = questions per objective.
+  const OFFICIAL_WEIGHTS: Record<string, number> = {
+    '011.1': 2, '011.2': 2, '011.3': 1, '011.4': 2,
+    '012.1': 3, '012.2': 2, '012.3': 2, '012.4': 2,
+    '013.1': 2, '013.2': 3, '013.3': 4,
+    '014.1': 1, '014.2': 2, '014.3': 3, '014.4': 2,
+    '015.1': 2, '015.2': 2, '015.3': 2, '015.4': 1,
+  };
+
   function drawQuestions(): ProbeQuestion[] {
-    // Weighted draw without replacement: shuffling the whole pool and taking
-    // the first EXAM_SIZE mirrors each topic's share of the pool.
-    return shuffleInPlace([...pool]).slice(0, EXAM_SIZE).map(withShuffledOptions);
+    const byObjective = new Map<string, ProbeQuestion[]>();
+    for (const q of pool) {
+      for (const objective of q.objectives) {
+        if (!(objective in OFFICIAL_WEIGHTS)) continue;
+        const list = byObjective.get(objective) ?? [];
+        list.push(q);
+        byObjective.set(objective, list);
+      }
+    }
+    const selected: ProbeQuestion[] = [];
+    const used = new Set<ProbeQuestion>();
+    for (const objective of shuffleInPlace(Object.keys(OFFICIAL_WEIGHTS))) {
+      const candidates = shuffleInPlace([...(byObjective.get(objective) ?? [])].filter((q) => !used.has(q)));
+      for (const q of candidates.slice(0, OFFICIAL_WEIGHTS[objective])) {
+        if (selected.length >= EXAM_SIZE) break;
+        selected.push(q);
+        used.add(q);
+      }
+      if (selected.length >= EXAM_SIZE) break;
+    }
+    // Fill any shortfall (objective with too few questions) at random.
+    if (selected.length < EXAM_SIZE) {
+      for (const q of shuffleInPlace(pool.filter((q) => !used.has(q)))) {
+        if (selected.length >= EXAM_SIZE) break;
+        selected.push(q);
+        used.add(q);
+      }
+    }
+    return shuffleInPlace(selected).map(withShuffledOptions);
   }
 
   function renderQuestion(q: ProbeQuestion, index: number): string {
@@ -346,7 +390,7 @@ const unitCount = new Set(pool.map((q) => (q as { unit: string }).unit)).size;
     const parts: string[] = [
       `<p>
         <strong>40 Fragen, 60 Minuten.</strong> Die Fragen werden zufällig aus dem Pool aller Einheiten gezogen
-        (${pool.length} Fragen); die Themenverteilung folgt ihrem Anteil am Pool. Single-Choice, Multiple-Choice
+        (${pool.length} Fragen); die Verteilung folgt den offiziellen Gewichtungen der LPI-Lernziele. Single-Choice, Multiple-Choice
         und Lückentexte wie in der echten Prüfung. Jede Frage zählt gleich viel.
       </p>`,
     ];

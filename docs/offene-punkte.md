@@ -37,8 +37,10 @@ es `image/build.sh`, danach `npm run prepare:v86` in `site/`. Das Verhalten des 
 
 ## Inhalt
 
-- [ ] **LPI-Lernziele 1.6 prüfen:** Das Konzept nennt 18 Unterpunkte, die eigene Zählung ergibt 19. Vor dem
-      Festschreiben gegen die Originalseite des LPI abgleichen. Die Lernziele der Pilot-Einheiten sind vorläufig.
+- [x] **LPI-Lernziele verifiziert (2026-12-12):** Es sind 19 Teilziele (nicht 18). Die aktuelle Prüfung ist
+      Version 2.0 (010-200, Topics 011 bis 015, Gewichte summieren sich auf 40) — Frontmatter-Tags migriert,
+      Probeprüfung gewichtet nach den offiziellen Weights. Inhaltliche Lücken in 2.0 (SSH 015.1,
+      Installation 014.1, for-Schleifen, systemctl, IPv6) werden in den folgenden Commits geschlossen.
 
 ## Aus dem Konzept
 

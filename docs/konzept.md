@@ -17,7 +17,7 @@ Die alte Seite (le-easy.de, letzter Commit 2020, Fassung im Tag `legacy-2020`):
 
 ### Alte WebQuests und LPI-Lernziele
 
-Die Lernziele stammen aus LE 010-160 (Version 1.6) und sind noch nicht gegen <https://www.lpi.org/our-certifications/exam-010-objectives/> geprüft.
+Die Lernziele stammen aus LE 010-160 (Version 1.6). Die Zuordnung wurde am 12.12.2026 gegen die offizielle Objectives-Seite geprüft; die aktuelle Prüfung ist Version 2.0 (010-200) mit den Themen 011 bis 015 und 19 Teilzielen, auf die diese Fassung jetzt ausgerichtet ist.
 
 | WebQuest (alt) | Lernziele |
 |---|---|
@@ -44,7 +44,7 @@ Lücken: 5.4 (Special Directories and Files) hat keine WebQuest. Von 4.3 (Where 
 ### Zielgruppe und Didaktik
 
 - **Zielgruppe:** Die Seite dient dem Unterricht mit Lehrkraft und dem Selbstlernen gleichermaßen. Jede Einheit muss auch ohne Lehrkraft funktionieren.
-- **Umfang v1:** Alle 18 Unterpunkte von LE 1.6 werden abgedeckt. Die 15 alten Einheiten werden überarbeitet, mit aktuellen Befehlen und Texten, die auch für das Selbstlernen taugen. Für die Lücken kommen neue Einheiten dazu.
+- **Umfang v1:** Alle 19 Teilziele der aktuellen Linux-Essentials-Prüfung (010-200, Version 2.0) werden abgedeckt. Die 15 alten Einheiten werden überarbeitet, mit aktuellen Befehlen und Texten, die auch für das Selbstlernen taugen. Für die Lücken kommen neue Einheiten dazu.
 - **Aufbau einer Einheit:** eine Seite pro Einheit.
   - Der WebQuest-Kern bleibt: ein realistisches Szenario, die Schritte und das Material bzw. eine Befehlsübersicht.
   - Ein Kasten „Im Unterricht“ nennt Dauer, Sozialform, Präsentation und Evaluation.
@@ -125,6 +125,6 @@ Die laufende Aufgabenliste steht in [offene-punkte.md](offene-punkte.md).
 
 - Projektname, und davon abhängig die Domain und die Projekt-Mailadresse
 - ~~Weg des Deployments ins Homelab~~ entschieden: Pull-Modell per Docker Compose — GitHub Actions baut und lädt nach S3/RustFS, ein Puller-Sidecar im Homelab versorgt den nginx-Container (siehe `deploy/README.md`)
-- LPI-Lernziele 1.6 gegen die Originalseite prüfen, bevor das Mapping festgeschrieben wird
+- ~~LPI-Lernziele gegen die Originalseite prüfen~~ erledigt (12.12.2026): 19 Teilziele statt 18; Migration auf die aktuelle Version 2.0 (010-200) inklusive offizieller Gewichtung in der Probeprüfung. Inhaltliche Lücken (SSH 015.1, Installation 014.1, for-Schleifen, systemctl, IPv6) werden als eigene Abschnitte/Einheiten ergänzt.
 - ~~Distribution für das v86-Image (Alpine, Buildroot oder 32-bit Debian), abgewogen nach Größe und Tempo~~ entschieden: Alpine Linux
 - Umfang des Fragenpools für die Probeprüfung
