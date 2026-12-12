@@ -119,6 +119,9 @@
 
 /* ---------- Footer license note ---------- */
 
+/* Splash pages (homepage) have no previous/next navigation */
+body:has(.hero) .pagination-links { display: none; }
+
 .le-license-note {
   margin-block: 0 1.5rem;
   font-size: var(--sl-text-sm);
