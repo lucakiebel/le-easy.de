@@ -9,7 +9,7 @@ const unit = data.unit;
 const prerequisites = await Promise.all(
   (data.prerequisites ?? []).map(async (id) => {
     const entry = await getEntry('docs', id);
-    return entry ? { href: `/${id}/`, title: entry.data.title } : null;
+    return entry ? { href: `/${id}`, title: entry.data.title } : null;
   }),
 );
 ---
@@ -37,7 +37,7 @@ const prerequisites = await Promise.all(
           ))}
         </span>
       ) : null}
-      <span><a href={`/plain/${unit}/`}>Druckansicht</a></span>
+      <span><a href={`/plain/${unit}`}>Druckansicht</a></span>
       {prerequisites.some(Boolean) ? (
         <span>
           Vorher hilfreich:{' '}

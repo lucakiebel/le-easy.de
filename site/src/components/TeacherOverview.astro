@@ -6,23 +6,7 @@
  */
 import { getCollection } from 'astro:content';
 
-const ORDER = [
-  'distributionen',
-  'iuk-kenntnisse',
-  'erste-kommandos',
-  'dateien-verzeichnisse',
-  'archivierung',
-  'finden',
-  'regulaere-ausdruecke',
-  'skripting',
-  'vi-editor',
-  'hardware',
-  'prozesse',
-  'netzwerk',
-  'benutzer',
-  'rechteverwaltung',
-  'besondere-verzeichnisse',
-];
+import { ORDER } from '../lib/unit-order';
 
 const ENV_LABELS: Record<string, string> = {
   browser: 'Browser',
@@ -55,7 +39,7 @@ const rows = ORDER.flatMap((slug) => {
         rows.map((entry) => (
           <tr>
             <td>
-              <a href={`/lernen/${entry.data.unit}/`}>{entry.data.title}</a>
+              <a href={`/lernen/${entry.data.unit}`}>{entry.data.title}</a>
             </td>
             <td>{(entry.data.objectives ?? []).join(', ')}</td>
             <td>{entry.data.duration ?? '/'}</td>

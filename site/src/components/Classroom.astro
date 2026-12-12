@@ -13,7 +13,7 @@ const rows = [
   ['Präsentation', presentation],
   ['Evaluation', evaluation],
 ].filter(([, value]) => value);
-const plain = Astro.url.pathname.startsWith('/plain/');
+const plain = Astro.url.pathname.startsWith('/plain');
 ---
 
 {plain ? (

@@ -57,7 +57,7 @@ const questions = raw.map((q) => ({
   accept: q.accept,
   explanation: formatInline(q.explanation),
 }));
-const plain = Astro.url.pathname.startsWith('/plain/');
+const plain = Astro.url.pathname.startsWith('/plain');
 const solutionsView = Astro.url.pathname.includes('/loesungen');
 ---
 

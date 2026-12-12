@@ -10,10 +10,11 @@ hero:
       icon: right-arrow
     - text: Zum Lernpfad
       link: /lernen/distributionen/
-      variant: minimal
+      icon: right-arrow
 ---
 
 import { Card, CardGrid, LinkCard } from '@components/starlight';
+import ContinueCard from '@components/ContinueCard.astro';
 
 ## Linux an konkreten Aufgaben lernen
 
@@ -36,31 +37,49 @@ Das Material geht auf WebQuests für den Unterricht zurück. Partnerarbeit, kurz
   </Card>
 </CardGrid>
 
+## So funktioniert die Seite
+
+Drei Schritte, mehr ist es nicht:
+
+<CardGrid>
+  <Card title="1. Umgebung wählen" icon="setting">
+    Standard ist das Browser-Linux: nichts installieren, kein Konto. Wer einen Raspberry Pi oder ein eigenes Linux nutzt, schaltet oben rechts um. Diese Wahl bleibt gespeichert, und die Seiten zeigen dann die Hinweise, die für deine Umgebung gelten.
+  </Card>
+  <Card title="2. Einheit öffnen und starten" icon="rocket">
+    Jede Einheit beginnt mit der Vorbereitung: Terminal unten rechts öffnen, Linux starten und den Startzustand laden. Auf dem Pi oder eigenen Linux genügt dafür der Einzeiler aus der Einheit.
+  </Card>
+  <Card title="3. Lernen, prüfen, nachweisen" icon="approve-check-circle">
+    Aufgaben mit Hinweisen und Lösungen bearbeiten, Quiz machen und die Einheit als erledigt markieren. Fortschritt und Terminalstand bleiben lokal in diesem Browser und sind unter „Mein Stand“ gesammelt.
+  </Card>
+</CardGrid>
+
+<ContinueCard />
+
 ## Die Einheiten
 
 Der Lernpfad beginnt mit Linux-Distributionen und freier Software. Danach arbeitest du mit der Shell, schreibst eigene Skripte und lernst, wie du Benutzerkonten, Dateirechte und Netzwerkschnittstellen verwaltest. Am Anfang jeder Einheit stehen die Lernziele, die ungefähre Dauer und die passenden Arbeitsumgebungen.
 
-<LinkCard title="Distributionen und Open Source" description="Was ist eine Linux-Distribution, und was macht Software frei?" href="/lernen/distributionen/" />
-<LinkCard title="Linux-Desktop und Privatsphäre" description="Favoriten, Startseite und Lesezeichen einrichten und mit Verlauf, Passwörtern und Anmeldungen umgehen." href="/lernen/iuk-kenntnisse/" />
-<LinkCard title="Erste Kommandos" description="Sich in der Shell zurechtfinden, Hilfe zu Befehlen aufrufen und sudo und su sicher verwenden." href="/lernen/erste-kommandos/" />
-<LinkCard title="Dateien und Verzeichnisse" description="Im Dateisystem navigieren, Dateien kopieren und verschieben und Verzeichnisse anlegen." href="/lernen/dateien-verzeichnisse/" />
-<LinkCard title="Archivierung" description="Dateien mit tar bündeln, mit gzip, bzip2 oder xz komprimieren und wieder auspacken." href="/lernen/archivierung/" />
-<LinkCard title="Dateien finden" description="Mit find nach Dateien suchen und mit grep passende Zeilen in Dateien finden." href="/lernen/finden/" />
-<LinkCard title="Reguläre Ausdrücke" description="Logeinträge filtern und zählen und sensible Angaben in Texten anonymisieren." href="/lernen/regulaere-ausdruecke/" />
-<LinkCard title="Skripting" description="Wiederkehrende Aufgaben mit Variablen, Argumenten und Schleifen automatisieren und Exit-Codes auswerten." href="/lernen/skripting/" />
-<LinkCard title="Mit vim arbeiten" description="Zwischen den Modi wechseln, Dateien bearbeiten und Text suchen und ersetzen." href="/lernen/vi-editor/" />
-<LinkCard title="Hardware und Linux" description="Prozessor, Arbeitsspeicher und Laufwerke erfassen und einen leisen Linux-PC zusammenstellen." href="/lernen/hardware/" />
-<LinkCard title="Prozesse, Speicher und Logs" description="Laufende Prozesse untersuchen, bei Bedarf beenden und Informationen aus /proc und den Kernel-Logs lesen." href="/lernen/prozesse/" />
-<LinkCard title="Netzwerk-Schnittstellen" description="Netzwerkschnittstellen untersuchen und ein kleines Netz planen." href="/lernen/netzwerk/" />
-<LinkCard title="Benutzer und Gruppen" description="Konten und Gruppen anlegen und Gruppenmitgliedschaften prüfen und ändern." href="/lernen/benutzer/" />
-<LinkCard title="Rechteverwaltung" description="Dateirechte lesen und ändern und verstehen, wozu setgid und das Sticky-Bit dienen." href="/lernen/rechteverwaltung/" />
-<LinkCard title="Besondere Verzeichnisse und Dateien" description="Sich in der Linux-Verzeichnisstruktur orientieren und /etc, /proc, /sys und /dev einordnen." href="/lernen/besondere-verzeichnisse/" />
-<LinkCard title="Probeprüfung" description="In 60 Minuten 40 zufällig ausgewählte Fragen aus allen Einheiten beantworten." href="/probepruefung/" />
+<LinkCard title="Distributionen und Open Source" description="Was ist eine Linux-Distribution, und was macht Software frei?" href="/lernen/distributionen" />
+<LinkCard title="Linux-Desktop und Privatsphäre" description="Favoriten, Startseite und Lesezeichen einrichten und mit Verlauf, Passwörtern und Anmeldungen umgehen." href="/lernen/iuk-kenntnisse" />
+<LinkCard title="Erste Kommandos" description="Sich in der Shell zurechtfinden, Hilfe zu Befehlen aufrufen und sudo und su sicher verwenden." href="/lernen/erste-kommandos" />
+<LinkCard title="Dateien und Verzeichnisse" description="Im Dateisystem navigieren, Dateien kopieren und verschieben und Verzeichnisse anlegen." href="/lernen/dateien-verzeichnisse" />
+<LinkCard title="Archivierung" description="Dateien mit tar bündeln, mit gzip, bzip2 oder xz komprimieren und wieder auspacken." href="/lernen/archivierung" />
+<LinkCard title="Dateien finden" description="Mit find nach Dateien suchen und mit grep passende Zeilen in Dateien finden." href="/lernen/finden" />
+<LinkCard title="Reguläre Ausdrücke" description="Logeinträge filtern und zählen und sensible Angaben in Texten anonymisieren." href="/lernen/regulaere-ausdruecke" />
+<LinkCard title="Skripting" description="Wiederkehrende Aufgaben mit Variablen, Argumenten und Schleifen automatisieren und Exit-Codes auswerten." href="/lernen/skripting" />
+<LinkCard title="Mit vim arbeiten" description="Zwischen den Modi wechseln, Dateien bearbeiten und Text suchen und ersetzen." href="/lernen/vi-editor" />
+<LinkCard title="Hardware und Linux" description="Prozessor, Arbeitsspeicher und Laufwerke erfassen und einen leisen Linux-PC zusammenstellen." href="/lernen/hardware" />
+<LinkCard title="Prozesse, Speicher und Logs" description="Laufende Prozesse untersuchen, bei Bedarf beenden und Informationen aus /proc und den Kernel-Logs lesen." href="/lernen/prozesse" />
+<LinkCard title="Netzwerk-Schnittstellen" description="Netzwerkschnittstellen untersuchen und ein kleines Netz planen." href="/lernen/netzwerk" />
+<LinkCard title="Benutzer und Gruppen" description="Konten und Gruppen anlegen und Gruppenmitgliedschaften prüfen und ändern." href="/lernen/benutzer" />
+<LinkCard title="Rechteverwaltung" description="Dateirechte lesen und ändern und verstehen, wozu setgid und das Sticky-Bit dienen." href="/lernen/rechteverwaltung" />
+<LinkCard title="Besondere Verzeichnisse und Dateien" description="Sich in der Linux-Verzeichnisstruktur orientieren und /etc, /proc, /sys und /dev einordnen." href="/lernen/besondere-verzeichnisse" />
+<LinkCard title="Probeprüfung" description="In 60 Minuten 40 zufällig ausgewählte Fragen aus allen Einheiten beantworten." href="/probepruefung" />
 
 ## Allein lernen
 
 Wähle oben auf der Seite deine Umgebung: Browser-Linux, Raspberry Pi oder eigenes Linux. Die Seite zeigt dir dann die Anleitungen, die für deine Umgebung gelten. Probier die Aufgaben erst selbst aus, klapp bei Bedarf einen Hinweis auf und nutze die Lösung zum Vergleichen. Mit dem Quiz am Ende prüfst du, was du verstanden hast.
 
-Du brauchst kein Konto, und die Seite verwendet kein Tracking. Dein Fortschritt bleibt im Browser. Unter „Mein Stand“ kannst du ihn ausdrucken oder als Sicherungsdatei auf ein anderes Gerät mitnehmen.
+Du brauchst kein Konto, und die Seite verwendet kein Tracking. Dein Fortschritt bleibt im Browser. Unter [Mein Stand](/mein-stand) kannst du ihn ausdrucken oder als Sicherungsdatei auf ein anderes Gerät mitnehmen.
 
-Wie das Material entstanden ist und unter welchen Lizenzen du es weiterverwenden kannst, steht unter [Über das Projekt](/ueber/).
+Wie das Material entstanden ist und unter welchen Lizenzen du es weiterverwenden kannst, steht unter [Über das Projekt](/ueber).

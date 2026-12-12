@@ -1,0 +1,67 @@
+---
+/**
+ * Returning-learner card on the homepage: shows the next unfinished unit
+ * from the locally stored progress (lib/store). Hidden until progress
+ * exists, so first-time visitors never see an empty card.
+ */
+import { getCollection } from 'astro:content';
+import { ORDER } from '../lib/unit-order';
+
+const entries = await getCollection('docs', (e) => Boolean(e.data.unit));
+const byUnit = new Map(entries.map((e) => [e.data.unit as string, e.data.title as string]));
+const rows = ORDER.flatMap((slug) => {
+  const title = byUnit.get(slug);
+  return title ? [{ slug, title }] : [];
+});
+---
+
+<div class="le-continue" id="le-continue" hidden>
+  <script type="application/json" class="le-continue__data" set:html={JSON.stringify(rows)} />
+  <p class="le-continue__eyebrow">Weiter geht’s</p>
+  <p class="le-continue__text" id="le-continue-text"></p>
+  <p class="le-continue__actions">
+    <a class="le-btn le-btn--primary" id="le-continue-next" href="#">Weiter lernen</a>
+    <a href="/mein-stand">Mein Stand</a>
+  </p>
+</div>
+
+<script>
+  import { getState } from '../lib/store';
+
+  interface Row { slug: string; title: string }
+
+  function render() {
+    const card = document.getElementById('le-continue');
+    const dataEl = card?.querySelector<HTMLElement>('.le-continue__data');
+    const textEl = document.getElementById('le-continue-text');
+    const nextEl = document.getElementById('le-continue-next') as HTMLAnchorElement | null;
+    if (!card || !dataEl || !textEl || !nextEl) return;
+
+    const rows = JSON.parse(dataEl.textContent ?? '[]') as Row[];
+    const { units } = getState();
+    const done = rows.filter((r) => units[r.slug]?.done).length;
+    const hasProgress = rows.some((r) => {
+      const u = units[r.slug];
+      return Boolean(u?.visited || u?.done || u?.quiz);
+    });
+    if (!hasProgress) {
+      card.hidden = true;
+      return;
+    }
+
+    const next = rows.find((r) => !units[r.slug]?.done);
+    if (next) {
+      textEl.textContent = `Du hast ${done} von ${rows.length} Einheiten als erledigt markiert. Weiter geht’s mit „${next.title}“.`;
+      nextEl.href = `/lernen/${next.slug}`;
+      nextEl.textContent = 'Weiter lernen';
+    } else {
+      textEl.textContent = `Alle ${rows.length} Einheiten sind erledigt. Zeit für die Probeprüfung?`;
+      nextEl.href = '/probepruefung';
+      nextEl.textContent = 'Zur Probeprüfung';
+    }
+    card.hidden = false;
+  }
+
+  document.addEventListener('astro:page-load', render);
+  render();
+</script>

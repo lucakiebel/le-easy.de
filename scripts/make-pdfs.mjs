@@ -5,8 +5,8 @@
  * global fetch/WebSocket).
  *
  * For every unit in content/lernen/ two files land in site/dist/pdf/:
- *   <unit>.pdf            the plain student view (/plain/<unit>/)
- *   <unit>-loesungen.pdf  the plain solutions view (/plain/<unit>/loesungen/)
+ *   <unit>.pdf            the plain student view (/plain/<unit>)
+ *   <unit>-loesungen.pdf  the plain solutions view (/plain/<unit>/loesungen)
  *
  * Set SITE_URL (or PUBLIC_SITE_URL) to the public domain, e.g.
  * SITE_URL=https://le-easy.de — it is passed to the plain pages as
@@ -200,7 +200,7 @@ async function main() {
     const query = hostParam ? `?host=${encodeURIComponent(hostParam)}` : '';
     for (const slug of slugs) {
       for (const [suffix, route] of [['', 'plain'], ['-loesungen', 'plain-loesungen']]) {
-        const path = route === 'plain' ? `/plain/${slug}/` : `/plain/${slug}/loesungen/`;
+        const path = route === 'plain' ? `/plain/${slug}` : `/plain/${slug}/loesungen`;
         const pdf = await printPage(cdp, sessionId, `http://127.0.0.1:${sitePort}${path}${query}`);
         const file = join(outDir, `${slug}${suffix}.pdf`);
         writeFileSync(file, pdf);

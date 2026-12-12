@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 const TITLE = 'Linux Easy';
 
 export default defineConfig({
+  // Internal URLs without trailing slash everywhere (links, sitemap, print views).
+  trailingSlash: 'never',
   vite: {
     resolve: {
       // lets the MDX content in ../content import components without brittle relative paths
@@ -70,9 +72,9 @@ export default defineConfig({
             { label: 'Besondere Verzeichnisse', slug: 'lernen/besondere-verzeichnisse' },
           ],
         },
-        { label: 'Mein Stand', link: '/mein-stand/' },
-        { label: 'Probeprüfung', link: '/probepruefung/' },
-        { label: 'Für Lehrkräfte', link: '/lehrkraefte/' },
+        { label: 'Mein Stand', link: '/mein-stand' },
+        { label: 'Probeprüfung', link: '/probepruefung' },
+        { label: 'Für Lehrkräfte', link: '/lehrkraefte' },
         { label: 'Über das Projekt', slug: 'ueber' },
       ],
       editLink: {

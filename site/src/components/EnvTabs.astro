@@ -15,7 +15,7 @@ import { ENV_LABELS, type Env } from '../lib/store';
 
 const envs = Object.keys(ENV_LABELS) as Env[];
 /** Plain/print views (/plain/…) stack all panes instead of tabs. */
-const plain = Astro.url.pathname.startsWith('/plain/');
+const plain = Astro.url.pathname.startsWith('/plain');
 ---
 
 {plain ? (

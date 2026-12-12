@@ -3,7 +3,7 @@ interface Props {
   summary?: string;
 }
 const { summary = 'Lösung anzeigen' } = Astro.props;
-const plainPath = Astro.url.pathname.startsWith('/plain/');
+const plainPath = Astro.url.pathname.startsWith('/plain');
 const solutionsView = Astro.url.pathname.includes('/loesungen');
 ---
 

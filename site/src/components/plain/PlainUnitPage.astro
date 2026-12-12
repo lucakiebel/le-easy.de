@@ -33,12 +33,12 @@ const prereqs = prerequisites.filter(Boolean);
 ---
 
 <nav class="plain-nav">
-  <a href={`/lernen/${unit}/`}>← Zur interaktiven Ansicht</a>
+  <a href={`/lernen/${unit}`}>← Zur interaktiven Ansicht</a>
   {
     solutions ? (
-      <a href={`/plain/${unit}/`}>Schüleransicht (ohne Lösungen)</a>
+      <a href={`/plain/${unit}`}>Schüleransicht (ohne Lösungen)</a>
     ) : (
-      <a href={`/plain/${unit}/loesungen/`}>Lösungsansicht für Lehrkräfte</a>
+      <a href={`/plain/${unit}/loesungen`}>Lösungsansicht für Lehrkräfte</a>
     )
   }
   <span>Zum Drucken: Strg+P / ⌘P</span>
@@ -61,7 +61,7 @@ const prereqs = prerequisites.filter(Boolean);
         {prereqs.map((p, i) => (
           <>
             {i > 0 ? ', ' : ''}
-            <a href={`/plain/${p!.unit}/`}>{p!.title}</a>
+            <a href={`/plain/${p!.unit}`}>{p!.title}</a>
           </>
         ))}
       </span>
