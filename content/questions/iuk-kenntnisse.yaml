@@ -29,19 +29,19 @@
   explanation: "Der private Modus schützt vor den *nächsten Benutzern desselben Geräts*: Nach dem Schließen ist diese Sitzung aus Verlauf und Cookies verschwunden. Netzbetreiber, Router und die besuchten Server sehen die Verbindungen weiterhin."
 
 - type: multiple
-  question: Welche Einstellungen gehören auf einen geteilten Vereinslaptop? (Mehrfachantwort)
+  question: Welche Schutzeinstellungen gehören auf einen geteilten Vereinslaptop? (Mehrfachantwort)
   options:
     - Browser-Verlauf nicht speichern
     - Passwörter nicht im Browser speichern
     - Bildschirmsperre nach kurzer Leerlaufzeit
     - Alle Passwörter im Browser speichern, damit es schnell geht
-    - Startseite auf eine Vereinsseite legen
-  correct: [0, 1, 2, 4]
-  explanation: "Chronik und Passwörter gehören abgeschaltet, die Bildschirmsperre schützt den angemeldeten Desktop vor dem nächsten Nutzer. Die Startseite ist öffentlich und darf für alle gleich sein. Gespeicherte Passwörter im Browser wären für jeden, der das Konto öffnet, frei zugänglich."
+    - Bildschirmsperre deaktivieren
+  correct: [0, 1, 2]
+  explanation: "Chronik und Passwörter gehören abgeschaltet, die Bildschirmsperre schützt den angemeldeten Desktop vor dem nächsten Nutzer. Eine deaktivierte Bildschirmsperre würde dagegen jeden ungehindert an die offene Sitzung lassen. Gespeicherte Passwörter im Browser wären für jeden, der das Konto öffnet, frei zugänglich."
 
 - type: gap
   question: Wie heißt der Modus in Firefox, der nach dem Schließen keine Chronik dieser Sitzung behält? (Zwei Wörter)
-  accept: ["privater Modus", "Privater Modus", "privates Fenster"]
+  accept: ["privater Modus", "Privater Modus", "privates Fenster", "Privates Fenster", "privates Surfen", "Privates Surfen"]
   explanation: "Mit Strg+Umschalt+P öffnet Firefox ein privates Fenster. Gut für einzelne Besuche auf dem geteilten Rechner, ersetzt aber nicht die Einstellung aus Aufgabe 3, dauerhaft auf das Speichern des Verlaufs zu verzichten."
 
 - type: single

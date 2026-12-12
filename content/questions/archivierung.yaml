@@ -1,6 +1,6 @@
 - type: gap
   question: Mit welchem Befehl erstellst du das Archiv `projekt.tar` aus dem Ordner `projekt`? (ohne Kompression)
-  accept: ["tar -cf projekt.tar projekt"]
+  accept: ["tar -cf projekt.tar projekt", "tar -cvf projekt.tar projekt", "tar -cf projekt.tar ./projekt"]
   explanation: "`tar -cf projekt.tar projekt`, `c` erstellt das Archiv, `f` sagt: Der Archivname folgt direkt danach, dann die Dateien. Die Reihenfolge `cf` ist Konvention und wird von tar erzwungen."
 
 - type: single
@@ -41,17 +41,17 @@
     - xz erzeugt meist die kleinsten, gzip die schnellsten Archive
     - Komprimieren verändert den Inhalt der Dateien beim Entpacken
   correct: [0, 1, 2]
-  explanation: "Kompressoren ersetzen Muster durch Verweise. Wiederholungstext schrumpft stark, Zufallsdaten haben keine Muster und bleiben gleich groß. Von den dreien erzeugt xz meist die kleinsten Archive, gzip ist am schnellsten. Das Entpacken stellt die Dateien bitgenau wieder her, deshalb ist `diff -r` die Prüfung der Wahl."
+  explanation: "Kompressoren ersetzen Muster durch Verweise. Wiederholungstext schrumpft stark, Zufallsdaten haben keine Muster und bleiben gleich groß. Von den dreien erzeugt xz meist die kleinsten Archive, gzip ist am schnellsten. xz erzeugt dabei meist die kleinsten Archive, gzip ist am schnellsten. Das Entpacken stellt die Dateien bitgenau wieder her, deshalb ist `diff -r` die Prüfung der Wahl."
 
 - type: single
-  question: Mit welcher Option entpackst du in einen anderen Ordner, ohne dein Arbeitsverzeichnis zu verändern?
+  question: Mit welcher Option entpackst du in einen anderen Ordner, ohne dein Arbeitsverzeichnis zu verändern? Der Ordner `probe` existiert bereits.
   options:
     - "`tar -xf projekt.tar -C probe`"
     - "`tar -cf projekt.tar -C probe`"
     - "`tar -xf projekt.tar --ziel probe`"
-    - "`cd probe && tar -xf ../projekt.tar` funktioniert nicht"
+    - "`tar -xf projekt.tar probe`"
   correct: [0]
-  explanation: "`-C ziel` wechselt beim Entpacken in den Zielordner. Etwas umständlicher geht es auch wie in der falschen Antwort vierten: erst `cd` in den Zielordner, dann entpacken. `-c` würde ein neues Archiv erstellen statt zu entpacken."
+  explanation: "`-C ziel` wechselt beim Entpacken in den Zielordner. `-c` würde ein neues Archiv erstellen statt zu entpacken, und `tar -xf projekt.tar probe` würde eine Datei namens probe *aus dem Archiv* herausziehen statt in einen Ordner zu entpacken."
 
 - type: gap
   question: Welcher Buchstabe in den tar-Optionen schaltet die gzip-Kompression ein? Schreibe nur den Buchstaben.

@@ -1,5 +1,5 @@
 - type: gap
-  question: Mit welchem Befehl legst du eine neue Gruppe namens `verwaltung` an? (ohne sudo davor, nur der Befehl mit sudo ist ok - schreibe den Befehl ohne sudo)
+  question: Mit welchem Befehl legst du eine neue Gruppe namens `verwaltung` an? (Befehl ohne sudo davor schreiben)
   accept: [groupadd verwaltung]
   explanation: "`groupadd verwaltung` legt die Gruppe mit der nächsten freien GID an. Das Anlegen von Konten und Gruppen ist Systemverwaltung und braucht sudo, in der Übung wie im echten System."
 
@@ -45,8 +45,8 @@
   explanation: "Die passwd-Zeile lautet name:x:uid:gid:gecos:home:shell. Das x verweist nur auf /etc/shadow, wo die Hashes stehen und nur root lesen darf. Deshalb ist /etc/passwd für alle lesbar, ohne dass Passwörter preisgegeben werden."
 
 - type: gap
-  question: Mit welchem Befehl entfernst du einen Benutzer aus einer Sekundärgruppe? (Befehl, dann Benutzer und Gruppe - Reihenfolge wie bei gpasswd)
-  accept: ["gpasswd -d schmidt verwaltung", "gpasswd -d BENUTZER GRUPPE"]
+  question: Entferne Benutzer `schmidt` aus der Sekundärgruppe `verwaltung`. (Befehl, dann Benutzer und Gruppe)
+  accept: ["gpasswd -d schmidt verwaltung"]
   explanation: "`gpasswd -d benutzer gruppe` entfernt die Mitgliedschaft gezielt aus einer Sekundärgruppe, ohne die anderen anzutasten. Die Primärgruppe lässt sich so nicht entfernen, dafür ist usermod zuständig."
 
 - type: single

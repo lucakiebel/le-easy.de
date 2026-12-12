@@ -8,6 +8,12 @@
  *     correct: [1]                  # indices into options
  *     accept: ["ls -l", "ls -la"]   # gap: accepted answers
  *     explanation: "Why this is right."
+ *
+ * Question quality (from a blind audit of all questions): never put the
+ * answer or a worked example of it in the stem; for gap questions state the
+ * exact expected form and accept equivalent spellings; distractors must be
+ * plausible; never mark every option correct; the explanation must address
+ * every option decision.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';

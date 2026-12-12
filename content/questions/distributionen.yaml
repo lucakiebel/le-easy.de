@@ -84,18 +84,18 @@
   question: Welches Programm wird als freier Webserver eingesetzt?
   options:
     - Apache HTTP Server
-    - GIMP
-    - Thunderbird
-    - Inkscape
+    - Microsoft IIS
+    - LibreOffice
+    - Firefox
   correct: [0]
-  explanation: Apache (und nginx) sind verbreitete freie Webserver. GIMP und Inkscape sind Grafikprogramme, Thunderbird ist ein Mailprogramm.
+  explanation: "Apache (und nginx) sind verbreitete freie Webserver. Microsoft IIS ist zwar auch ein Webserver, aber proprietär. LibreOffice ist eine Office-Suite, Firefox ein Browser." 
 
 - type: single
   question: Welches der folgenden Geräte ist ein typisches eingebettetes System mit Linux?
   options:
+    - Ein üblicher Desktop-PC
+    - Ein Laptop
     - Ein Heimrouter
-    - Ein Taschenrechner ohne Betriebssystem
-    - Ein gedrucktes Handbuch
-    - Eine Armbanduhr mit Zifferblatt
-  correct: [0]
-  explanation: Router, Smart-TVs und Smartphones sind Beispiele für eingebettete Geräte, in denen Linux läuft.
+    - Ein Großrechner
+  correct: [2]
+  explanation: "Eingebettet heißt zweckgebunden: Das Gerät hat eine feste Aufgabe und wird nicht für wechselnde Programme genutzt. Router, Smart-TVs und Smartphones sind Beispiele, in denen Linux läuft. Desktop-PC, Laptop und Großrechner sind Universalrechner." 

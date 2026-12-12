@@ -17,11 +17,11 @@
   question: Warum muss der Prozessor zum Mainboard-Sockel passen?
   options:
     - Mechanisch und elektrisch passen nur zueinander passende Sockel zusammen, falsche Kombination lässt sich nicht einbauen
-    - Der Sockel entscheidet, welches Betriebssystem läuft
-    - Nur aus optischen Gründen (gleiche Herstellerfarbe)
-    - Der Sockel bestimmt die Größe der Festplatte
+    - Mit passendem Adapter oder BIOS-Update passt jede CPU in jeden Sockel
+    - Der Sockel bestimmt die Anzahl der RAM-Steckplätze
+    - Mechanisch passende CPUs sind elektrisch immer kompatibel
   correct: [0]
-  explanation: "Jede CPU-Generation hat ihren eigenen Sockel (z. B. AM5 bei AMD, LGA1700 bei Intel). Dazu kommen Chipsatz und RAM-Generation (DDR4/DDR5), „passt schon irgendwie“ gibt es beim Mainboard nicht, erst recht nicht elektrisch."
+  explanation: "Jede CPU-Generation hat ihren eigenen Sockel (z. B. AM5 bei AMD, LGA1700 bei Intel). Dazu kommen Chipsatz und RAM-Generation (DDR4/DDR5), „passt schon irgendwie“ gibt es beim Mainboard nicht, erst recht nicht elektrisch. Ein Adapter ändert daran nichts, und auch mechanisch passende CPUs müssen von Chipsatz und BIOS unterstützt werden."
 
 - type: multiple
   question: Welche Komponenten machen unter Linux am häufigsten Ärger? (Mehrfachantwort)

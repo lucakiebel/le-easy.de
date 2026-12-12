@@ -1,6 +1,6 @@
 - type: gap
   question: Welches Muster (mit grep -E) steht für eine oder mehr Ziffern? Schreibe Klasse und Quantor.
-  accept: ["[0-9]+"]
+  accept: ["[0-9]+", "[[:digit:]]+"]
   explanation: "`[0-9]` ist die Zeichenklasse „eine Ziffer“, das `+` dahinter macht daraus „eine oder mehr“. Ohne -E heißt dieser Quantor übrigens `\\+`."
 
 - type: single
@@ -39,9 +39,9 @@
     - "`+` für „mindestens einmal“"
     - "`?` für „null- oder einmal“"
     - "`|` für „oder“"
-    - "`^` für den Zeilenanfang"
-  correct: [0, 1, 2, 3]
-  explanation: "Alle vier arbeiten mit -E zusammen. Ohne -E brauchen `+`, `?` und `|` einen Backslash (`\\+`, `\\?`, `\\|`); `^` und `$` sowie Klassen wie `[0-9]` funktionieren in beiden Modi."
+    - "`$` für den Zeilenanfang"
+  correct: [0, 1, 2]
+  explanation: "Alle vier arbeiten mit -E zusammen. Ohne -E brauchen `+`, `?` und `|` einen Backslash (`\\+`, `\\?`, `\\|`); `^` und `$` sowie Klassen wie `[0-9]` funktionieren in beiden Modi, wobei `^` den Zeilenanfang und `$` das Zeilenende markiert."
 
 - type: gap
   question: Welcher grep-Schalter zählt nur die Anzahl der Trefferzeilen statt sie auszugeben? (nur der Schalter)

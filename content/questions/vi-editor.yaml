@@ -10,7 +10,7 @@
 
 - type: gap
   question: Welcher Befehl speichert die Datei und beendet vim in einem Schritt? (mit Doppelpunkt)
-  accept: [":wq"]
+  accept: [":wq", ":wq!", ":x"]
   explanation: "`:w` schreibt die Datei, `:q` beendet vim, zusammen `:wq`. Die Reihenfolge ist fest: erst schreiben (w), dann beenden (q)."
 
 - type: single
@@ -34,7 +34,7 @@
   explanation: "dd/yy/p/u arbeiten wie hier beschrieben. Aber gg springt an den Dateianfang, in die letzte Zeile führt ein einzelnes G. Zahl gefolgt von G (z. B. 3G) springt zu einer bestimmten Zeile."
 
 - type: gap
-  question: "Mit welchem vim-Befehl ersetzt du in allen Zeilen der Datei den Text `alt` durch `neu`? (Muster mit Platzhaltern: :%s/alt/neu/g)"
+  question: "Mit welchem vim-Befehl ersetzt du in allen Zeilen der Datei den Text `alt` durch `neu`? (Platzhalter `alt` und `neu` übernehmen)"
   accept: [":%s/alt/neu/g"]
   explanation: "Das `%` dehnt die Ersetzung auf alle Zeilen (statt nur die aktuelle), das `g` am Ende ersetzt jede Stelle pro Zeile, nicht nur die erste. Ohne % und g bleibt es bei einer Ersetzung in der aktuellen Zeile."
 

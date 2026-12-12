@@ -55,7 +55,7 @@
   explanation: "Zum Umbenennen einer Datei nutzt man `mv`. Ist das Ziel ein vorhandener Ordner, wird die Datei dorthin verschoben, sonst bekommt sie den neuen Namen."
 
 - type: gap
-  question: Mit welchem Befehl samt Option legst du eine symbolische Verknüpfung an? Schreibe den Befehl mit der Option.
+  question: Mit welchem Befehl samt Option legst du eine symbolische Verknüpfung an? Schreibe nur Befehl und Option, ohne Ziel- und Linknamen.
   accept: [ln -s]
   explanation: "`ln -s Ziel Linkname` legt eine symbolische Verknüpfung an. Ohne `-s` entsteht ein harter Link."
 

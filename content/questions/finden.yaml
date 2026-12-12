@@ -1,6 +1,6 @@
 - type: gap
   question: Mit welchem Befehl findest du im Ordner `~/quellcode` alle C-Dateien nach Namen? (Startpunkt und Muster angeben)
-  accept: ["find ~/quellcode -name '*.c'", 'find ~/quellcode -name "*.c"']
+  accept: ["find ~/quellcode -name '*.c'", 'find ~/quellcode -name "*.c"', "find $HOME/quellcode -name '*.c'", "find ~/quellcode/ -name '*.c'", 'find ~/quellcode -name \*.c']
   explanation: "`find START -name 'muster'`, die Quotes sind wichtig, damit die Shell das Muster nicht selbst gegen das aktuelle Verzeichnis expandiert."
 
 - type: single
@@ -24,7 +24,7 @@
   explanation: "`-type d` schränkt auf Verzeichnisse ein, `-type f` auf reguläre Dateien. Für Links gibt es `-type l`."
 
 - type: multiple
-  question: Welche Aussagen zu `grep -rn 'main'` stimmen? (Mehrfachantwort)
+  question: Welche Aussagen zu `grep -rn 'main' ~/quellcode` stimmen? (Mehrfachantwort)
   options:
     - Es durchsucht alle Dateien unter dem angegebenen Startpunkt rekursiv
     - Es findet auch „main" als Teil von „domain"

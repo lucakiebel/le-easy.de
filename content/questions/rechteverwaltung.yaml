@@ -14,7 +14,7 @@
   explanation: "Das s anstelle des x in der Gruppen-Spalte ist das setgid-Bit. Legt ein Benutzer eine Datei in diesem Ordner an, bekommt sie automatisch die Gruppe des Ordners, ideal für Teamordner, in denen die Ablage zur Abteilung und nicht zur Person gehören soll."
 
 - type: single
-  question: Eine Datei gehört alice (Besitzer) und der Gruppe verwaltung, Modus 664. Bob gehört der Gruppe nicht an. Was darf Bob?
+  question: Eine Datei gehört alice (Besitzer) und der Gruppe verwaltung, Modus 664. Bob gehört der Gruppe nicht an, kennt aber den Dateinamen und darf alle Verzeichnisse auf dem Pfad mit x betreten. Was darf Bob?
   options:
     - Nur lesen (Andere-Spalte = r)
     - Lesen und schreiben
@@ -35,7 +35,7 @@
 
 - type: gap
   question: Mit welchem chmod-Befehl plus Option setzt du das Sticky-Bit auf einen Ordner namens gemeinsam? (Befehl und Option, ohne Pfad davor)
-  accept: ["chmod +t gemeinsam"]
+  accept: ["chmod +t gemeinsam", "chmod o+t gemeinsam"]
   explanation: "`chmod +t ordner` setzt das Sticky-Bit (t in der Andere-x-Position). /tmp trägt es aus demselben Grund: Alle dürfen schreiben, aber jeder nur seine eigenen Dateien löschen."
 
 - type: single
@@ -49,7 +49,7 @@
   explanation: "Die führende Ziffer ist eine Bitmaske der Sonderbits: 4=setuid, 2=setgid, 1=sticky. 4755 macht eine ausführbare Datei zur Datei, die mit Besitzerrechten läuft (so arbeiten sudo und passwd). Bei Verzeichnissen steuern dieselben Bits Vererbung und Löschschutz."
 
 - type: single
-  question: "`sudo -u bob touch /srv/firma/verwaltung/probe.txt` meldet „Permission denied“. Wo stellst du die Rechte richtig?"
+  question: "`sudo -u bob touch /srv/firma/verwaltung/probe.txt` meldet „Permission denied“. Das Zielverzeichnis gehört der Gruppe `verwaltung` (Modus 2770), Bob gehört ihr nicht an, alle Elternverzeichnisse darf er mit x betreten. Wo stellst du die Rechte richtig?"
   options:
     - "chmod auf das Zielverzeichnis (Gruppe verwaltung, 2770), nicht auf die noch nicht existierende Datei"
     - "Bob in die Gruppe root aufnehmen"

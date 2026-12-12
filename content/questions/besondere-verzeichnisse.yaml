@@ -34,7 +34,7 @@
   explanation: "Logs und veränderliche Zustände in /var, Flüchtiges (mit Sticky-Bit) in /tmp, Kernel und Bootloader in /boot, alles richtig. Die Home-Verzeichnisse der Benutzer liegen unter /home, nicht unter /usr; /usr gehört den Programmen und Bibliotheken des Systems."
 
 - type: gap
-  question: Mit welchem Zeichen wird das Home-Verzeichnis in Pfaden abgekürzt?
+  question: Welche Abkürzung oder Variable steht für dein Home-Verzeichnis?
   accept: ["~", "$HOME"]
   explanation: "Die Tilde `~` steht für das Home-Verzeichnis des Benutzers, `$HOME` ist dieselbe Angabe als Variable. Persönliche Shell-Konfiguration liegt dort als Punktdatei, z. B. `~/.bashrc`. Systemweite Einstellungen stehen dagegen in `/etc/profile` und `/etc/bash.bashrc`."
 

@@ -1,5 +1,5 @@
 - type: gap
-  question: Wie heißt die eindeutige Prozess-Identnummer, die dir `ps` in der Spalte PID zeigt?
+  question: Wie heißt die eindeutige Identnummer eines Prozesses? (Abkürzung mit zwei bis vier Buchstaben)
   accept: ["PID", "Pid", "pid", "Prozess-ID", "prozess-id", "Prozessnummer", "prozessnummer", "Prozessid"]
   explanation: "Jeder Prozess bekommt beim Start eine PID (Prozess-ID). Sie ist die Adresse, über die man ihn anspricht, etwa mit `kill <PID>`. PID 1 ist immer der erste Prozess nach dem Booten (init/systemd)."
 
