@@ -227,6 +227,7 @@
 .le-print-only { display: none; }
 
 @media print {
+  @page { margin: 18mm 15mm; }
   header.header,
   .sidebar-pane,
   .right-sidebar-container,
